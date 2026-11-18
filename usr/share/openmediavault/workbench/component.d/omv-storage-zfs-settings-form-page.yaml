@@ -15,7 +15,7 @@ data:
         name: arcmax
         label: _("Maximum ARC size (MiB)")
         value: 0
-        hint: _("Maximum size of the ZFS ARC cache in MiB. Set to 0 for no limit (ZFS default). A typical value is 50% of installed RAM (e.g. 16384 for 16 GiB).")
+        hint: _("Maximum size of the ZFS ARC cache in MiB. Set to 0 for no limit (ZFS default). Enter the value in MiB, e.g. 16384 for a 16 GiB limit. A typical value is 50% of installed RAM.")
         validators:
           min: 0
       - type: numberInput

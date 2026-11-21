@@ -4,14 +4,14 @@
 # 
 # Translators:
 # Napalkov Sergey <nsv102@mail.ru>, 2014
-# Дмитрий, 2019
+# Дмитрий <bardimnik@rambler.ru>, 2019
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-05 17:45+0000\n"
+"POT-Creation-Date: 2026-11-18 21:31+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
-"Last-Translator: Дмитрий, 2019\n"
+"Last-Translator: Дмитрий <bardimnik@rambler.ru>, 2019\n"
 "Language-Team: Russian (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/ru/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -22,61 +22,61 @@ msgstr ""
 msgid ""
 "'Snapshots' keeps the N most recent; time units delete snapshots older than "
 "N days/weeks/months/years."
-msgstr ""
+msgstr "'Снимки' хранит N самых последних снимков; с единицами времени удаляются снимки старше N дней/недель/месяцев/лет."
 
 msgid "A different name must be specified."
-msgstr ""
+msgstr "Необходимо указать другое имя."
 
 msgid "ARC Stats"
-msgstr ""
+msgstr "Статистика ARC"
 
 msgid "Add"
-msgstr ""
+msgstr "Добавить"
 
 msgid "Add Special Device"
-msgstr ""
+msgstr "Добавить специальное устройство"
 
 msgid "Add cache / log / spare / special"
-msgstr ""
+msgstr "Добавить кэш / журнал / запасной / специальный"
 
 msgid "Add encrypted filesystem"
-msgstr ""
+msgstr "Добавить зашифрованную файловую систему"
 
 msgid "Add filesystem"
-msgstr ""
+msgstr "Добавить файловую систему"
 
 msgid "Add new"
-msgstr ""
+msgstr "Добавить новые"
 
 msgid "Add new + delete missing"
-msgstr ""
+msgstr "Добавить новые + удалить отсутствующие"
 
 msgid "Add pool"
-msgstr ""
+msgstr "Добавить пул"
 
 msgid "Add snapshot"
-msgstr ""
+msgstr "Добавить снимок"
 
 msgid "Add volume"
-msgstr ""
+msgstr "Добавить том"
 
 msgid "Adding filesystem ..."
-msgstr ""
+msgstr "Добавление файловой системы ..."
 
 msgid "Adding missing ZFS mntent entries ..."
-msgstr ""
+msgstr "Добавление отсутствующих записей ZFS mntent ..."
 
 msgid "Adding snapshot ..."
-msgstr ""
+msgstr "Добавление снимка ..."
 
 msgid "Adding volume ..."
-msgstr ""
+msgstr "Добавление тома ..."
 
 msgid ""
 "Additional 'options zfs ...' lines appended to /etc/modprobe.d/zfs.conf, one"
 " per line, e.g. 'options zfs l2arc_mfuonly=1'. Applied on the next "
 "Apply/reboot."
-msgstr ""
+msgstr "Дополнительные строки options zfs ... добавляются в /etc/modprobe.d/zfs.conf, по одной на строку, например options zfs l2arc_mfuonly=1. Применяются после следующего нажатия кнопки «Применить» или перезагрузки."
 
 msgid ""
 "After each successful send, create a ZFS bookmark as the incremental base. "
@@ -84,111 +84,111 @@ msgid ""
 "replication. Not compatible with 'Recursive' (ZFS does not support recursive"
 " sends from a bookmark) and not needed when 'Use existing snapshots' is "
 "enabled."
-msgstr ""
+msgstr "После каждой успешной отправки (send) создавать закладку ZFS в качестве инкрементальной основы. Это позволяет сокращать число исходных снимков до 1, сохраняя инкрементальную репликацию. Несовместимо с опцией «Рекурсивно» (ZFS не поддерживает рекурсивную отправку из закладки) и не требуется, если включено «Использовать существующие снимки»."
 
 msgid "Algorithm"
-msgstr ""
+msgstr "Алгоритм"
 
 msgid "All snapshots deleted."
-msgstr ""
+msgstr "Все снимки удалены."
 
 msgid "Alloc"
-msgstr ""
+msgstr "Выделено"
 
 msgid ""
 "Allow self-signed or untrusted certificates. Use only on trusted local "
 "networks."
-msgstr ""
+msgstr "Разрешать самоподписанные или недоверенные сертификаты. Используйте только в доверенных локальных сетях."
 
 msgid "Anchor (existing device or RAIDZ vdev)"
-msgstr ""
+msgstr "Якорь (существующее устройство или vdev RAIDZ)"
 
 msgid "April"
-msgstr ""
+msgstr "Апрель"
 
 msgid "Are you sure you want to add this device to the pool?"
-msgstr ""
+msgstr "Вы уверены, что хотите добавить это устройство в пул?"
 
 msgid ""
 "Are you sure you want to cancel the vdev removal? Data evacuation will stop "
 "and the vdev will remain in the pool."
-msgstr ""
+msgstr "Вы уверены, что хотите отменить удаление vdev? Перенос данных остановится, и vdev останется в пуле."
 
 msgid ""
 "Are you sure you want to delete '{{ _selected[0].path }}' from this dataset "
 "and all child datasets?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить '{{ _selected[0].path }}' из этого набора данных и всех дочерних наборов данных?"
 
 msgid ""
 "Are you sure you want to delete ALL snapshots on the parent dataset '{{ "
 "_selected[0].parent }}'?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить ВСЕ снимки на родительском наборе данных '{{ _selected[0].parent }}'?"
 
 msgid "Are you sure you want to delete the selected snapshot(s)?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить выбранные снимки?"
 
 msgid ""
 "Are you sure you want to delete this snapshot and all earlier snapshots on "
 "the same dataset?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить этот снимок и все более ранние снимки на том же наборе данных?"
 
 msgid ""
 "Are you sure you want to delete this snapshot and all later snapshots on the"
 " same dataset?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить этот снимок и все более поздние снимки на том же наборе данных?"
 
 msgid "Are you sure you want to delete?"
-msgstr ""
+msgstr "Вы уверены, что хотите удалить?"
 
 msgid "Are you sure you want to detach this device from the pool?"
-msgstr ""
+msgstr "Вы уверены, что хотите отсоединить это устройство от пула?"
 
 msgid ""
 "Are you sure you want to disable auto-unlock? The saved key or remote URL "
 "configuration will be removed and you will need to enter the passphrase "
 "manually after each reboot."
-msgstr ""
+msgstr "Вы уверены, что хотите отключить авторазблокировку? Сохраненный ключ или конфигурация удаленного URL будут удалены, и после каждой перезагрузки придётся вводить парольную фразу вручную."
 
 msgid "Are you sure you want to export?"
-msgstr ""
+msgstr "Вы уверены, что хотите выполнить экспорт?"
 
 msgid ""
 "Are you sure you want to promote this dataset? This detaches the clone from "
 "its origin snapshot dependency."
-msgstr ""
+msgstr "Вы уверены, что хотите сделать этот набор данных независимым (promote)? Это отсоединяет клон от зависимости от исходного снимка."
 
 msgid ""
 "Are you sure you want to replace this device? Resilvering will begin "
 "immediately."
-msgstr ""
+msgstr "Вы уверены, что хотите заменить это устройство? Начнётся восстановление (resilver)."
 
 msgid "Are you sure you want to rollback to this snapshot?"
-msgstr ""
+msgstr "Вы уверены, что хотите выполнить откат к этому снимку?"
 
 msgid ""
 "Are you sure you want to start a TRIM operation on this pool? This is only "
 "meaningful for SSD-backed pools."
-msgstr ""
+msgstr "Вы уверены, что хотите запустить операцию TRIM на этом пуле? Это имеет смысл только для пулов на SSD."
 
 msgid "Are you sure you want to start a scrub?"
-msgstr ""
+msgstr "Вы уверены, что хотите запустить очистку (scrub)?"
 
 msgid "Are you sure you want to stop the scrub?"
-msgstr ""
+msgstr "Вы уверены, что хотите остановить очистку (scrub)?"
 
 msgid "Are you sure you want to take this device offline?"
-msgstr ""
+msgstr "Вы уверены, что хотите перевести это устройство в автономный режим (offline)?"
 
 msgid ""
 "Are you sure you want to unload the encryption key? The dataset will become "
 "inaccessible until it is unlocked again."
-msgstr ""
+msgstr "Вы уверены, что хотите выгрузить ключ шифрования? Набор данных станет недоступным, пока ключ не будет загружен снова."
 
 msgid ""
 "Are you sure you want to upgrade this pool? This enables new feature flags "
 "and cannot be undone. The pool will no longer be accessible by older ZFS "
 "versions."
-msgstr ""
+msgstr "Вы уверены, что хотите обновить этот пул? Это включит новые функциональные флаги, и действие нельзя отменить. Пул станет недоступным для более старых версий ZFS."
 
 msgid ""
 "Are you sure? For a mirror or stripe pool this attaches the new device to "
@@ -196,44 +196,44 @@ msgid ""
 "device into a 2-way mirror (irreversible without full pool recreation). For "
 "a RAIDZ pool this expands the selected RAIDZ vdev by adding one device, "
 "permanently increasing its width."
-msgstr ""
+msgstr "Вы уверены? Для зеркального или striped-пула это присоединит новое устройство к выбранному существующему, расширяя зеркало или преобразуя stripe в 2-стороннее зеркало (без полного пересоздания пула необратимо). Для пула RAIDZ это расширит выбранный RAIDZ vdev, добавив одно устройство и навсегда увеличив его ширину."
 
 msgid "Ashift value"
 msgstr "Значение Ashift"
 
 msgid "At least five devices are required."
-msgstr ""
+msgstr "Требуется не менее пяти устройств."
 
 msgid "At least four devices are required."
-msgstr ""
+msgstr "Требуется не менее четырех устройств."
 
 msgid "At least three devices are required."
-msgstr ""
+msgstr "Требуется не менее трех устройств."
 
 msgid "At least two devices are required."
-msgstr ""
+msgstr "Требуется не менее двух устройств."
 
 msgid "At reboot"
-msgstr ""
+msgstr "При перезагрузке"
 
 msgid "Attach device"
-msgstr ""
+msgstr "Присоединить устройство"
 
 msgid "August"
-msgstr ""
+msgstr "Август"
 
 msgid "Auto-unlock"
-msgstr ""
+msgstr "Авторазблокировка"
 
 msgid "Auto-unlock at boot"
-msgstr ""
+msgstr "Авторазблокировка при загрузке"
 
 msgid "Auto-unlock disabled."
-msgstr ""
+msgstr "Авторазблокировка отключена."
 
 msgid ""
 "Auto-unlock enabled. The key will be loaded from the local keyfile at boot."
-msgstr ""
+msgstr "Авторазблокировка включена. Ключ будет загружаться из локального файла ключа при загрузке."
 
 msgid "Available"
 msgstr "Доступно"
@@ -242,261 +242,261 @@ msgid "Basic"
 msgstr "Основное"
 
 msgid "Bulk Delete"
-msgstr ""
+msgstr "Массовое удаление"
 
 msgid "By ID"
-msgstr ""
+msgstr "По ID"
 
 msgid "By Path"
 msgstr "По пути"
 
 msgid "Cache (L2ARC)"
-msgstr ""
+msgstr "Кэш (L2ARC)"
 
 msgid "Cancel vdev removal"
-msgstr ""
+msgstr "Отменить удаление vdev"
 
 msgid "Cancelling vdev removal ..."
-msgstr ""
+msgstr "Отмена удаления vdev ..."
 
 msgid "Cap"
-msgstr ""
+msgstr "Предел"
 
 msgid "Case sensitivity"
-msgstr ""
+msgstr "Чувствительность к регистру"
 
 msgid "Certain date"
-msgstr ""
+msgstr "Конкретная дата"
 
 msgid "Change encryption key"
-msgstr ""
+msgstr "Изменить ключ шифрования"
 
 msgid "Change key"
-msgstr ""
+msgstr "Изменить ключ"
 
 msgid "Changing encryption key ..."
-msgstr ""
+msgstr "Изменение ключа шифрования ..."
 
 msgid "Clear errors"
-msgstr ""
+msgstr "Сбросить ошибки"
 
 msgid "Clearing pool errors ..."
-msgstr ""
+msgstr "Сброс ошибок пула ..."
 
 msgid "Clone"
 msgstr "Клон"
 
 msgid "Clone dataset"
-msgstr ""
+msgstr "Клонировать набор данных"
 
 msgid "Clone name"
-msgstr ""
+msgstr "Имя клона"
 
 msgid "Clone path (within pool)"
-msgstr ""
+msgstr "Путь клона (внутри пула)"
 
 msgid "Clone snapshot"
-msgstr ""
+msgstr "Клонировать снимок"
 
 msgid "Cloning dataset ..."
-msgstr ""
+msgstr "Клонирование набора данных ..."
 
 msgid "Cloning snapshot ..."
-msgstr ""
+msgstr "Клонирование снимка ..."
 
 msgid "Comment"
-msgstr ""
+msgstr "Комментарий"
 
 msgid "Compress ratio"
-msgstr ""
+msgstr "Коэффициент сжатия"
 
 msgid "Compression"
-msgstr ""
+msgstr "Сжатие"
 
 msgid "Compression type"
-msgstr ""
+msgstr "Тип сжатия"
 
 msgid "Confirm new passphrase / key"
-msgstr ""
+msgstr "Подтвердите новую парольную фразу / ключ"
 
 msgid "Confirm passphrase"
-msgstr ""
+msgstr "Подтвердите парольную фразу"
 
 msgid "Confirm passphrase / key"
-msgstr ""
+msgstr "Подтвердите парольную фразу / ключ"
 
 msgid "Create"
-msgstr ""
+msgstr "Создать"
 
 msgid "Created pool."
-msgstr ""
+msgstr "Пул создан."
 
 msgid "Created replication job."
-msgstr ""
+msgstr "Задание репликации создано."
 
 msgid "Created scrub job."
-msgstr ""
+msgstr "Задание очистки создано."
 
 msgid "Created snapshot job."
-msgstr ""
+msgstr "Задание снимков создано."
 
 msgid "Creating encrypted filesystem ..."
-msgstr ""
+msgstr "Создание зашифрованной файловой системы ..."
 
 msgid "Creating recursive snapshot ..."
-msgstr ""
+msgstr "Создание рекурсивных снимков ..."
 
 msgid "Creating snapshot ..."
-msgstr ""
+msgstr "Создание снимка ..."
 
 msgid "Current passphrase / key"
-msgstr ""
+msgstr "Текущая парольная фраза / ключ"
 
 msgid "DEGRADED"
-msgstr ""
+msgstr "ДЕГРАДИРОВАН"
 
 msgid "Daily"
-msgstr ""
+msgstr "Ежедневно"
 
 msgid "Dataset"
-msgstr ""
+msgstr "Набор данных"
 
 msgid "Dataset cloned."
-msgstr ""
+msgstr "Набор данных клонирован."
 
 msgid ""
 "Dataset path on the destination (e.g. backup/replica). For remote, this is "
 "the dataset path on the remote host."
-msgstr ""
+msgstr "Путь набора данных на целевой системе (например, backup/replica). Для удалённого хоста — путь набора данных на удалённом хосте."
 
 msgid "Dataset promoted."
-msgstr ""
+msgstr "Набор данных повышен (promote)."
 
 msgid "Dataset renamed."
-msgstr ""
+msgstr "Набор данных переименован."
 
 msgid "Datasets"
-msgstr ""
+msgstr "Наборы данных"
 
 msgid "Date/Time"
-msgstr ""
+msgstr "Дата/время"
 
 msgid "Day of month"
-msgstr ""
+msgstr "День месяца"
 
 msgid "Day of week"
-msgstr ""
+msgstr "День недели"
 
 msgid "December"
-msgstr ""
+msgstr "Декабрь"
 
 msgid "Decryption passphrase (optional)"
-msgstr ""
+msgstr "Парольная фраза для расшифровки (необязательно)"
 
 msgid "Dedup"
-msgstr ""
+msgstr "Дедупликация"
 
 msgid "Default (128K)"
-msgstr ""
+msgstr "По умолчанию (128K)"
 
 msgid "Delete"
 msgstr "Удалить"
 
 msgid "Delete all snapshots on parent dataset"
-msgstr ""
+msgstr "Удалить все снимки на родительском наборе данных"
 
 msgid "Delete missing"
-msgstr ""
+msgstr "Удалить отсутствующие"
 
 msgid "Delete recursively"
-msgstr ""
+msgstr "Удалить рекурсивно"
 
 msgid "Delete this and all earlier snapshots"
-msgstr ""
+msgstr "Удалить этот и все более ранние снимки"
 
 msgid "Delete this and all later snapshots"
-msgstr ""
+msgstr "Удалить этот и все более поздние снимки"
 
 msgid "Deleting all snapshots ..."
-msgstr ""
+msgstr "Удаление всех снимков ..."
 
 msgid "Deleting object ..."
-msgstr ""
+msgstr "Удаление объекта ..."
 
 msgid "Deleting pool ..."
-msgstr ""
+msgstr "Удаление пула ..."
 
 msgid "Deleting snapshot ..."
-msgstr ""
+msgstr "Удаление снимка ..."
 
 msgid "Deleting snapshot recursively ..."
-msgstr ""
+msgstr "Рекурсивное удаление снимка ..."
 
 msgid "Deleting snapshots ..."
-msgstr ""
+msgstr "Удаление снимков ..."
 
 msgid "Destination"
-msgstr ""
+msgstr "Назначение"
 
 msgid "Destination dataset"
-msgstr ""
+msgstr "Целевой набор данных"
 
 msgid "Detach device"
-msgstr ""
+msgstr "Отсоединить устройство"
 
 msgid "Details"
 msgstr "Свойства"
 
 msgid "Device"
-msgstr ""
+msgstr "Устройство"
 
 msgid "Device Attach"
-msgstr ""
+msgstr "Присоединение устройства"
 
 msgid "Device Detach"
-msgstr ""
+msgstr "Отсоединение устройства"
 
 msgid "Device Offline"
-msgstr ""
+msgstr "Отключение устройства"
 
 msgid "Device Online"
-msgstr ""
+msgstr "Включение устройства"
 
 msgid "Device Replace"
-msgstr ""
+msgstr "Замена устройства"
 
 msgid "Device alias"
 msgstr "Псевдонимы устройства"
 
 msgid "Device to detach"
-msgstr ""
+msgstr "Устройство для отсоединения"
 
 msgid "Device to replace"
-msgstr ""
+msgstr "Устройство для замены"
 
 msgid "Device type"
-msgstr ""
+msgstr "Тип устройства"
 
 msgid "Devices"
 msgstr "Устройства"
 
 msgid "Diff"
-msgstr ""
+msgstr "Различия"
 
 msgid "Disable auto-unlock at boot"
-msgstr ""
+msgstr "Отключить авторазблокировку при загрузке"
 
 msgid "Disabling auto-unlock ..."
-msgstr ""
+msgstr "Отключение авторазблокировки ..."
 
 msgid "Discover"
-msgstr ""
+msgstr "Найти"
 
 msgid ""
 "Displays the health of all ZFS pools with traffic-light status. Green = "
 "healthy, orange = >80% full, red = degraded/faulted/errors/>90% full. Click "
 "a pool to view details."
-msgstr ""
+msgstr "Показывает состояние всех пулов ZFS со светофорной индикацией. Зелёный — исправен, оранжевый — занято более 80%, красный — деградирован/отказ/ошибки/занято более 90%. Щелкните пул для просмотра подробностей."
 
 msgid ""
 "Do not create a new snapshot. Instead, replicate the most recent existing "
@@ -504,124 +504,124 @@ msgid ""
 "manages snapshots for this dataset — this is the recommended approach when "
 "replicating to multiple destinations or at different frequencies, as it "
 "avoids conflicts between replication chains."
-msgstr ""
+msgstr "Не создавать новый снимок. Вместо этого реплицировать самый последний существующий снимок, соответствующий префиксу. Используйте, если отдельное задание снимков уже управляет снимками для этого набора данных — это рекомендуемый подход при репликации в несколько назначений или с разной частотой, так как позволяет избежать конфликтов между цепочками репликации."
 
 msgid "Do you really want to expand the ZFS pool?"
-msgstr ""
+msgstr "Вы действительно хотите расширить пул ZFS?"
 
 msgid "Docs"
-msgstr ""
+msgstr "Документация"
 
 msgid "Edit"
-msgstr ""
+msgstr "Изменить"
 
 msgid "Edit property"
-msgstr ""
+msgstr "Изменить свойство"
 
 msgid "Enable auto-unlock"
-msgstr ""
+msgstr "Включить авторазблокировку"
 
 msgid "Enable auto-unlock at boot (local file)"
-msgstr ""
+msgstr "Включить авторазблокировку при загрузке (локальный файл)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
-msgstr ""
+msgstr "Включить авторазблокировку при загрузке (удалённый HTTPS)"
 
 msgid "Enable auto-unlock — local file"
-msgstr ""
+msgstr "Включить авторазблокировку — локальный файл"
 
 msgid "Enable auto-unlock — remote HTTPS"
-msgstr ""
+msgstr "Включить авторазблокировку — удалённый HTTPS"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Включено"
 
 msgid "Enabling auto-unlock ..."
-msgstr ""
+msgstr "Включение авторазблокировки ..."
 
 msgid "Encrypted filesystem created."
-msgstr ""
+msgstr "Зашифрованная файловая система создана."
 
 msgid "Encryption"
-msgstr ""
+msgstr "Шифрование"
 
 msgid "Encryption key changed."
-msgstr ""
+msgstr "Ключ шифрования изменён."
 
 msgid "Encryption key loaded."
-msgstr ""
+msgstr "Ключ шифрования загружен."
 
 msgid "Encryption key unloaded."
-msgstr ""
+msgstr "Ключ шифрования выгружен."
 
 msgid "Error"
-msgstr ""
+msgstr "Ошибка"
 
 msgid "Event"
-msgstr ""
+msgstr "Событие"
 
 msgid "Every N day of month"
-msgstr ""
+msgstr "Каждый N-й день месяца"
 
 msgid "Every N hour"
-msgstr ""
+msgstr "Каждые N часов"
 
 msgid "Every N minute"
-msgstr ""
+msgstr "Каждые N минут"
 
 msgid "Expand"
 msgstr "Расширить"
 
 msgid "Expand pool"
-msgstr ""
+msgstr "Расширить пул"
 
 msgid "Expanded pool."
-msgstr ""
+msgstr "Пул расширен."
 
 msgid "Exporting pool ..."
-msgstr ""
+msgstr "Экспорт пула ..."
 
 msgid "Extra module options"
-msgstr ""
+msgstr "Дополнительные параметры модуля"
 
 msgid "FAULTED"
-msgstr ""
+msgstr "ПОВРЕЖДЁН"
 
 msgid "February"
-msgstr ""
+msgstr "Февраль"
 
 msgid ""
 "Filename case sensitivity for the pool's root dataset. Cannot be changed "
 "after creation."
-msgstr ""
+msgstr "Чувствительность имён файлов к регистру для корневого набора данных пула. Нельзя изменить после создания."
 
 msgid "Filename case sensitivity. Cannot be changed after creation."
-msgstr ""
+msgstr "Чувствительность имён файлов к регистру. Нельзя изменить после создания."
 
 msgid "Filesystem added."
-msgstr ""
+msgstr "Файловая система добавлена."
 
 msgid "Fix packages"
-msgstr ""
+msgstr "Исправить пакеты"
 
 msgid "Fixing packages ..."
-msgstr ""
+msgstr "Исправление пакетов ..."
 
 msgid "Force creation"
 msgstr "Создать принудительно"
 
 msgid "Force import"
-msgstr ""
+msgstr "Принудительный импорт"
 
 msgid ""
 "Force import even if the pool appears to be in use or was not cleanly "
 "exported."
-msgstr ""
+msgstr "Принудительный импорт, даже если пул используется или был экспортирован нештатно."
 
 msgid ""
 "Forces the creation of the Vded even if errors are reported. Use with "
 "extreme caution!"
-msgstr ""
+msgstr "Создать vdev принудительно, даже если сообщается об ошибках. Используйте с крайней осторожностью!"
 
 msgid ""
 "Forces the creation of the pool even if errors are reported. Use with "
@@ -629,181 +629,182 @@ msgid ""
 msgstr "Создать принудительно, даже если пул выдаёт ошибку. Использовать с особой осторожностью."
 
 msgid "Frag"
-msgstr ""
+msgstr "Фрагментация"
 
 msgid "Free"
-msgstr ""
+msgstr "Свободно"
 
 msgid "Friday"
-msgstr ""
+msgstr "Пятница"
 
 msgid "Has children"
-msgstr ""
+msgstr "Есть дочерние наборы"
 
 msgid "Has shares"
-msgstr ""
+msgstr "Есть общие ресурсы"
 
 msgid "Health"
-msgstr ""
+msgstr "Состояние"
 
 msgid "History"
-msgstr ""
+msgstr "История"
 
 msgid "Hits"
-msgstr ""
+msgstr "Попадания"
 
 msgid "Hostname or IP address of the remote ZFS host."
-msgstr ""
+msgstr "Имя хоста или IP-адрес удалённого ZFS-хоста."
 
 msgid "Hot spare"
-msgstr ""
+msgstr "Горячий резерв"
 
 msgid "Hour"
-msgstr ""
+msgstr "Час"
 
 msgid "Hourly"
-msgstr ""
+msgstr "Ежечасно"
 
 msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
-msgstr ""
+msgstr "Время ожидания доступности сети перед отменой попытки. Увеличьте, если сеть при загрузке поднимается медленно."
 
 msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
 "encrypted value by running -- echo -n 'YOUR_KEY' | openssl enc -aes-256-cbc "
 "-pbkdf2 -base64 -pass pass:DECRYPTION_PASSPHRASE"
-msgstr ""
+msgstr "Если задано, удалённый сервер должен отдавать ключ, зашифрованный OpenSSL. Сгенерируйте зашифрованное значение командой -- echo -n 'YOUR_KEY' | openssl enc -aes-256-cbc -pbkdf2 -base64 -pass pass:DECRYPTION_PASSPHRASE"
 
 msgid "Import"
-msgstr ""
+msgstr "Импортировать"
 
 msgid "Import / Export"
-msgstr ""
+msgstr "Импорт / экспорт"
 
 msgid "Import all available pools"
-msgstr ""
+msgstr "Импортировать все доступные пулы"
 
 msgid "Import pool(s)"
-msgstr ""
+msgstr "Импортировать пул(ы)"
 
 msgid "Importing pool ..."
-msgstr ""
+msgstr "Импорт пула ..."
 
 msgid "Inherit from parent"
-msgstr ""
+msgstr "Наследовать от родителя"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "Без учёта регистра"
 
 msgid "Is encryption root"
-msgstr ""
+msgstr "Является корнем шифрования"
 
 msgid "January"
-msgstr ""
+msgstr "Январь"
 
 msgid "Job"
-msgstr ""
+msgstr "Задание"
 
 msgid "July"
-msgstr ""
+msgstr "Июль"
 
 msgid "June"
-msgstr ""
+msgstr "Июнь"
 
 msgid "Keep"
-msgstr ""
+msgstr "Хранить"
 
 msgid "Keep snapshots on source"
-msgstr ""
+msgstr "Хранить снимки на источнике"
 
 msgid "Key URL"
-msgstr ""
+msgstr "URL ключа"
 
 msgid "Key status"
-msgstr ""
+msgstr "Статус ключа"
 
 msgid "Last scrub"
-msgstr ""
+msgstr "Последняя очистка (scrub)"
 
 msgid "Level"
-msgstr ""
+msgstr "Уровень"
 
 msgid "Load encryption key"
-msgstr ""
+msgstr "Загрузить ключ шифрования"
 
 msgid "Load key"
-msgstr ""
+msgstr "Загрузить ключ"
 
 msgid "Load key (unlock)"
-msgstr ""
+msgstr "Загрузить ключ (разблокировать)"
 
 msgid "Loading encryption key ..."
-msgstr ""
+msgstr "Загрузка ключа шифрования ..."
 
 msgid "Local"
-msgstr ""
+msgstr "Локальный"
 
 msgid "Log (ZIL/SLOG)"
-msgstr ""
+msgstr "Журнал (ZIL/SLOG)"
 
 msgid "March"
-msgstr ""
+msgstr "Март"
 
 msgid "Maximum ARC size (MiB)"
-msgstr ""
+msgstr "Максимальный размер ARC (МиБ)"
 
 msgid ""
 "Maximum size of the ZFS ARC cache in MiB. Set to 0 for no limit (ZFS "
-"default). A typical value is 50% of installed RAM (e.g. 16384 for 16 GiB)."
+"default). Enter the value in MiB, e.g. 16384 for a 16 GiB limit. A typical "
+"value is 50% of installed RAM."
 msgstr ""
 
 msgid "May"
-msgstr ""
+msgstr "Май"
 
 msgid "May include sub-datasets, e.g. secure/clone1"
-msgstr ""
+msgstr "Может включать дочерние наборы данных, например secure/clone1"
 
 msgid "Message"
-msgstr ""
+msgstr "Сообщение"
 
 msgid "Minimum ARC size (MiB)"
-msgstr ""
+msgstr "Минимальный размер ARC (МиБ)"
 
 msgid ""
 "Minimum size the ARC will shrink to under memory pressure, in MiB. Set to 0 "
 "to use the ZFS default."
-msgstr ""
+msgstr "Минимальный размер, до которого может уменьшаться ARC при нехватке памяти, в МиБ. 0 — использовать значение ZFS по умолчанию."
 
 msgid "Minute"
-msgstr ""
+msgstr "Минута"
 
 msgid "Mirror"
 msgstr "Зеркало"
 
 msgid "Misses"
-msgstr ""
+msgstr "Промахи"
 
 msgid "Missing ZFS mntent entries added."
-msgstr ""
+msgstr "Отсутствующие записи ZFS mntent добавлены."
 
 msgid "Mixed"
-msgstr ""
+msgstr "Смешанный"
 
 msgid "Modified"
 msgstr "Изменненный"
 
 msgid "Monday"
-msgstr ""
+msgstr "Понедельник"
 
 msgid "Month"
-msgstr ""
+msgstr "Месяц"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Ежемесячно"
 
 msgid "Mounted"
-msgstr ""
+msgstr "Смонтирован"
 
 msgid "Mountpoint"
 msgstr "Точка монтирования"
@@ -812,40 +813,40 @@ msgid "Name"
 msgstr "Имя"
 
 msgid "Name of the new clone, created in the same parent as the source."
-msgstr ""
+msgstr "Имя нового клона, создаваемого в том же родительском наборе данных, что и источник."
 
 msgid "Name of the specific pool to import."
-msgstr ""
+msgstr "Имя конкретного пула для импорта."
 
 msgid "Network timeout (seconds)"
-msgstr ""
+msgstr "Тайм-аут сети (секунды)"
 
 msgid "New Property"
-msgstr ""
+msgstr "Новое свойство"
 
 msgid "New device to attach"
-msgstr ""
+msgstr "Новое устройство для присоединения"
 
 msgid "New name"
-msgstr ""
+msgstr "Новое имя"
 
 msgid "New passphrase / key"
-msgstr ""
+msgstr "Новая парольная фраза / ключ"
 
 msgid "New passphrases do not match."
-msgstr ""
+msgstr "Новые парольные фразы не совпадают."
 
 msgid "New property"
-msgstr ""
+msgstr "Новое свойство"
 
 msgid "No ZFS pools found."
-msgstr ""
+msgstr "Пулы ZFS не найдены."
 
 msgid "None"
 msgstr "Ни один"
 
 msgid "November"
-msgstr ""
+msgstr "Ноябрь"
 
 msgid ""
 "Number of replication snapshots to keep on the source after each successful "
@@ -853,121 +854,121 @@ msgid ""
 "replication jobs share the same dataset and prefix — prefer 0 and manage "
 "retention with a dedicated snapshot job instead. Ignored when 'Use existing "
 "snapshots' is enabled."
-msgstr ""
+msgstr "Сколько снимков репликации хранить на источнике после каждой успешной отправки. 0 — хранить все. Обрезка исходных снимков может разорвать инкрементальные цепочки, если несколько заданий репликации используют один и тот же набор данных и префикс — лучше оставить 0 и управлять удержанием с помощью отдельного задания снимков. Игнорируется, если включено «Использовать существующие снимки»."
 
 msgid "OFFLINE"
-msgstr ""
+msgstr "ОФЛАЙН"
 
 msgid "OK"
-msgstr ""
+msgstr "ОК"
 
 msgid "ONLINE"
-msgstr ""
+msgstr "ОНЛАЙН"
 
 msgid "Object deleted."
-msgstr ""
+msgstr "Объект удалён."
 
 msgid "October"
-msgstr ""
+msgstr "Октябрь"
 
 msgid "Offline device"
-msgstr ""
+msgstr "Отключить устройство"
 
 msgid "Online device"
-msgstr ""
+msgstr "Включить устройство"
 
 msgid "Only alphanumeric characters, hyphens, and underscores are allowed."
-msgstr ""
+msgstr "Разрешены только буквы, цифры, дефисы и подчеркивания."
 
 msgid "Only send an email if the job exits with an error."
-msgstr ""
+msgstr "Отправлять письмо, только если задание завершилось с ошибкой."
 
 msgid "Optional mountpoint for the pool. Default is to use the pool name."
-msgstr ""
+msgstr "Необязательная точка монтирования для пула. По умолчанию используется имя пула."
 
 msgid "Optional mountpoint. Default is to use the dataset path."
-msgstr ""
+msgstr "Необязательная точка монтирования. По умолчанию используется путь набора данных."
 
 msgid "Origin"
-msgstr ""
+msgstr "Исходный снимок"
 
 msgid "Packages fixed."
-msgstr ""
+msgstr "Пакеты исправлены."
 
 msgid "Parent"
-msgstr ""
+msgstr "Родительский"
 
 msgid "Passphrase"
-msgstr ""
+msgstr "Парольная фраза"
 
 msgid "Passphrase / key"
-msgstr ""
+msgstr "Парольная фраза / ключ"
 
 msgid "Passphrases do not match."
-msgstr ""
+msgstr "Парольные фразы не совпадают."
 
 msgid "Path"
-msgstr ""
+msgstr "Путь"
 
 msgid "Pause scrub"
-msgstr ""
+msgstr "Приостановить очистку"
 
 msgid "Pausing scrub ..."
-msgstr ""
+msgstr "Приостановка очистки ..."
 
 msgid "Pool"
-msgstr ""
+msgstr "Пул"
 
 msgid "Pool deleted."
-msgstr ""
+msgstr "Пул удалён."
 
 msgid "Pool errors cleared."
-msgstr ""
+msgstr "Ошибки пула сброшены."
 
 msgid "Pool exported."
-msgstr ""
+msgstr "Пул экспортирован."
 
 msgid "Pool imported."
-msgstr ""
+msgstr "Пул импортирован."
 
 msgid "Pool name"
-msgstr ""
+msgstr "Имя пула"
 
 msgid "Pool root"
-msgstr ""
+msgstr "Корень пула"
 
 msgid "Pool type"
 msgstr "Тип пула"
 
 msgid "Pool upgraded."
-msgstr ""
+msgstr "Пул обновлён."
 
 msgid "Pools"
-msgstr ""
+msgstr "Пулы"
 
 msgid "Prefix"
 msgstr "Префикс"
 
 msgid "Promote"
-msgstr ""
+msgstr "Повысить (promote)"
 
 msgid "Promoting dataset ..."
-msgstr ""
+msgstr "Повышение набора данных ..."
 
 msgid "Properties"
-msgstr ""
+msgstr "Свойства"
 
 msgid "Properties saved."
-msgstr ""
+msgstr "Свойства сохранены."
 
 msgid "Property"
 msgstr "Свойства"
 
 msgid "Quick recursive snapshot"
-msgstr ""
+msgstr "Быстрый рекурсивный снимок"
 
 msgid "Quick snapshot"
-msgstr ""
+msgstr "Быстрый снимок"
 
 msgid "RAID-Z1"
 msgstr "RAID-Z1"
@@ -979,261 +980,261 @@ msgid "RAID-Z3"
 msgstr "RAID-Z3"
 
 msgid "REMOVED"
-msgstr ""
+msgstr "ИЗВЛЕЧЁН"
 
 msgid "Raw send"
-msgstr ""
+msgstr "Отправка без расшифровки (raw send)"
 
 msgid "Record size"
-msgstr ""
+msgstr "Размер записи"
 
 msgid "Recursive"
-msgstr ""
+msgstr "Рекурсивно"
 
 msgid "Recursive snapshot created."
-msgstr ""
+msgstr "Рекурсивный снимок создан."
 
 msgid "Refer"
-msgstr "Отсылка"
+msgstr "Ссылается"
 
 msgid "Referenced"
-msgstr ""
+msgstr "Ссылается (REFER)"
 
 msgid "Remote"
-msgstr ""
+msgstr "Удалённый"
 
 msgid "Remote auto-unlock enabled. The key will be fetched at boot."
-msgstr ""
+msgstr "Удалённая авторазблокировка включена. Ключ будет запрашиваться при загрузке."
 
 msgid "Remote host"
-msgstr ""
+msgstr "Удаленный хост"
 
 msgid "Removal state"
-msgstr ""
+msgstr "Состояние удаления"
 
 msgid "Removal status"
-msgstr ""
+msgstr "Статус удаления"
 
 msgid "Remove Vdev"
-msgstr ""
+msgstr "Удалить vdev"
 
 msgid "Remove vdev"
-msgstr ""
+msgstr "Удалить vdev"
 
 msgid "Removing stale ZFS mntent entries ..."
-msgstr ""
+msgstr "Удаление устаревших записей ZFS mntent ..."
 
 msgid "Rename"
-msgstr ""
+msgstr "Переименовать"
 
 msgid "Rename dataset"
-msgstr ""
+msgstr "Переименовать набор данных"
 
 msgid "Renaming dataset ..."
-msgstr ""
+msgstr "Переименование набора данных ..."
 
 msgid "Replace device"
-msgstr ""
+msgstr "Заменить устройство"
 
 msgid "Replacement device"
-msgstr ""
+msgstr "Заменяющее устройство"
 
 msgid "Replication Jobs"
-msgstr ""
+msgstr "Задания репликации"
 
 msgid ""
 "Replication snapshots will be named <prefix>-YYYYMMDD-HHMMSS. When 'Use "
 "existing snapshots' is enabled, this must exactly match the prefix used by "
 "the snapshot job that manages this dataset (e.g. 'auto') — a mismatch will "
 "cause replication to fail with 'No snapshots found'."
-msgstr ""
+msgstr "Снимки репликации будут называться <prefix>-YYYYMMDD-HHMMSS. Если включено «Использовать существующие снимки», префикс должен точно совпадать с префиксом задания снимков, управляющего этим набором данных (например, 'auto') — иначе репликация завершится ошибкой «Снимки не найдены»."
 
 msgid "Resume scrub"
-msgstr ""
+msgstr "Возобновить очистку"
 
 msgid "Resuming scrub ..."
-msgstr ""
+msgstr "Возобновление очистки ..."
 
 msgid "Rollback"
 msgstr "Откатить"
 
 msgid "Rolling back snapshot ..."
-msgstr ""
+msgstr "Откат снимка ..."
 
 msgid "Run"
-msgstr ""
+msgstr "Запустить"
 
 msgid "Run now"
-msgstr ""
+msgstr "Запустить сейчас"
 
 msgid "Run replication job"
-msgstr ""
+msgstr "Запустить задание репликации"
 
 msgid "Run snapshot job"
-msgstr ""
+msgstr "Запустить задание снимков"
 
 msgid "SSH Certificate"
-msgstr ""
+msgstr "Сертификат SSH"
 
 msgid ""
 "SSH key pair to authenticate with the remote host. Create one under System >"
 " Certificates > SSH, then use Copy to Remote to authorize it."
-msgstr ""
+msgstr "Пара ключей SSH для аутентификации на удаленном хосте. Создайте её в Система › Сертификаты › SSH, затем используйте «Копировать на удаленный хост» для авторизации."
 
 msgid "SSH port"
-msgstr ""
+msgstr "Порт SSH"
 
 msgid "SSH user"
-msgstr ""
+msgstr "Пользователь SSH"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Суббота"
 
 msgid ""
 "Saves the passphrase to /etc/zfs/keys/ so the dataset unlocks automatically "
 "on startup."
-msgstr ""
+msgstr "Сохраняет парольную фразу в /etc/zfs/keys/, чтобы набор данных разблокировался автоматически при запуске."
 
 msgid ""
 "Saves the passphrase unencrypted to /etc/zfs/keys/ so the dataset unlocks "
 "automatically on startup. Protects against drive theft but not theft of the "
 "whole server."
-msgstr ""
+msgstr "Сохраняет парольную фразу в /etc/zfs/keys/ в незашифрованном виде, чтобы набор данных разблокировался автоматически при запуске. Защищает от кражи дисков, но не от кражи всего сервера."
 
 msgid "Scan for and import all pools not currently imported."
-msgstr ""
+msgstr "Найти и импортировать все пулы, которые ещё не импортированы."
 
 msgid "Schedule"
-msgstr ""
+msgstr "Расписание"
 
 msgid "Scheduling"
-msgstr ""
+msgstr "Планирование"
 
 msgid "Scrub"
-msgstr "Очистить"
+msgstr "Очистка"
 
 msgid "Scrub Jobs"
-msgstr ""
+msgstr "Задания очистки"
 
 msgid "Scrub paused."
-msgstr ""
+msgstr "Очистка приостановлена."
 
 msgid "Scrub resumed."
-msgstr ""
+msgstr "Очистка возобновлена."
 
 msgid "Scrub started."
-msgstr ""
+msgstr "Очистка запущена."
 
 msgid "Scrub started. Monitor progress in the Pools tab."
-msgstr ""
+msgstr "Очистка запущена. Отслеживайте прогресс на вкладке «Пулы»."
 
 msgid "Scrub state"
-msgstr ""
+msgstr "Состояние очистки"
 
 msgid "Scrub status"
-msgstr ""
+msgstr "Статус очистки"
 
 msgid "Scrub stopped."
-msgstr ""
+msgstr "Очистка остановлена."
 
 msgid "Send email on error only"
-msgstr ""
+msgstr "Отправлять письмо только при ошибке"
 
 msgid "Send output via email"
-msgstr ""
+msgstr "Отправлять вывод по email"
 
 msgid "Send the command output via email on completion."
-msgstr ""
+msgstr "Отправлять вывод команды по email по завершении."
 
 msgid "Sensitive"
-msgstr ""
+msgstr "С учётом регистра"
 
 msgid "Sensitive (default)"
-msgstr ""
+msgstr "С учётом регистра (по умолчанию)"
 
 msgid "September"
-msgstr ""
+msgstr "Сентябрь"
 
 msgid "Set ashift"
 msgstr "Установить Ashift."
 
 msgid "Settings"
-msgstr ""
+msgstr "Настройки"
 
 msgid "Size"
 msgstr "Размер"
 
 msgid "Skip certificate verification"
-msgstr ""
+msgstr "Пропускать проверку сертификата"
 
 msgid "Snapshot Diff"
-msgstr ""
+msgstr "Сравнение снимков"
 
 msgid "Snapshot Jobs"
-msgstr ""
+msgstr "Задания снимков"
 
 msgid "Snapshot added."
-msgstr ""
+msgstr "Снимок добавлен."
 
 msgid "Snapshot and replicate the dataset and all its children."
-msgstr ""
+msgstr "Создавать снимки набора данных и всех его дочерних наборов и реплицировать их."
 
 msgid "Snapshot cloned."
-msgstr ""
+msgstr "Снимок клонирован."
 
 msgid "Snapshot created."
-msgstr ""
+msgstr "Снимок создан."
 
 msgid "Snapshot deleted recursively."
-msgstr ""
+msgstr "Снимки удалены рекурсивно."
 
 msgid "Snapshot deleted."
-msgstr ""
+msgstr "Снимок удален."
 
 msgid "Snapshot prefix"
-msgstr ""
+msgstr "Префикс снимков"
 
 msgid "Snapshot rolled back."
-msgstr ""
+msgstr "Откат к снимку выполнен."
 
 msgid ""
 "Snapshot the dataset and all its children. Retention pruning counts "
 "generations at the parent level and destroys each expired generation across "
 "all children."
-msgstr ""
+msgstr "Создавать снимки набора данных и всех его дочерних наборов. Очистка старых снимков (pruning) считает поколения на уровне родителя и удаляет устаревшие поколения во всех дочерних наборах."
 
 msgid "Snapshot this dataset and all its children."
-msgstr ""
+msgstr "Создавать снимки этого набора данных и всех его дочерних наборов."
 
 msgid "Snapshots"
 msgstr "Снимки"
 
 msgid "Snapshots deleted."
-msgstr ""
+msgstr "Снимки удалены."
 
 msgid "Snapshots will be named <prefix>-YYYYMMDD-HHMMSS."
-msgstr ""
+msgstr "Снимки будут называться <prefix>-YYYYMMDD-HHMMSS."
 
 msgid "Source"
 msgstr "Источник"
 
 msgid "Source dataset"
-msgstr ""
+msgstr "Исходный набор данных"
 
 msgid "Source name"
-msgstr ""
+msgstr "Исходное имя"
 
 msgid "Source path"
-msgstr ""
+msgstr "Исходный путь"
 
 msgid "Source pool"
-msgstr ""
+msgstr "Исходный пул"
 
 msgid "Special (metadata)"
-msgstr ""
+msgstr "Специальный (метаданные)"
 
 msgid "Specifies which device alias should be used."
-msgstr ""
+msgstr "Определяет, какой псевдоним устройства следует использовать."
 
 msgid ""
 "Specifies which device alias should be used. Don't change unless needed."
@@ -1243,204 +1244,204 @@ msgid "Specify ashift value. Only use if you are sure you need it."
 msgstr "Укажите значение Ashift. Используйте только если уверены."
 
 msgid "Stale ZFS mntent entries removed."
-msgstr ""
+msgstr "Устаревшие записи ZFS mntent удалены."
 
 msgid "Start scrub"
-msgstr ""
+msgstr "Запустить очистку"
 
 msgid "Starting TRIM ..."
-msgstr ""
+msgstr "Запуск TRIM ..."
 
 msgid "Starting scrub ..."
-msgstr ""
+msgstr "Запуск очистки ..."
 
 msgid "Status"
 msgstr "Статус"
 
 msgid "Stop scrub"
-msgstr ""
+msgstr "Остановить очистку"
 
 msgid "Stopping scrub ..."
-msgstr ""
+msgstr "Остановка очистки ..."
 
 msgid "Sunday"
-msgstr ""
+msgstr "Воскресенье"
 
 msgid "Synchronising ZFS mntent entries ..."
-msgstr ""
+msgstr "Синхронизация записей ZFS mntent ..."
 
 msgid "TRIM started."
-msgstr ""
+msgstr "TRIM запущен."
 
 msgid "The field should only contain * or a comma separated list of values."
-msgstr ""
+msgstr "Поле должно содержать только * или список значений, разделённых запятыми."
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
 "is never stored on this machine, protecting against theft of the whole "
 "server. Requires network access during boot."
-msgstr ""
+msgstr "Парольная фраза будет запрашиваться с удалённого HTTPS-сервера при загрузке. Ключ никогда не хранится на этой машине, что защищает от кражи всего сервера. Требуется доступ к сети при загрузке."
 
 msgid ""
 "The passphrase will be saved unencrypted to /etc/zfs/keys/ on this machine. "
 "Protects against drive theft but not theft of the whole server."
-msgstr ""
+msgstr "Парольная фраза будет сохранена в незашифрованном виде в /etc/zfs/keys/ на этой машине. Защищает от кражи дисков, но не от кражи всего сервера."
 
 msgid "Thin provisioning"
 msgstr "Тонкая настройка"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Четверг"
 
 msgid "Time of execution"
-msgstr ""
+msgstr "Время выполнения"
 
 msgid "Trim"
-msgstr ""
+msgstr "TRIM"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Вторник"
 
 msgid "Type"
 msgstr "Тип"
 
 msgid "UNAVAIL"
-msgstr ""
+msgstr "НЕДОСТУПЕН"
 
 msgid "UNKNOWN"
-msgstr ""
+msgstr "НЕИЗВЕСТНО"
 
 msgid "URL must start with https://"
-msgstr ""
+msgstr "URL должен начинаться с https://"
 
 msgid "Unit"
-msgstr ""
+msgstr "Единица"
 
 msgid "Unload key (lock)"
-msgstr ""
+msgstr "Выгрузить ключ (заблокировать)"
 
 msgid "Unloading encryption key ..."
-msgstr ""
+msgstr "Выгрузка ключа шифрования ..."
 
 msgid "Updated replication job."
-msgstr ""
+msgstr "Задание репликации обновлено."
 
 msgid "Updated scrub job."
-msgstr ""
+msgstr "Задание очистки обновлено."
 
 msgid "Updated snapshot job."
-msgstr ""
+msgstr "Задание снимков обновлено."
 
 msgid "Upgrade"
-msgstr ""
+msgstr "Обновить"
 
 msgid "Upgrading pool ..."
-msgstr ""
+msgstr "Обновление пула ..."
 
 msgid "Use ZFS bookmarks"
-msgstr ""
+msgstr "Использовать закладки ZFS"
 
 msgid ""
 "Use default (128K) for general use. Use 4K-16K for databases, 1M for large "
 "files/media."
-msgstr ""
+msgstr "Используйте значение по умолчанию (128K) для общего применения. 4K–16K — для баз данных, 1M — для больших файлов и медиа."
 
 msgid "Use existing snapshots"
-msgstr ""
+msgstr "Использовать существующие снимки"
 
 msgid ""
 "Use zfs send -w to send encrypted data without decrypting. Requires "
 "encryption on the source dataset."
-msgstr ""
+msgstr "Использует zfs send -w для отправки зашифрованных данных без расшифровки. Требуется шифрование на исходном наборе данных."
 
 msgid "Used"
 msgstr "Использовано"
 
 msgid "Used (%)"
-msgstr ""
+msgstr "Использовано (%)"
 
 msgid ""
 "User on the remote host with permission to run zfs receive. Use 'zfs allow' "
 "on the remote to grant non-root access."
-msgstr ""
+msgstr "Пользователь на удалённом хосте с правом выполнять zfs receive. Предоставьте доступ без root командой zfs allow на удалённом хосте."
 
 msgid "Value"
 msgstr "Значение"
 
 msgid "Vdev removal cancelled."
-msgstr ""
+msgstr "Удаление vdev отменено."
 
 msgid "Vdev to remove"
-msgstr ""
+msgstr "Vdev для удаления"
 
 msgid "Vdev type"
 msgstr "Тип Vdev"
 
 msgid "Volume added."
-msgstr ""
+msgstr "Том добавлен."
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Среда"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Еженедельно"
 
 msgid "Yearly"
-msgstr ""
+msgstr "Ежегодно"
 
 msgid "ZFS ARC Hits/Misses"
-msgstr ""
+msgstr "Попадания/промахи ZFS ARC"
 
 msgid "ZFS ARC Size"
-msgstr ""
+msgstr "Размер ZFS ARC"
 
 msgid "ZFS Pool Events"
-msgstr ""
+msgstr "События пула ZFS"
 
 msgid "ZFS Pool Health"
-msgstr ""
+msgstr "Состояние пула ZFS"
 
 msgid "ZFS Pool Status"
-msgstr ""
+msgstr "Статус пула ZFS"
 
 msgid "ZFS Remote Unlock"
-msgstr ""
+msgstr "Удалённая разблокировка ZFS"
 
 msgid "ZFS Replication"
-msgstr ""
+msgstr "Репликация ZFS"
 
 msgid "ZFS Scrub"
-msgstr ""
+msgstr "Очистка ZFS"
 
 msgid "ZFS ZED"
 msgstr "ZFS ZED - отслеживание событий"
 
 msgid "ZFS mntent entries synchronised."
-msgstr ""
+msgstr "Записи ZFS mntent синхронизированы."
 
 msgid "days"
-msgstr ""
+msgstr "дней"
 
 msgid "months"
-msgstr ""
+msgstr "месяцев"
 
 msgid "omv-extras.org wiki"
-msgstr ""
+msgstr "Вики omv-extras.org"
 
 msgid "snapshots"
-msgstr ""
+msgstr "снимков"
 
 msgid "weeks"
-msgstr ""
+msgstr "недель"
 
 msgid "years"
-msgstr ""
+msgstr "лет"
 
 msgid "zfs"
-msgstr ""
+msgstr "zfs"
 
 msgid "zpool export"
-msgstr ""
+msgstr "zpool export"
 
 msgid "zpool import"
-msgstr ""
+msgstr "zpool import"

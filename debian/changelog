@@ -1,3 +1,12 @@
+openmediavault-zfs (8.1.5) stable; urgency=low
+
+  * Security fixes; thanks to Nader Eloshaiker for reporting them
+    - Restrict permissions of config.xml backups
+    - Improve validation of RPC parameters
+    - Stop passing the remote unlock passphrase on the command line
+
+ -- OpenMediaVault Plugin Developers <plugins@omv-extras.org>  Sun, 22 Nov 2026 20:01:51 +0000
+
 openmediavault-zfs (8.1.4) stable; urgency=low
 
   * Stop masking zfs-load-key@ units for keylocation=prompt encryption roots;

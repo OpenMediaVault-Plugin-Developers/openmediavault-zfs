@@ -16,6 +16,11 @@ case "$1" in
       omv-confdbadm migrate "conf.service.zfs" "${2}"
     fi
 
+    # Before 8.1.5 the config.xml backups made by the plugin were world
+    # readable, but they contain private keys and passwords.
+    find /etc/openmediavault -maxdepth 1 -type f -name 'config-zfs-*.xml' \
+      -exec chmod 0600 {} + || :
+
     # Before 8.1.4 the plugin masked the zfs-load-key@ unit of keylocation=prompt
     # encryption roots.  systemd refuses every start job for a masked unit, so
     # nothing depending on those datasets (e.g. nfs-server) could be restarted

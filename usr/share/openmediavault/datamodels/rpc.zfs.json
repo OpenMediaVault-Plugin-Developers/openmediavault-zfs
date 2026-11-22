@@ -26,6 +26,7 @@
         },
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "devices": {
@@ -68,6 +69,7 @@
       "properties": {
         "poolname": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "all": {
@@ -89,6 +91,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -102,10 +105,12 @@
       "properties": {
         "newname": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "oldname": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "type": {
           "type": "string",
@@ -126,10 +131,12 @@
       "properties": {
         "pool": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "device": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -143,14 +150,17 @@
       "properties": {
         "pool": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "olddevice": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "newdevice": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -164,10 +174,12 @@
       "properties": {
         "pool": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "vdev": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -181,14 +193,17 @@
       "properties": {
         "pool": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "vdevtype": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "device": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "devalias": {
@@ -206,10 +221,12 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "clonename": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -234,6 +251,7 @@
         },
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "devices": {
@@ -263,6 +281,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "type": {
@@ -290,10 +309,12 @@
         },
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "property": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -315,7 +336,8 @@
           ]
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "properties": {
           "type": "array",
@@ -323,7 +345,8 @@
             "type": "object",
             "properties": {
               "property": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^(?!-)"
               },
               "value": {
                 "type": "string"
@@ -344,7 +367,8 @@
           "type": "string"
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "start": {
           "type": "integer",
@@ -386,6 +410,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "recursive": {
@@ -402,6 +427,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "mode": {
@@ -432,7 +458,8 @@
           ]
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "mp": {
           "type": "string"
@@ -459,16 +486,19 @@
           ]
         },
         "path": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "name": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "size": {
           "type": "string"
         },
         "clonename": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^(?!-)"
         },
         "mountpoint": {
           "type": "string"
@@ -499,10 +529,12 @@
       "properties": {
         "path": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "encryptiontype": {
@@ -540,6 +572,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "key": {
@@ -557,6 +590,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -570,6 +604,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "oldkey": {
@@ -591,6 +626,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -604,6 +640,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "keyloctype": {
@@ -662,6 +699,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         }
       }
@@ -683,6 +721,7 @@
         },
         "dataset": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "prefix": {
@@ -781,6 +820,7 @@
         },
         "dataset": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "recursive": {
@@ -813,6 +853,7 @@
         },
         "dest": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "remotehost": {
@@ -907,6 +948,7 @@
         },
         "pool": {
           "type": "string",
+          "pattern": "^(?!-)",
           "required": true
         },
         "execution": {

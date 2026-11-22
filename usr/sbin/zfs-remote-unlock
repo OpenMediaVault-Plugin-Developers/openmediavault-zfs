@@ -45,11 +45,14 @@ def load_config(path):
 
 def decrypt_key(key_bytes, passphrase):
     """Decrypt an openssl-aes-256-cbc-pbkdf2-base64 blob using the given passphrase."""
+    # Hand the passphrase over in the environment: unlike the command line,
+    # it cannot be read by other users (e.g. via ps).
     result = subprocess.run(
         ['openssl', 'enc', '-d', '-aes-256-cbc', '-pbkdf2', '-base64',
-         '-pass', 'pass:' + passphrase],
+         '-pass', 'env:OMV_ZFS_PASSPHRASE'],
         input=key_bytes,
         capture_output=True,
+        env=dict(os.environ, OMV_ZFS_PASSPHRASE=passphrase),
     )
     if result.returncode != 0:
         stderr = result.stderr.decode(errors='replace').strip()

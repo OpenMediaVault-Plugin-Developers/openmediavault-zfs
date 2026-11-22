@@ -849,7 +849,10 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         // Validate the parameters of the RPC service method.
         $this->validateMethodParams($params, 'rpc.zfs.deleteobject');
         $name = $params['name'];
-        $mp   = $params['mp'] ?? '';
+        // Do not trust the client-supplied 'mp': the share check and the
+        // fstab cleanup must refer to the dataset that is actually destroyed.
+        $mp   = in_array($params['type'], ['Filesystem', 'Pool'], true)
+            ? self::getDatasetMountDir($name) : '';
         switch ($params['type']) {
             case 'Filesystem':
                 if (self::hasChildren($name)) {
@@ -889,7 +892,9 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
                         'Before deleting this pool, you must delete shares referencing it.');
                 }
                 // Remove the fstab entry for the pool root.
-                $fstabObj = \OMV\Rpc\Rpc::call('FsTab', 'getByDir', ['dir' => $mp], $context);
+                $fstabObj = ($mp !== '')
+                    ? \OMV\Rpc\Rpc::call('FsTab', 'getByDir', ['dir' => $mp], $context)
+                    : false;
                 if ($fstabObj && $fstabObj['type'] === 'zfs') {
                     \OMV\Rpc\Rpc::call('FsTab', 'delete', ['uuid' => $fstabObj['uuid']], $context);
                 }
@@ -1983,11 +1988,11 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         $this->validateMethodContext($context, ['role' => OMV_ROLE_ADMINISTRATOR]);
         $this->validateMethodParams($params, 'rpc.zfs.encryptremotekey');
         $descriptors = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
-        $cmd = sprintf(
-            'openssl enc -aes-256-cbc -pbkdf2 -base64 -pass pass:%s',
-            escapeshellarg($params['passphrase'])
-        );
-        $process = proc_open($cmd, $descriptors, $pipes);
+        // Hand the passphrase over in the environment: unlike the command
+        // line, it cannot be read by other users (e.g. via ps).
+        $cmd = 'openssl enc -aes-256-cbc -pbkdf2 -base64 -pass env:OMV_ZFS_PASSPHRASE';
+        $env = array_merge(getenv(), ['OMV_ZFS_PASSPHRASE' => $params['passphrase']]);
+        $process = proc_open($cmd, $descriptors, $pipes, null, $env);
         if (!is_resource($process)) {
             throw new \OMV\Exception('Failed to start openssl process.');
         }
@@ -2329,19 +2334,7 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
      */
     private static function getDiskId(string $disk): string
     {
-        preg_match('/^\/dev\/(.*)$/', $disk, $id);
-        if (empty($id[1])) {
-            return $disk;
-        }
-        $cmd = "ls -la /dev/disk/by-id | grep '" . preg_quote($id[1], "'") . "\$'";
-        self::zfsExec($cmd, $out, $res);
-        if (!empty($out)) {
-            $cols = preg_split('/[\s]+/', $out[0]);
-            if (count($cols) >= 3) {
-                return '/dev/disk/by-id/' . $cols[count($cols) - 3];
-            }
-        }
-        return $disk;
+        return self::resolveDiskLink($disk, '/dev/disk/by-id');
     }
 
     /**
@@ -2349,16 +2342,27 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
      */
     private static function getDiskPath(string $disk): string
     {
-        preg_match('/^\/dev\/(.*)$/', $disk, $id);
-        if (empty($id[1])) {
+        return self::resolveDiskLink($disk, '/dev/disk/by-path');
+    }
+
+    /**
+     * Return the first symlink in $dir (in name order) that points to the
+     * kernel device $disk (e.g. /dev/sdb), or $disk itself if there is none
+     * or $disk is not a plain /dev/<name> path.  Done in PHP rather than by
+     * piping ls into grep so the device name never reaches a shell.
+     */
+    private static function resolveDiskLink(string $disk, string $dir): string
+    {
+        if (!preg_match('#^/dev/([^/]+)$#', $disk, $m)) {
             return $disk;
         }
-        $cmd = "ls -la /dev/disk/by-path | grep '" . preg_quote($id[1], "'") . "\$'";
-        self::zfsExec($cmd, $out, $res);
-        if (!empty($out)) {
-            $cols = preg_split('/[\s]+/', $out[0]);
-            if (count($cols) >= 3) {
-                return '/dev/disk/by-path/' . $cols[count($cols) - 3];
+        foreach (@scandir($dir) ?: [] as $link) {
+            if ($link === '.' || $link === '..') {
+                continue;
+            }
+            $target = @readlink($dir . '/' . $link);
+            if ($target !== false && basename($target) === $m[1]) {
+                return $dir . '/' . $link;
             }
         }
         return $disk;
@@ -2567,7 +2571,9 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         // A dataset may legitimately have no mntent entry (e.g. a promoted clone,
         // a dataset created via CLI, or one imported from another system).  Skip
         // the FsTab deletion gracefully rather than blocking the destroy operation.
-        $object = \OMV\Rpc\Rpc::call('FsTab', 'getByDir', ['dir' => $mountpoint], $context);
+        $object = ($mountpoint !== '')
+            ? \OMV\Rpc\Rpc::call('FsTab', 'getByDir', ['dir' => $mountpoint], $context)
+            : false;
         if ($object && $object['type'] === 'zfs' && $object['dir'] === $mountpoint) {
             \OMV\Rpc\Rpc::call('FsTab', 'delete', ['uuid' => $object['uuid']], $context);
         }
@@ -2692,10 +2698,20 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         $src       = '/etc/openmediavault/config.xml';
         $dir       = '/etc/openmediavault/';
         $timestamp = date('Ymd-His');
-        if (!@copy($src, $dir . 'config-zfs-' . $timestamp . '.xml')) {
+        // config.xml holds private keys and passwords, so the backup must
+        // be readable by root only.  Create it with a restrictive umask so
+        // it is never readable by others, not even briefly.
+        $umask = umask(0077);
+        try {
+            $copied = @copy($src, $dir . 'config-zfs-' . $timestamp . '.xml');
+        } finally {
+            umask($umask);
+        }
+        if (!$copied) {
             throw new \OMV\Exception(sprintf('Failed to backup %s', $src));
         }
-        $files = glob($dir . 'config-*.xml', GLOB_NOSORT) ?: [];
+        // Only prune the backups created here, not other config-*.xml files.
+        $files = glob($dir . 'config-zfs-*.xml', GLOB_NOSORT) ?: [];
         usort($files, function ($a, $b) { return filemtime($b) <=> filemtime($a); });
         foreach (array_slice($files, 20) as $file) {
             @unlink($file);
@@ -3276,6 +3292,38 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         }
         // remove: section exists but doesn't match known patterns.
         return ['removalstate' => 'active', 'removalactive' => true];
+    }
+
+    /**
+     * Return the mount point of the ZFS filesystem $name: the dir of its OMV
+     * mntent if it has one, otherwise its mountpoint property if that is an
+     * absolute path, otherwise ''.
+     */
+    private static function getDatasetMountDir(string $name): string
+    {
+        try {
+            $mntents = \OMV\Config\Database::getInstance()
+                ->getAssoc('conf.system.filesystem.mountpoint');
+        } catch (\Exception $e) {
+            $mntents = [];
+        }
+        // getAssoc returns a single assoc when there is only one item.
+        if (isset($mntents['fsname'])) {
+            $mntents = [$mntents];
+        }
+        foreach ($mntents ?: [] as $mntent) {
+            if (($mntent['type'] ?? '') === 'zfs' && ($mntent['fsname'] ?? '') === $name) {
+                return $mntent['dir'];
+            }
+        }
+        $cmd = sprintf('zfs get -H -o value mountpoint %s 2>/dev/null', escapeshellarg($name));
+        if (self::zfsTryExec($cmd, $out) && !empty($out)) {
+            $mp = trim($out[0]);
+            if (str_starts_with($mp, '/')) {
+                return $mp;
+            }
+        }
+        return '';
     }
 
     /**

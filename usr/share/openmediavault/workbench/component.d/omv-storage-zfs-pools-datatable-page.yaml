@@ -86,6 +86,7 @@ data:
         hidden: true
       - name: _("Devices")
         prop: devices
+        cellTemplateName: html
         flexGrow: 2
         sortable: false
         hidden: true

@@ -23,6 +23,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 DEVICES=("$@")
+TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 POOL="omvzfstest$$"
 STRIPE_POOL=""   # set later if a temporary vdev-removal test pool is created
 CASE_POOL=""     # set later if a temporary casesensitivity=insensitive pool is created
@@ -30,6 +31,8 @@ LVM_POOL=""      # set later if a temporary LVM-backed vdev leak test pool is cr
 LVM_VG=""        # set later if a temporary LVM volume group is created
 LVM_LOOP_DEV=""  # set later if a temporary loop device is attached
 LVM_LOOP_FILE="" # set later if a temporary loop-backed image file is created
+TANG_PID=""      # set later if tests/fake-tang.py is started
+TANG_DIR=""      # set later to the fake Tang server key directory
 
 # ---------------------------------------------------------------------------
 # Colours / counters
@@ -305,7 +308,14 @@ assert_loadkey_fails_fast() {
     local desc=$1 ds=$2 unit ec=0
     unit=$(loadkey_unit "$ds")
     systemctl stop "$unit" >/dev/null 2>&1 || true
-    timeout 20 systemctl start "$unit" >/dev/null 2>&1 || ec=$?
+    # While any remote/Tang auto-unlock is configured, the
+    # wait-for-remote-unlock.conf drop-in makes the start pull in
+    # zfs-remote-unlock.service, which retries other datasets' remote keys for
+    # up to their network timeout — not a prompt.  Start the unit alone.
+    local jobmode=()
+    [ -f /etc/systemd/system/zfs-load-key@.service.d/wait-for-remote-unlock.conf ] \
+        && jobmode=(--job-mode=ignore-dependencies)
+    timeout 20 systemctl start "${jobmode[@]}" "$unit" >/dev/null 2>&1 || ec=$?
     if [ $ec -eq 124 ]; then
         _fail "$desc — starting $unit hung (passphrase prompt at boot)" ""
         systemctl stop "$unit" >/dev/null 2>&1 || true
@@ -363,6 +373,16 @@ cleanup() {
     for dev in "${DEVICES[@]}"; do
         zpool labelclear -f "$dev" 2>/dev/null || true
     done
+    if [ -n "${TANG_PID:-}" ]; then
+        info "Stopping fake Tang server (pid $TANG_PID)"
+        kill "$TANG_PID" 2>/dev/null || true
+    fi
+    [ -n "${TANG_DIR:-}" ] && rm -rf "$TANG_DIR"
+    [ -n "${TG_RUN_DIR:-}" ] && rm -rf "$TG_RUN_DIR"
+    info "Removing auto-unlock keyfiles/remote-key metadata/JWEs left for $POOL"
+    rm -f /etc/zfs/keys/"${POOL}"_*.key /etc/zfs/keys/"${POOL}".key \
+          /etc/zfs/remote-keys/"${POOL}"_*.json /etc/zfs/remote-keys/"${POOL}".json \
+          /etc/zfs/remote-keys/"${POOL}"_*.jwe /etc/zfs/remote-keys/"${POOL}".jwe 2>/dev/null || true
     info "Removing zfs-load-key@ drop-ins/masks left for $POOL"
     remove_loadkey_artifacts "$POOL"
     info "Removing any remaining mntent entries for this pool"
@@ -3582,6 +3602,400 @@ unset AU_CHILD AU_CHILD_MOUNTED AU_CHILD_MOUNTED3
 unset AU_STATUS AU_STATUS2 AU_AUTOUNLOCK AU_AUTOUNLOCK2
 unset AU_KEYSTATUS AU_KEYSTATUS2 AU_KEYSTATUS3 AU_KEYLOC2
 unset AU_MOUNTED3 AU_LOAD_PARAMS AU_KEYFILE
+
+# ===========================================================================
+section "Encryption — Tang auto-unlock (setAutoUnlock keyloctype=tang)"
+# ===========================================================================
+# The passphrase is encrypted with Clevis against a Tang server; only the JWE
+# (/etc/zfs/remote-keys/<ds>.jwe) and its metadata (<ds>.json, method=tang)
+# are stored.  At boot zfs-remote-unlock runs 'clevis decrypt' and loads the
+# key.  Input validation is tested always; the rest needs clevis and jose and
+# runs against tests/fake-tang.py on 127.0.0.1 (no real Tang server needed).
+
+TG_DS="$POOL/tang_test"
+TG_PASS="TangTestPass456!"
+TG_SAFE="${TG_DS//\//_}"
+TG_JSON="/etc/zfs/remote-keys/$TG_SAFE.json"
+TG_JWE="/etc/zfs/remote-keys/$TG_SAFE.jwe"
+TG_KEYFILE="/etc/zfs/keys/$TG_SAFE.key"
+TG_RUN_DIR=""
+if ! cmp -s "$TESTS_DIR/../usr/sbin/zfs-remote-unlock" /usr/sbin/zfs-remote-unlock; then
+    info "WARNING: /usr/sbin/zfs-remote-unlock differs from the source tree — the Tang boot tests run the installed copy"
+fi
+
+# tg_unlock — run the installed /usr/sbin/zfs-remote-unlock (what the boot
+# service runs) on this dataset's config only: META_DIR is pointed at a copy,
+# so remote keys of other datasets on this host are never touched.
+tg_unlock() {
+    [ -n "$TG_RUN_DIR" ] || TG_RUN_DIR=$(mktemp -d /tmp/omvzfstest-rk.XXXXXX)
+    rm -f "$TG_RUN_DIR"/*.json
+    cp "$TG_JSON" "$TG_RUN_DIR/" || return 2
+    python3 -c "
+import importlib.machinery, importlib.util, sys
+loader = importlib.machinery.SourceFileLoader('zru', sys.argv[1])
+spec = importlib.util.spec_from_loader('zru', loader)
+mod = importlib.util.module_from_spec(spec)
+loader.exec_module(mod)
+mod.META_DIR = sys.argv[2]
+mod.main()
+" /usr/sbin/zfs-remote-unlock "$TG_RUN_DIR"
+}
+
+# tang_params KEY URL THP [TIMEOUT] — setAutoUnlock params for Tang.
+tang_params() {
+    python3 -c "
+import json, sys
+print(json.dumps({'name': sys.argv[1], 'keyloctype': 'tang', 'key': sys.argv[2],
+                  'tangurl': sys.argv[3], 'tangthp': sys.argv[4],
+                  'network_timeout': int(sys.argv[5])}))
+" "$TG_DS" "$1" "$2" "$3" "${4:-10}"
+}
+tg_keyloc()    { zfs get -H -o value keylocation "$TG_DS" 2>/dev/null; }
+tg_keystatus() { zfs get -H -o value keystatus "$TG_DS" 2>/dev/null; }
+tg_mounted()   { zfs get -H -o value mounted "$TG_DS" 2>/dev/null; }
+tg_mode()      { stat -c %a "$1" 2>/dev/null; }
+
+# assert_tang_nothing_saved DESC — a rejected request must leave no JWE or
+# metadata and must not change keylocation.
+assert_tang_nothing_saved() {
+    local desc=$1 kl
+    if [ -e "$TG_JWE" ] || [ -e "$TG_JSON" ]; then
+        _fail "$desc — JWE/metadata written despite rejection" \
+              "$(ls -l "$TG_JWE" "$TG_JSON" 2>&1 | tr '\n' ' ')"
+    else
+        _pass "$desc — no JWE or metadata written"
+    fi
+    kl=$(tg_keyloc)
+    if [ "$kl" = "prompt" ]; then
+        _pass "$desc — keylocation unchanged (prompt)"
+    else
+        _fail "$desc — keylocation changed to $kl" ""
+    fi
+}
+
+# tg_meta FIELD — print a field of the Tang metadata file.
+tg_meta() {
+    python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2], ''))" \
+        "$TG_JSON" "$1" 2>/dev/null
+}
+
+# tg_lock — unload the key, as after a reboot.
+tg_lock() {
+    omv-rpc -u admin "Zfs" "unloadEncryptionKey" "{\"name\":\"$TG_DS\"}" >/dev/null 2>&1 \
+        || zfs unload-key -r "$TG_DS" >/dev/null 2>&1 || true
+}
+
+TG_ENC_PARAMS=$(python3 -c "
+import json
+print(json.dumps({
+    'path':           '$POOL',
+    'name':           'tang_test',
+    'encryptiontype': 'aes-256-gcm',
+    'key':            '$TG_PASS',
+    'autounlock':     False,
+}))
+")
+if omv-rpc -u admin "Zfs" "enableEncryption" "$TG_ENC_PARAMS" >/dev/null 2>&1; then
+    _pass "enableEncryption — $TG_DS created (keylocation=prompt)"
+else
+    _fail "enableEncryption — $TG_DS creation failed" ""
+fi
+TG_MP=$(zfs get -H -o value mountpoint "$TG_DS" 2>/dev/null || echo "")
+
+# ---- Input validation (before Clevis is installed or Tang is contacted) ----
+assert_rpc_fails "setAutoUnlock (tang) — empty passphrase rejected" \
+    "Zfs" "setAutoUnlock" "$(tang_params "" "http://127.0.0.1:9" "")"
+assert_tang_nothing_saved "empty passphrase"
+assert_rpc_fails "setAutoUnlock (tang) — non-http URL rejected" \
+    "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "ftp://127.0.0.1:9" "")"
+assert_rpc_fails "setAutoUnlock (tang) — empty URL rejected" \
+    "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "" "")"
+assert_rpc_fails "setAutoUnlock (tang) — URL with whitespace rejected" \
+    "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "http://a b" "")"
+assert_tang_nothing_saved "bad URL"
+assert_rpc_fails "setAutoUnlock (tang) — thumbprint with shell characters rejected" \
+    "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "http://127.0.0.1:9" 'abc;touch /tmp/x')"
+assert_tang_nothing_saved "bad thumbprint"
+assert_rpc_fails "setAutoUnlock (tang) — invalid keyloctype rejected by the datamodel" \
+    "Zfs" "setAutoUnlock" "{\"name\":\"$TG_DS\",\"keyloctype\":\"clevis\"}"
+# Wrong passphrase: checked before Clevis is installed, so this does not
+# need clevis either.
+assert_rpc_fails "setAutoUnlock (tang) — wrong passphrase rejected" \
+    "Zfs" "setAutoUnlock" "$(tang_params "WrongPass000!" "http://127.0.0.1:9" "")"
+assert_tang_nothing_saved "wrong passphrase"
+
+# ---- Clevis + fake Tang server ---------------------------------------------
+TANG_PID=""
+TANG_DIR=""
+TANG_URL=""
+TANG_THP=""
+# tang_start — start tests/fake-tang.py; reuses TANG_DIR so its keys (and
+# so existing JWEs) survive a restart.
+tang_start() {
+    local port=${TANG_PORT:-}
+    if [ -z "$port" ]; then
+        port=$(python3 -c "import socket; s=socket.socket(); s.bind(('127.0.0.1',0)); print(s.getsockname()[1])")
+        TANG_PORT=$port
+    fi
+    coproc TANG_PROC { exec python3 "$TESTS_DIR/fake-tang.py" "$TANG_DIR" "$port"; }
+    TANG_PID=$TANG_PROC_PID
+    read -r -t 15 TANG_THP <&"${TANG_PROC[0]}" || TANG_THP=""
+    TANG_URL="http://127.0.0.1:$port"
+    [ -n "$TANG_THP" ]
+}
+tang_stop() {
+    [ -n "${TANG_PID:-}" ] || return 0
+    kill "$TANG_PID" 2>/dev/null || true
+    wait "$TANG_PID" 2>/dev/null || true
+    TANG_PID=""
+}
+
+if [ ! -x /usr/bin/clevis ] || ! command -v jose >/dev/null 2>&1; then
+    info "Skipping Tang round-trip tests — clevis/jose not installed (apt install clevis)"
+else
+    TANG_DIR=$(mktemp -d /tmp/omvzfstest-tang.XXXXXX)
+    if tang_start; then
+        _pass "fake Tang server listening on $TANG_URL (thp $TANG_THP)"
+    else
+        _fail "fake Tang server did not start" ""
+    fi
+
+    # ---- Unreachable server / wrong thumbprint: rejected, nothing saved ----
+    assert_rpc_fails "setAutoUnlock (tang) — unreachable Tang server rejected" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "http://127.0.0.1:9" "")"
+    assert_tang_nothing_saved "unreachable Tang server"
+    assert_rpc_fails "setAutoUnlock (tang) — thumbprint not matching the server rejected" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "NotTheServerThumbprint123")"
+    assert_tang_nothing_saved "wrong thumbprint"
+
+    # ---- Switch local -> Tang ----------------------------------------------
+    assert_rpc "setAutoUnlock — local on $TG_DS (before switching to Tang)" \
+        "Zfs" "setAutoUnlock" \
+        "$(python3 -c "import json; print(json.dumps({'name':'$TG_DS','keyloctype':'local','key':'$TG_PASS'}))")" \
+        >/dev/null
+    [ -f "$TG_KEYFILE" ] && _pass "setAutoUnlock (local) — keyfile present" \
+                        || _fail "setAutoUnlock (local) — keyfile missing: $TG_KEYFILE" ""
+
+    # network_timeout 5 must be clamped to 10.
+    assert_rpc "setAutoUnlock — Tang with thumbprint on $TG_DS" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "$TANG_THP" 5)" >/dev/null
+    if [ -e "$TG_KEYFILE" ]; then
+        _fail "setAutoUnlock (tang) — local keyfile left behind: $TG_KEYFILE" ""
+    else
+        _pass "setAutoUnlock (tang) — local keyfile removed"
+    fi
+    if [ -s "$TG_JWE" ] && [ "$(tg_mode "$TG_JWE")" = "600" ]; then
+        _pass "setAutoUnlock (tang) — JWE stored with mode 600"
+    else
+        _fail "setAutoUnlock (tang) — JWE missing or wrong mode" "$(ls -l "$TG_JWE" 2>&1)"
+    fi
+    if grep -qF "$TG_PASS" "$TG_JWE" "$TG_JSON" 2>/dev/null; then
+        _fail "setAutoUnlock (tang) — passphrase stored in plain text" ""
+    else
+        _pass "setAutoUnlock (tang) — passphrase not stored in plain text"
+    fi
+    if [ "$(tg_mode "$TG_JSON")" = "600" ] && [ "$(tg_meta method)" = "tang" ] \
+       && [ "$(tg_meta dataset)" = "$TG_DS" ] && [ "$(tg_meta url)" = "$TANG_URL" ] \
+       && [ "$(tg_meta jwe)" = "$TG_JWE" ] && [ "$(tg_meta network_timeout)" = "10" ]; then
+        _pass "setAutoUnlock (tang) — metadata correct (method, url, jwe, timeout clamped to 10)"
+    else
+        _fail "setAutoUnlock (tang) — metadata wrong" "$(cat "$TG_JSON" 2>&1 | tr -d '\n')"
+    fi
+    if [ "$(tg_keyloc)" = "prompt" ]; then
+        _pass "setAutoUnlock (tang) — keylocation=prompt"
+    else
+        _fail "setAutoUnlock (tang) — keylocation is $(tg_keyloc), expected prompt" ""
+    fi
+    # The stored JWE (with its trailing newline) must decrypt to the passphrase.
+    if [ "$(clevis decrypt < "$TG_JWE" 2>/dev/null)" = "$TG_PASS" ]; then
+        _pass "setAutoUnlock (tang) — stored JWE decrypts to the passphrase"
+    else
+        _fail "setAutoUnlock (tang) — stored JWE does not decrypt to the passphrase" ""
+    fi
+    TG_STATUS=$(omv-rpc -u admin "Zfs" "getEncryptionStatus" "{\"name\":\"$TG_DS\"}" 2>/dev/null || echo "{}")
+    if echo "$TG_STATUS" | python3 -c "import sys,json; sys.exit(0 if json.load(sys.stdin).get('autounlock') is True else 1)" 2>/dev/null; then
+        _pass "getEncryptionStatus — autounlock=true with Tang"
+    else
+        _fail "getEncryptionStatus — autounlock not true with Tang" "${TG_STATUS:0:200}"
+    fi
+
+    # ---- Boot wiring: same as remote HTTPS ---------------------------------
+    assert_noprompt_unit "setAutoUnlock (tang)" "$TG_DS"
+    if systemctl show -p After --value "$(loadkey_unit "$TG_DS")" 2>/dev/null \
+            | grep -q "zfs-remote-unlock.service"; then
+        _pass "setAutoUnlock (tang) — load-key unit ordered after zfs-remote-unlock.service"
+    else
+        _fail "setAutoUnlock (tang) — load-key unit not ordered after zfs-remote-unlock.service" ""
+    fi
+    if systemctl is-enabled zfs-remote-unlock.service >/dev/null 2>&1; then
+        _pass "setAutoUnlock (tang) — zfs-remote-unlock.service enabled"
+    else
+        _fail "setAutoUnlock (tang) — zfs-remote-unlock.service not enabled" ""
+    fi
+    assert_dependent_unit_starts "setAutoUnlock (tang)" "$TG_MP"
+
+    # ---- Simulated boot: zfs-remote-unlock decrypts with Tang and mounts ----
+    tg_lock
+    if [ "$(tg_keystatus)" = "unavailable" ]; then
+        TG_OUT=$(tg_unlock 2>&1); TG_RC=$?
+        # unloadEncryptionKey stopped the load-key unit.  The generated .mount
+        # unit is BindsTo= it, so unless zfs-remote-unlock starts the unit,
+        # systemd unmounts the dataset just after 'zfs mount'.  Give systemd
+        # time to act before checking.
+        sleep 2
+        if [ $TG_RC -eq 0 ] && [ "$(tg_keystatus)" = "available" ] && [ "$(tg_mounted)" = "yes" ]; then
+            _pass "zfs-remote-unlock — Tang key loaded and $TG_DS mounted"
+        else
+            _fail "zfs-remote-unlock — Tang unlock failed (rc=$TG_RC, keystatus=$(tg_keystatus), mounted=$(tg_mounted))" \
+                  "$(echo "$TG_OUT" | grep -i 'error\|fail\|warn' | tail -3)"
+        fi
+        TG_UNIT_STATE=$(systemctl is-active "$(loadkey_unit "$TG_DS")" 2>/dev/null || true)
+        if [ "$TG_UNIT_STATE" = "active" ]; then
+            _pass "zfs-remote-unlock — $(loadkey_unit "$TG_DS") active (mount stays bound)"
+        else
+            _fail "zfs-remote-unlock — $(loadkey_unit "$TG_DS") not active after unlock" \
+                  "is-active: $TG_UNIT_STATE"
+        fi
+        assert_dependent_unit_starts "zfs-remote-unlock (tang)" "$TG_MP"
+        if echo "$TG_OUT" | grep -q "with Tang server $TANG_URL"; then
+            _pass "zfs-remote-unlock — log names the Tang server"
+        else
+            _fail "zfs-remote-unlock — log does not name the Tang server" "$(echo "$TG_OUT" | tail -3)"
+        fi
+    else
+        _fail "tg_lock — could not unload the key of $TG_DS" "keystatus=$(tg_keystatus)"
+    fi
+
+    # ---- Tang server down at boot: stays locked, error reported ------------
+    tang_stop
+    tg_lock
+    TG_OUT=$(tg_unlock 2>&1); TG_RC=$?
+    if [ $TG_RC -eq 1 ] && [ "$(tg_keystatus)" = "unavailable" ]; then
+        _pass "zfs-remote-unlock — Tang server down: exit 1, $TG_DS stays locked"
+    else
+        _fail "zfs-remote-unlock — Tang server down: rc=$TG_RC keystatus=$(tg_keystatus)" \
+              "$(echo "$TG_OUT" | tail -3)"
+    fi
+    if echo "$TG_OUT" | grep -q "Failed to decrypt Tang key for $TG_DS"; then
+        _pass "zfs-remote-unlock — Tang failure logged for $TG_DS"
+    else
+        _fail "zfs-remote-unlock — Tang failure not logged" "$(echo "$TG_OUT" | tail -3)"
+    fi
+    # Server comes back (same keys): the same JWE unlocks again.
+    if tang_start; then
+        TG_OUT=$(tg_unlock 2>&1); TG_RC=$?
+        if [ $TG_RC -eq 0 ] && [ "$(tg_keystatus)" = "available" ]; then
+            _pass "zfs-remote-unlock — unlocks again once the Tang server is back"
+        else
+            _fail "zfs-remote-unlock — still locked after Tang server restart (rc=$TG_RC)" \
+                  "$(echo "$TG_OUT" | tail -3)"
+        fi
+    else
+        _fail "fake Tang server did not restart" ""
+    fi
+    [ "$(tg_keystatus)" = "available" ] || \
+        omv-rpc -u admin "Zfs" "loadEncryptionKey" \
+            "$(python3 -c "import json; print(json.dumps({'name':'$TG_DS','key':'$TG_PASS'}))")" >/dev/null 2>&1
+
+    # ---- Switch Tang -> remote HTTPS: JWE removed --------------------------
+    assert_rpc "setAutoUnlock — switch Tang to remote on $TG_DS" "Zfs" "setAutoUnlock" \
+        "{\"name\":\"$TG_DS\",\"keyloctype\":\"remote\",\"remoteurl\":\"https://127.0.0.1:9/k\",\"insecure\":true,\"network_timeout\":10}" \
+        >/dev/null
+    if [ ! -e "$TG_JWE" ] && [ -f "$TG_JSON" ] && [ "$(tg_meta method)" = "" ]; then
+        _pass "setAutoUnlock (tang -> remote) — JWE removed, HTTPS metadata written"
+    else
+        _fail "setAutoUnlock (tang -> remote) — JWE left behind or metadata wrong" \
+              "$(ls "$TG_JWE" 2>&1); $(cat "$TG_JSON" 2>&1 | tr -d '\n')"
+    fi
+
+    # ---- Switch remote -> Tang without thumbprint (advertised keys trusted) -
+    assert_rpc "setAutoUnlock — Tang without thumbprint on $TG_DS" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "" 60)" >/dev/null
+    if [ -s "$TG_JWE" ] && [ "$(tg_meta method)" = "tang" ] && [ "$(tg_meta network_timeout)" = "60" ]; then
+        _pass "setAutoUnlock (remote -> tang) — JWE and Tang metadata written"
+    else
+        _fail "setAutoUnlock (remote -> tang) — JWE or metadata missing" "$(cat "$TG_JSON" 2>&1 | tr -d '\n')"
+    fi
+
+    # ---- Re-enable Tang while Tang is enabled: replaces the JWE -----------
+    TG_OLD_JWE=$(cat "$TG_JWE" 2>/dev/null)
+    assert_rpc "setAutoUnlock — Tang again on $TG_DS (re-encrypt)" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "$TANG_THP")" >/dev/null
+    if [ -s "$TG_JWE" ] && [ "$(cat "$TG_JWE")" != "$TG_OLD_JWE" ]; then
+        _pass "setAutoUnlock (tang -> tang) — JWE replaced"
+    else
+        _fail "setAutoUnlock (tang -> tang) — JWE not replaced" ""
+    fi
+    # A failed re-enable must keep the working configuration.
+    tang_stop
+    assert_rpc_fails "setAutoUnlock (tang) — re-enable while Tang is down rejected" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "$TANG_THP")"
+    if [ -s "$TG_JWE" ] && [ "$(tg_meta method)" = "tang" ]; then
+        _pass "setAutoUnlock (tang) — failed re-enable keeps the existing JWE and metadata"
+    else
+        _fail "setAutoUnlock (tang) — failed re-enable removed the working configuration" ""
+    fi
+    tang_start >/dev/null || _fail "fake Tang server did not restart" ""
+
+    # ---- Switch Tang -> local: JWE and metadata removed ---------------------
+    assert_rpc "setAutoUnlock — switch Tang to local on $TG_DS" "Zfs" "setAutoUnlock" \
+        "$(python3 -c "import json; print(json.dumps({'name':'$TG_DS','keyloctype':'local','key':'$TG_PASS'}))")" \
+        >/dev/null
+    if [ ! -e "$TG_JWE" ] && [ ! -e "$TG_JSON" ] && [ -f "$TG_KEYFILE" ]; then
+        _pass "setAutoUnlock (tang -> local) — JWE and metadata removed, keyfile written"
+    else
+        _fail "setAutoUnlock (tang -> local) — leftover files" \
+              "$(ls -l "$TG_JWE" "$TG_JSON" "$TG_KEYFILE" 2>&1 | tr '\n' ' ')"
+    fi
+
+    # ---- removeAutoUnlock removes the Tang files ----------------------------
+    assert_rpc "setAutoUnlock — Tang before removeAutoUnlock" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "$TANG_THP")" >/dev/null
+    assert_rpc "removeAutoUnlock — Tang on $TG_DS" "Zfs" "removeAutoUnlock" \
+        "{\"name\":\"$TG_DS\"}" >/dev/null
+    if [ ! -e "$TG_JWE" ] && [ ! -e "$TG_JSON" ] && [ ! -e "$TG_KEYFILE" ] \
+       && [ "$(tg_keyloc)" = "prompt" ]; then
+        _pass "removeAutoUnlock (tang) — JWE and metadata removed, keylocation=prompt"
+    else
+        _fail "removeAutoUnlock (tang) — leftover files or keylocation=$(tg_keyloc)" \
+              "$(ls -l "$TG_JWE" "$TG_JSON" 2>&1 | tr '\n' ' ')"
+    fi
+    assert_noprompt_unit "removeAutoUnlock (tang)" "$TG_DS"
+
+    # ---- deleteObject removes the Tang files --------------------------------
+    assert_rpc "setAutoUnlock — Tang before deleteObject" \
+        "Zfs" "setAutoUnlock" "$(tang_params "$TG_PASS" "$TANG_URL" "$TANG_THP")" >/dev/null
+    TG_MP=$(zfs get -H -o value mountpoint "$TG_DS" 2>/dev/null || echo "")
+    assert_rpc "deleteObject — $TG_DS with Tang auto-unlock" "Zfs" "deleteObject" \
+        "{\"name\":\"$TG_DS\",\"mp\":\"$TG_MP\",\"type\":\"Filesystem\"}" >/dev/null
+    if [ ! -e "$TG_JWE" ] && [ ! -e "$TG_JSON" ]; then
+        _pass "deleteObject (tang) — JWE and metadata removed"
+    else
+        _fail "deleteObject (tang) — JWE or metadata left behind" \
+              "$(ls -l "$TG_JWE" "$TG_JSON" 2>&1 | tr '\n' ' ')"
+    fi
+    TG_JSON_COUNT=$(ls /etc/zfs/remote-keys/*.json 2>/dev/null | wc -l)
+    if [ "$TG_JSON_COUNT" -eq 0 ]; then
+        if systemctl is-enabled zfs-remote-unlock.service >/dev/null 2>&1; then
+            _fail "deleteObject (tang) — zfs-remote-unlock.service still enabled with no remote keys" ""
+        else
+            _pass "deleteObject (tang) — zfs-remote-unlock.service disabled (no remote keys left)"
+        fi
+    else
+        info "$TG_JSON_COUNT other remote key(s) configured — not checking service state"
+    fi
+
+    tang_stop
+    rm -rf "$TANG_DIR"
+    TANG_DIR=""
+fi
+
+zfs destroy -rf "$TG_DS" 2>/dev/null || true
+rm -f "$TG_JSON" "$TG_JWE" "$TG_KEYFILE"
+[ -n "$TG_RUN_DIR" ] && rm -rf "$TG_RUN_DIR"
+TG_RUN_DIR=""
+unset TG_DS TG_PASS TG_SAFE TG_JSON TG_JWE TG_KEYFILE TG_ENC_PARAMS TG_MP
+unset TG_STATUS TG_OUT TG_RC TG_OLD_JWE TG_JSON_COUNT TG_UNIT_STATE
 
 # ===========================================================================
 section "Encryption — loadEncryptionKey with sub-encryption-root in hierarchy (CASE 1)"

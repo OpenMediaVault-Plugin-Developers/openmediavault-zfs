@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-# Load ZFS encryption keys from remote HTTPS sources defined in /etc/zfs/remote-keys/*.json.
-# Each JSON file has the format: {"dataset":"pool/name","url":"https://...","insecure":false}
+# Load ZFS encryption keys from remote sources defined in /etc/zfs/remote-keys/*.json.
+# HTTPS:  {"dataset":"pool/name","url":"https://...","insecure":false}
+# Tang:   {"dataset":"pool/name","method":"tang","url":"http://tang","jwe":"/etc/zfs/remote-keys/pool_name.jwe"}
+#         The key is the Clevis-encrypted JWE, decrypted with 'clevis decrypt'.
 # This script is invoked by zfs-remote-unlock.service at boot after network and pool import.
 
 import glob
@@ -31,16 +33,22 @@ log = logging.getLogger()
 
 
 def load_config(path):
-    """Parse a remote-key JSON config file. Returns (dataset, url, insecure, decrypt_passphrase, network_timeout) or raises."""
+    """Parse a remote-key JSON config file. Returns a dict or raises."""
     with open(path) as f:
         data = json.load(f)
-    dataset = data['dataset']
-    url = data['url']
-    insecure = bool(data.get('insecure', False))
-    decrypt_passphrase = data.get('decrypt_passphrase', '') or ''
+    method = data.get('method', 'https')
+    if method not in ('https', 'tang'):
+        raise ValueError(f'unknown method {method!r}')
     network_timeout = int(data.get('network_timeout', 60))
-    network_timeout = max(10, min(600, network_timeout))
-    return dataset, url, insecure, decrypt_passphrase, network_timeout
+    return {
+        'dataset': data['dataset'],
+        'method': method,
+        'url': data.get('url', '') if method == 'tang' else data['url'],
+        'jwe': data['jwe'] if method == 'tang' else '',
+        'insecure': bool(data.get('insecure', False)),
+        'decrypt_passphrase': data.get('decrypt_passphrase', '') or '',
+        'network_timeout': max(10, min(600, network_timeout)),
+    }
 
 
 def decrypt_key(key_bytes, passphrase):
@@ -88,6 +96,27 @@ def fetch_key(url, insecure, network_timeout=60):
     raise last_exc
 
 
+def tang_decrypt(jwe_path, network_timeout=60):
+    """Decrypt a Clevis JWE, retrying while the Tang server is unreachable
+    (e.g. the network is still coming up). Returns the raw key bytes."""
+    with open(jwe_path, 'rb') as f:
+        # Strip the trailing newline: with it 'clevis decrypt' prints the key
+        # but exits non-zero.
+        jwe = f.read().strip()
+    retries = max(1, network_timeout // NETWORK_RETRY_DELAY)
+    last_err = ''
+    for attempt in range(1, retries + 1):
+        result = subprocess.run(['clevis', 'decrypt'], input=jwe, capture_output=True)
+        if result.returncode == 0 and result.stdout:
+            return result.stdout
+        last_err = result.stderr.decode(errors='replace').strip() or f'rc={result.returncode}'
+        if attempt < retries:
+            log.warning('Tang decrypt failed (attempt %d/%d): %s, retrying in %ds...',
+                        attempt, retries, last_err, NETWORK_RETRY_DELAY)
+            time.sleep(NETWORK_RETRY_DELAY)
+    raise RuntimeError(f'clevis decrypt failed: {last_err}')
+
+
 def zfs_load_key(dataset, key_bytes):
     """Pipe key_bytes into `zfs load-key <dataset>`. Returns True on success."""
     result = subprocess.run(
@@ -100,6 +129,30 @@ def zfs_load_key(dataset, key_bytes):
         log.error('zfs load-key %s failed (rc=%d): %s', dataset, result.returncode, stderr)
         return False
     return True
+
+
+def activate_load_key_unit(dataset):
+    """Queue a start of the dataset's zfs-load-key@ unit before mounting.
+
+    The .mount units generated from zfs-list.cache are BindsTo= the encryption
+    root's zfs-load-key@ unit.  If that unit is inactive or failed (it is
+    stopped when the key is unloaded, or failed after a boot without the key),
+    systemd unmounts the dataset right after 'zfs mount'.  With the key loaded
+    the unit's no-prompt ExecStart succeeds, so the unit becomes active.
+    --no-block is required: the load-key units are ordered after this service,
+    so a blocking start would deadlock at boot.  A queued start job is enough
+    to keep systemd from stopping the mount meanwhile."""
+    result = subprocess.run(['systemd-escape', '-p', dataset], capture_output=True, text=True)
+    instance = result.stdout.strip()
+    if result.returncode != 0 or not instance:
+        log.warning('systemd-escape %s failed, not starting its load-key unit', dataset)
+        return
+    unit = f'zfs-load-key@{instance}.service'
+    subprocess.run(['systemctl', 'reset-failed', unit], capture_output=True)
+    result = subprocess.run(['systemctl', 'start', '--no-block', unit], capture_output=True)
+    if result.returncode != 0:
+        log.warning('systemctl start %s: %s', unit,
+                    result.stderr.decode(errors='replace').strip())
 
 
 def zfs_mount(dataset):
@@ -129,23 +182,37 @@ def main():
     for path in json_files:
         log.debug('Reading config: %s', path)
         try:
-            dataset, url, insecure, decrypt_passphrase, network_timeout = load_config(path)
+            cfg = load_config(path)
         except Exception as e:
             log.error('Failed to parse %s: %s', path, e)
             errors += 1
             continue
+        dataset = cfg['dataset']
+        url = cfg['url']
+        network_timeout = cfg['network_timeout']
+        decrypt_passphrase = cfg['decrypt_passphrase']
 
-        log.info('Fetching key for %s from %s (network timeout %ds)', dataset, url, network_timeout)
-        try:
-            key_bytes = fetch_key(url, insecure, network_timeout)
-        except urllib.error.HTTPError as e:
-            log.error('HTTP error fetching key for %s: %s %s', dataset, e.code, e.reason)
-            errors += 1
-            continue
-        except Exception as e:
-            log.error('Failed to fetch key for %s: %s', dataset, e)
-            errors += 1
-            continue
+        if cfg['method'] == 'tang':
+            log.info('Decrypting key for %s with Tang server %s (network timeout %ds)',
+                     dataset, url or '?', network_timeout)
+            try:
+                key_bytes = tang_decrypt(cfg['jwe'], network_timeout)
+            except Exception as e:
+                log.error('Failed to decrypt Tang key for %s: %s', dataset, e)
+                errors += 1
+                continue
+        else:
+            log.info('Fetching key for %s from %s (network timeout %ds)', dataset, url, network_timeout)
+            try:
+                key_bytes = fetch_key(url, cfg['insecure'], network_timeout)
+            except urllib.error.HTTPError as e:
+                log.error('HTTP error fetching key for %s: %s %s', dataset, e.code, e.reason)
+                errors += 1
+                continue
+            except Exception as e:
+                log.error('Failed to fetch key for %s: %s', dataset, e)
+                errors += 1
+                continue
 
         if decrypt_passphrase:
             log.debug('Decrypting key for %s', dataset)
@@ -161,6 +228,7 @@ def main():
         if zfs_load_key(dataset, key_bytes):
             key_bytes = b''  # clear from memory immediately after use
             log.info('Key loaded for %s, mounting...', dataset)
+            activate_load_key_unit(dataset)
             zfs_mount(dataset)
             log.info('Unlocked and mounted %s', dataset)
         else:

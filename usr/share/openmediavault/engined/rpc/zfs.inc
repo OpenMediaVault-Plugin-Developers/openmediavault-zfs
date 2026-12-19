@@ -924,13 +924,9 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
             // Clean up encryption artifacts so stale keyfiles and remote-key metadata
             // do not accumulate for deleted datasets and cause manageRemoteUnlockService()
             // to incorrectly report that remote unlock is still active.
-            $keyfile = self::getKeyfilePath($name);
-            if (file_exists($keyfile)) {
-                @unlink($keyfile);
-            }
-            $metafile = self::getRemoteKeyMetaPath($name);
-            if (file_exists($metafile)) {
-                @unlink($metafile);
+            $hadRemote = file_exists(self::getRemoteKeyMetaPath($name));
+            self::removeAutoUnlockFiles($name);
+            if ($hadRemote) {
                 self::manageRemoteUnlockService();
             }
             // Stop the zfs-load-key@ unit for the deleted dataset.  Its
@@ -1882,17 +1878,16 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         $this->validateMethodParams($params, 'rpc.zfs.setautounlock');
         $name       = $params['name'];
         $keyloctype = $params['keyloctype'];
-        if ($keyloctype === 'remote') {
+        if ($keyloctype === 'tang') {
+            $this->setTangAutoUnlock($name, $params);
+        } elseif ($keyloctype === 'remote') {
             $remoteurl = $params['remoteurl'] ?? '';
             $insecure  = !empty($params['insecure']);
             if (empty($remoteurl) || strpos($remoteurl, 'https://') !== 0) {
                 throw new \OMV\Exception('Remote URL must start with https://');
             }
-            // Remove any local keyfile if switching from local to remote.
-            $keyfile = self::getKeyfilePath($name);
-            if (file_exists($keyfile)) {
-                unlink($keyfile);
-            }
+            // Remove any local keyfile or Tang JWE left by another method.
+            self::removeAutoUnlockFiles($name);
             // Write remote metadata with restricted permissions.
             $metafile = self::getRemoteKeyMetaPath($name);
             $metadir  = dirname($metafile);
@@ -1934,19 +1929,16 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
                 throw new \OMV\Exception(sprintf('Failed to write keyfile: %s', $keyfile));
             }
             chmod($keyfile, 0600);
-            // Remove any leftover remote metadata if switching from remote to local.
-            $metafile = self::getRemoteKeyMetaPath($name);
-            if (file_exists($metafile)) {
-                unlink($metafile);
-            }
+            // Remove any leftover remote or Tang metadata if switching to local.
+            self::removeAutoUnlockFiles($name, true);
             self::zfsExec(sprintf('zfs set keylocation=%s %s 2>&1',
                 escapeshellarg('file://' . $keyfile), escapeshellarg($name)), $out, $res);
             self::manageRemoteUnlockService();
         }
         // Remove any mask left on the zfs-load-key@ unit by plugin versions
         // before 8.1.4, so local auto-unlock takes effect at boot.  The
-        // no-prompt drop-in is removed (local) or kept (remote, which uses
-        // keylocation=prompt) by updateZfsListCache -> syncLoadKeyUnits.
+        // no-prompt drop-in is removed (local) or kept (remote and Tang, which
+        // use keylocation=prompt) by updateZfsListCache -> syncLoadKeyUnits.
         $instance = self::loadKeyUnitInstance($name);
         if ($instance !== '') {
             self::zfsTryExec(sprintf('systemctl unmask --no-reload %s 2>/dev/null',
@@ -1963,16 +1955,8 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         $name = $params['name'];
         // Reset keylocation to prompt.
         self::zfsExec(sprintf('zfs set keylocation=prompt %s 2>&1', escapeshellarg($name)), $out, $res);
-        // Remove local keyfile if present.
-        $keyfile = self::getKeyfilePath($name);
-        if (file_exists($keyfile)) {
-            unlink($keyfile);
-        }
-        // Remove remote metadata if present.
-        $metafile = self::getRemoteKeyMetaPath($name);
-        if (file_exists($metafile)) {
-            unlink($metafile);
-        }
+        // Remove the local keyfile, remote metadata and Tang JWE if present.
+        self::removeAutoUnlockFiles($name);
         self::manageRemoteUnlockService();
         // keylocation is now prompt, so updateZfsListCache -> syncLoadKeyUnits
         // gives the zfs-load-key@ unit the no-prompt drop-in: boot does not
@@ -1981,6 +1965,119 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         // loaded (#120).
         self::updateZfsListCache(explode('/', $name)[0]);
         return ['autounlock' => false, 'keylocation' => 'prompt'];
+    }
+
+    /**
+     * Enable Tang auto-unlock: the passphrase is encrypted with Clevis against
+     * the Tang server and only the resulting JWE is stored.  At boot
+     * zfs-remote-unlock runs 'clevis decrypt', which succeeds only while the
+     * Tang server is reachable, and loads the key.
+     */
+    private function setTangAutoUnlock(string $name, array $params): void
+    {
+        $key = (string)($params['key'] ?? '');
+        if ($key === '') {
+            throw new \OMV\Exception('A passphrase is required to enable Tang auto-unlock.');
+        }
+        $tangurl = trim((string)($params['tangurl'] ?? ''));
+        if (!preg_match('#^https?://[^\s]+$#', $tangurl)) {
+            throw new \OMV\Exception('The Tang server URL must start with http:// or https://');
+        }
+        $tangthp = trim((string)($params['tangthp'] ?? ''));
+        if ($tangthp !== '' && !preg_match('/^[A-Za-z0-9_-]+$/', $tangthp)) {
+            throw new \OMV\Exception('The Tang thumbprint may contain only letters, digits, - and _.');
+        }
+        // Check the passphrase before installing anything or contacting Tang.
+        self::validateEncryptionKey($name, $key);
+        self::installClevis();
+        $config = ['url' => $tangurl];
+        if ($tangthp !== '') {
+            $config['thp'] = $tangthp;
+        }
+        // Without a thumbprint, -y trusts the advertised Tang keys instead of
+        // prompting.  With one, -y must not be passed: it skips Clevis's whole
+        // trust check, so the thumbprint would be ignored.
+        $cmd = sprintf('clevis encrypt tang %s%s',
+            escapeshellarg(json_encode($config, JSON_UNESCAPED_SLASHES)),
+            $tangthp === '' ? ' -y' : '');
+        $jwe = trim(self::pipeThrough($cmd, $key, 'Clevis could not encrypt the key with the Tang server'));
+        if ($jwe === '') {
+            throw new \OMV\Exception('Clevis returned an empty JWE.');
+        }
+        // Round-trip check: the JWE must decrypt back to the passphrase now,
+        // otherwise it would only fail at the next boot.
+        $decrypted = self::pipeThrough('clevis decrypt', $jwe,
+            'Clevis could not decrypt the key with the Tang server');
+        if ($decrypted !== $key) {
+            throw new \OMV\Exception('The key decrypted by Clevis does not match the passphrase.');
+        }
+        self::removeAutoUnlockFiles($name);
+        $metafile = self::getRemoteKeyMetaPath($name);
+        $metadir  = dirname($metafile);
+        if (!is_dir($metadir) && !mkdir($metadir, 0700, true)) {
+            throw new \OMV\Exception(sprintf('Failed to create key directory: %s', $metadir));
+        }
+        $jwefile = self::getTangJwePath($name);
+        if (file_put_contents($jwefile, $jwe . "\n") === false) {
+            throw new \OMV\Exception(sprintf('Failed to write %s', $jwefile));
+        }
+        chmod($jwefile, 0600);
+        $networkTimeout = intval($params['network_timeout'] ?? 60);
+        $networkTimeout = max(10, min(600, $networkTimeout));
+        $meta = [
+            'dataset'         => $name,
+            'method'          => 'tang',
+            'url'             => $tangurl,
+            'jwe'             => $jwefile,
+            'network_timeout' => $networkTimeout,
+        ];
+        if (file_put_contents($metafile, json_encode($meta, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+            throw new \OMV\Exception(sprintf('Failed to write %s', $metafile));
+        }
+        chmod($metafile, 0600);
+        // keylocation=prompt — the zfs-remote-unlock service loads the key at boot.
+        self::zfsExec(sprintf('zfs set keylocation=prompt %s 2>&1', escapeshellarg($name)), $out, $res);
+        self::manageRemoteUnlockService();
+    }
+
+    /**
+     * Install Clevis with its Tang pin via SaltStack if it is missing.
+     */
+    private static function installClevis(): void
+    {
+        if (file_exists('/usr/bin/clevis')) {
+            return;
+        }
+        $cmd = new \OMV\System\Process('omv-salt', ['deploy', 'run', '--no-color', 'zfsclevis']);
+        $cmd->setRedirect2to1();
+        $cmd->execute();
+        if (!file_exists('/usr/bin/clevis')) {
+            throw new \OMV\Exception('Clevis could not be installed.');
+        }
+    }
+
+    /**
+     * Run a command with the given stdin (no trailing newline added) and
+     * return its stdout, throwing with $errMsg and stderr on failure.  The
+     * input goes through a pipe, never the command line.
+     */
+    private static function pipeThrough(string $cmd, string $input, string $errMsg): string
+    {
+        $descriptors = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
+        $process = proc_open($cmd, $descriptors, $pipes);
+        if (!is_resource($process)) {
+            throw new \OMV\Exception(sprintf('Failed to start process: %s', $cmd));
+        }
+        fwrite($pipes[0], $input);
+        fclose($pipes[0]);
+        $stdout = stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        if (proc_close($process) !== 0) {
+            throw new \OMV\Exception(sprintf('%s: %s', $errMsg, trim($stderr)));
+        }
+        return $stdout;
     }
 
     public function encryptRemoteKey($params, $context)
@@ -3429,6 +3526,32 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
     {
         $safe = str_replace('/', '_', $name);
         return '/etc/zfs/remote-keys/' . $safe . '.json';
+    }
+
+    /**
+     * Return the path where a dataset's Clevis/Tang JWE is stored.
+     */
+    private static function getTangJwePath(string $name): string
+    {
+        $safe = str_replace('/', '_', $name);
+        return '/etc/zfs/remote-keys/' . $safe . '.jwe';
+    }
+
+    /**
+     * Remove a dataset's auto-unlock files: the local keyfile (unless
+     * $keepKeyfile), the remote/Tang metadata and the Tang JWE.
+     */
+    private static function removeAutoUnlockFiles(string $name, bool $keepKeyfile = false): void
+    {
+        $files = [self::getRemoteKeyMetaPath($name), self::getTangJwePath($name)];
+        if (!$keepKeyfile) {
+            $files[] = self::getKeyfilePath($name);
+        }
+        foreach ($files as $file) {
+            if (file_exists($file)) {
+                @unlink($file);
+            }
+        }
     }
 
     /**

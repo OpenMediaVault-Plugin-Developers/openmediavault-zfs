@@ -789,6 +789,84 @@ data:
                         method: setAutoUnlock
                         progressMessage: _("Enabling auto-unlock ...")
                         successNotification: _("Remote auto-unlock enabled. The key will be fetched at boot.")
+          - text: _("Enable auto-unlock — Tang server")
+            icon: mdi:lock-clock
+            enabledConstraints:
+              minSelected: 1
+              maxSelected: 1
+              constraint:
+                - operator: falsy
+                  arg0:
+                    prop: autounlock
+            execute:
+              type: formDialog
+              formDialog:
+                title: _("Enable auto-unlock at boot (Tang server)")
+                fields:
+                  - type: textInput
+                    name: name
+                    label: _("Dataset")
+                    value: "{{ _selected[0].path }}"
+                    readonly: true
+                  - type: hidden
+                    name: keyloctype
+                    value: "tang"
+                  - type: hint
+                    hintType: info
+                    text: _("The passphrase is encrypted with Clevis against a Tang server and only the encrypted form is stored on this machine. At boot the dataset is unlocked only if the Tang server is reachable, protecting against theft of the whole server. Clevis is installed if it is missing.")
+                  - type: textInput
+                    name: tangurl
+                    label: _("Tang server URL")
+                    value: ""
+                    placeholder: "http://192.168.1.50:7500"
+                    validators:
+                      required: true
+                      pattern:
+                        pattern: "^https?://.+"
+                        errorData: _("URL must start with http:// or https://")
+                  - type: textInput
+                    name: tangthp
+                    label: _("Thumbprint (optional)")
+                    value: ""
+                    hint: _("The Tang server's signing key thumbprint, shown by running tang-show-keys on the Tang server. If empty, the keys the server advertises are trusted.")
+                  - type: passwordInput
+                    name: key
+                    label: _("Passphrase / key")
+                    value: ""
+                    validators:
+                      required: true
+                  - type: passwordInput
+                    name: keyconfirm
+                    label: _("Confirm passphrase / key")
+                    value: ""
+                    validators:
+                      required: true
+                      custom:
+                        - constraint:
+                            operator: eq
+                            arg0:
+                              prop: key
+                            arg1:
+                              prop: keyconfirm
+                          errorData: _("Passphrases do not match.")
+                  - type: numberInput
+                    name: network_timeout
+                    label: _("Network timeout (seconds)")
+                    value: 60
+                    hint: _("How long to wait for the Tang server at boot before giving up. Increase if your network is slow to come up at boot.")
+                    validators:
+                      min: 10
+                      max: 600
+                buttons:
+                  submit:
+                    text: _("Enable auto-unlock")
+                    execute:
+                      type: request
+                      request:
+                        service: Zfs
+                        method: setAutoUnlock
+                        progressMessage: _("Enabling auto-unlock ...")
+                        successNotification: _("Tang auto-unlock enabled. The key will be decrypted with the Tang server at boot.")
           - text: _("Disable auto-unlock at boot")
             icon: mdi:lock-remove
             enabledConstraints:
@@ -800,7 +878,7 @@ data:
                     prop: autounlock
             confirmationDialogConfig:
               template: confirmation-critical
-              message: _("Are you sure you want to disable auto-unlock? The saved key or remote URL configuration will be removed and you will need to enter the passphrase manually after each reboot.")
+              message: _("Are you sure you want to disable auto-unlock? The saved key, remote URL or Tang configuration will be removed and you will need to enter the passphrase manually after each reboot.")
             execute:
               type: request
               request:

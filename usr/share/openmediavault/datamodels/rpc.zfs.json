@@ -647,9 +647,18 @@
           "type": "string",
           "enum": [
             "local",
-            "remote"
+            "remote",
+            "tang"
           ],
           "required": true
+        },
+        "tangurl": {
+          "type": "string",
+          "required": false
+        },
+        "tangthp": {
+          "type": "string",
+          "required": false
         },
         "key": {
           "type": "string",

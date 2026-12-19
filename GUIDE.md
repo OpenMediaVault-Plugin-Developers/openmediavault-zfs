@@ -461,6 +461,33 @@ Select an encrypted dataset and click **Encryption → Enable auto-unlock → Re
 The `zfs-remote-unlock` service runs at boot, fetches the key, and loads it before the ZFS
 mount units start.
 
+### Auto-unlock: Tang server
+
+Tang auto-unlock binds the passphrase to a [Tang](https://github.com/latchset/tang) server with
+Clevis, the same mechanism the LUKS encryption plugin uses. Only the Clevis-encrypted form of the
+passphrase (a JWE) is stored on this machine; it can be decrypted only while the Tang server is
+reachable. Tang never stores or serves the key itself, so the server holds nothing secret about
+the dataset.
+
+Select an encrypted dataset and click **Encryption → Enable auto-unlock → Tang server**.
+
+| Field | Description |
+|-------|-------------|
+| **Tang server URL** | URL of the Tang server, e.g. `http://192.168.1.50:7500`. |
+| **Thumbprint** | Optional. The thumbprint of the Tang server's signing key (run `tang-show-keys` on the Tang server). When set, Clevis refuses a server advertising other keys. When empty, the advertised keys are trusted. |
+| **Passphrase / key** | The dataset's current passphrase. It is checked against the dataset before anything is saved. |
+| **Network timeout** | How long (in seconds) to keep retrying the Tang server at boot. Range 10–600, default 60. |
+
+Clevis is installed automatically if it is missing. When enabled, the plugin encrypts the
+passphrase with the Tang server, decrypts it again to confirm the round trip works, and stores
+the JWE in `/etc/zfs/remote-keys/`. The `zfs-remote-unlock` service decrypts it at boot with
+`clevis decrypt`, loads the key, and mounts the dataset. Its output is in the **ZFS Remote
+Unlock** log.
+
+Because the pool itself is not encrypted, it is imported normally at boot; only the key load
+waits for the network. This avoids the problem of pools on Tang-unlocked LUKS devices, which
+are unlocked after the early-boot pool import has already run.
+
 ### Changing the encryption key
 
 Select an encrypted dataset and click **Encryption → Change encryption key**. Enter the current
@@ -734,7 +761,7 @@ Four log viewers are available under **Storage → ZFS → Logs**:
 | **ZFS Snapshot** | Output from all snapshot job runs (`/var/log/omv-zfs-snapshot.log`). |
 | **ZFS Scrub** | Output from all scrub job runs (`/var/log/omv-zfs-scrub.log`). |
 | **ZFS Replicate** | Output from all replication job runs (`/var/log/omv-zfs-replicate.log`). |
-| **ZFS Remote Unlock** | Output from the remote HTTPS key-fetch service (`zfs-remote-unlock`). Useful for diagnosing boot-time failures when a remote auto-unlock is configured. |
+| **ZFS Remote Unlock** | Output from the remote HTTPS and Tang key service (`zfs-remote-unlock`). Useful for diagnosing boot-time failures when a remote auto-unlock is configured. |
 
 ---
 
@@ -810,9 +837,9 @@ Designing a ZFS pool layout is about balancing **performance, redundancy, capaci
   on all x86-64 CPUs with AES-NI (essentially all modern systems).
 - **Keep a copy of your passphrase offline.** A lost passphrase means permanently lost data.
   Store it in a password manager and print a copy kept in a physically secure location.
-- **Use remote HTTPS auto-unlock for maximum security.** Local keyfile auto-unlock is
+- **Use remote HTTPS or Tang auto-unlock for maximum security.** Local keyfile auto-unlock is
   convenient but an attacker who steals the whole server gets the key with the disks. A remote
-  key server eliminates this risk.
+  key server or Tang server eliminates this risk.
 - **Always delete encrypted datasets through the plugin**, not via `zfs destroy`. The plugin
   cleans up keyfiles, systemd units, and the ZFS list cache. A bare `zfs destroy` leaves
   orphaned artifacts.

@@ -41,6 +41,7 @@ A plugin for [OpenMediaVault](https://www.openmediavault.org/) that provides ZFS
 - Run as root
 - One or more block devices that can be **wiped** (use loop devices, LVM logical volumes, or spare disks)
 - `python3` available on PATH (standard on all OMV installations)
+- Optional: `clevis` and `jose` (`apt install clevis`) for the Tang round-trip tests; without them only the Tang input validation runs
 
 ### Usage
 
@@ -149,6 +150,13 @@ Calls that require no pool and verify the plugin can communicate with the engine
   - After unlocking: the load-key unit is active, starting it again succeeds, and transient units with `RequiresMountsFor=` on the dataset and its child start without unmounting anything (#120)
 - `zfs destroy` + `doDiscover` — the cache refresh removes the orphaned no-prompt drop-in
 
+#### Encryption — Tang auto-unlock
+Runs against `tests/fake-tang.py`, a minimal Tang server on 127.0.0.1 built on `jose`, so no real Tang server is needed:
+- `setAutoUnlock (tang)` rejects an empty passphrase, a non-http(s) URL, a thumbprint with invalid characters, a wrong passphrase, an unreachable server and a thumbprint the server does not match, without writing anything or changing `keylocation`
+- A successful enable writes the JWE and metadata (mode 600, `method=tang`, timeout clamped), removes the local keyfile, sets `keylocation=prompt`, and wires the boot units like remote HTTPS
+- The installed `zfs-remote-unlock`, run on this dataset's config only, loads the key and mounts the dataset; with the Tang server down it exits 1 and the dataset stays locked; once the server is back the same JWE unlocks it
+- Switching Tang ↔ remote ↔ local, re-enabling Tang (including a failed re-enable that must keep the working JWE), `removeAutoUnlock` and `deleteObject` leave no stale keyfile, metadata or JWE
+
 #### Encryption — clone and promote edge cases
 - `cloneDataset` — clones an encrypted dataset; `isencryptionroot` verified (source=true, clone=false)
 - `unloadEncryptionKey` / `loadEncryptionKey` — rejected with a clear error when called on a non-encryptionroot clone; the real encryption root is unaffected
@@ -183,6 +191,16 @@ Calls that require no pool and verify the plugin can communicate with the engine
 #### Encryption — sub-encryption-root in hierarchy (CASE 1)
 - A nested hierarchy with an inner dataset that is its own encryption root (key not loaded) is constructed
 - `loadEncryptionKey` on the outer root — verifies mountable children are mounted while the inner sub-encryption-root (unavailable key) is correctly left unmounted without causing the outer call to fail
+
+## Unit tests
+
+`tests/test-zfs-remote-unlock.py` tests `usr/sbin/zfs-remote-unlock` (config parsing, Tang decryption with retries, and the unlock loop) with fake `clevis` and `zfs` executables. It needs no root, pool or network:
+
+```bash
+python3 tests/test-zfs-remote-unlock.py -v
+```
+
+If `clevis` and `jose` are installed it also decrypts a real JWE through `tests/fake-tang.py`.
 
 ## Deleting an encrypted dataset from the command line
 

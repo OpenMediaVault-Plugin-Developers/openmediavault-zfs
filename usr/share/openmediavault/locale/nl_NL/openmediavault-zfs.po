@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: Stephan Paternotte <stephan@paternottes.net>, 2025-2026\n"
 "Language-Team: Dutch (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/nl/)\n"
@@ -145,10 +145,10 @@ msgid "Are you sure you want to detach this device from the pool?"
 msgstr "Weet u zeker dat u dit apparaat uit de pool wilt loskoppelen?"
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
-msgstr "Weet u zeker dat u automatisch ontgrendelen wilt uitschakelen? De opgeslagen sleutel of externe URL-configuratie wordt verwijderd en u moet de wachtwoordzin na elke herstart handmatig invoeren."
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
+msgstr ""
 
 msgid "Are you sure you want to export?"
 msgstr "Weet u zeker dat u wilt exporteren?"
@@ -522,11 +522,17 @@ msgstr "Eigenschap bewerken"
 msgid "Enable auto-unlock"
 msgstr "Autom. ontgrendeling inschakelen"
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr "Autom. ontgrendelen inschakelen bij het opstarten (lokaal bestand)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
 msgstr "Autom. ontgrendelen inschakelen bij het opstarten (externe HTTPS)"
+
+msgid "Enable auto-unlock — Tang server"
+msgstr ""
 
 msgid "Enable auto-unlock — local file"
 msgstr "Autom. ontgrendelen inschakelen — lokaal bestand"
@@ -669,6 +675,11 @@ msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
 msgstr "Hoe lang wachten op netwerktoegang voordat u het opgeeft. Verhogen als uw netwerk langzaam verschijnt bij het opstarten."
+
+msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
+msgstr ""
 
 msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
@@ -1274,8 +1285,28 @@ msgstr "ZFS mntent-items synchroniseren…"
 msgid "TRIM started."
 msgstr "TRIM gestart."
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
 msgstr "Het veld mag alleen * of een door komma's gescheiden lijst met waarden bevatten."
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
+msgstr ""
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
@@ -1290,6 +1321,9 @@ msgstr "De wachtwoordzin wordt onbeveiligd opgeslagen in /etc/zfs/keys/ op deze 
 
 msgid "Thin provisioning"
 msgstr "Thin provisioning"
+
+msgid "Thumbprint (optional)"
+msgstr ""
 
 msgid "Thursday"
 msgstr "Donderdag"
@@ -1311,6 +1345,9 @@ msgstr "NIET BESCHIKBAAR"
 
 msgid "UNKNOWN"
 msgstr "ONBEKEND"
+
+msgid "URL must start with http:// or https://"
+msgstr ""
 
 msgid "URL must start with https://"
 msgstr "URL moet starten met https://"
@@ -1419,6 +1456,9 @@ msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
 msgstr "ZFS mntent-items gesynchroniseerd."
+
+msgid "Zvol %s [%s, %s]"
+msgstr "Zvol %s [%s, %s]"
 
 msgid "days"
 msgstr "dagen"

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: songming <by@songming.me>, 2014,2018,2021-2022,2024,2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/zh_CN/)\n"
@@ -145,10 +145,10 @@ msgid "Are you sure you want to detach this device from the pool?"
 msgstr "您确定要将此设备从池中分离吗？"
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
-msgstr "您确定要禁用自动解锁吗？已保存的密钥或远程 URL 配置将被移除，您每次重启后都需要手动输入密码。"
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
+msgstr ""
 
 msgid "Are you sure you want to export?"
 msgstr "您确定要导出？"
@@ -522,11 +522,17 @@ msgstr "编辑特性"
 msgid "Enable auto-unlock"
 msgstr "启用自动解锁"
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr "启用启动时自动解锁（本地文件）"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
 msgstr "启用启动时自动解锁（远程 HTTPS）"
+
+msgid "Enable auto-unlock — Tang server"
+msgstr ""
 
 msgid "Enable auto-unlock — local file"
 msgstr "启用自动解锁 — 本地文件"
@@ -671,6 +677,11 @@ msgid ""
 msgstr "在放弃之前，等待网络连接的时长。如果您的网络在启动时连接较慢，请适当增加此值。"
 
 msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
+msgstr ""
+
+msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
 "encrypted value by running -- echo -n 'YOUR_KEY' | openssl enc -aes-256-cbc "
 "-pbkdf2 -base64 -pass pass:DECRYPTION_PASSPHRASE"
@@ -758,7 +769,7 @@ msgid ""
 "Maximum size of the ZFS ARC cache in MiB. Set to 0 for no limit (ZFS "
 "default). Enter the value in MiB, e.g. 16384 for a 16 GiB limit. A typical "
 "value is 50% of installed RAM."
-msgstr ""
+msgstr "ZFS ARC 缓存的最大容量（单位：MiB）。设置为 0 表示无限制（ZFS 默认值）。请输入以 MiB 为单位的数值，例如：若要设置 16 GiB 的上限，请输入 16384。通常建议将其设置为系统已安装内存容量的 50%。"
 
 msgid "May"
 msgstr "五月"
@@ -1274,8 +1285,28 @@ msgstr "正在同步 ZFS 挂载项目 …"
 msgid "TRIM started."
 msgstr "TRIM 已开始。"
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
 msgstr "该字段只能包含 * 或以逗号分隔的值列表。"
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
+msgstr ""
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
@@ -1290,6 +1321,9 @@ msgstr "该口令将以未加密的形式保存至本机的 `/etc/zfs/keys/` 目
 
 msgid "Thin provisioning"
 msgstr "精简配置"
+
+msgid "Thumbprint (optional)"
+msgstr ""
 
 msgid "Thursday"
 msgstr "星期四"
@@ -1311,6 +1345,9 @@ msgstr "不可用"
 
 msgid "UNKNOWN"
 msgstr "未知"
+
+msgid "URL must start with http:// or https://"
+msgstr ""
 
 msgid "URL must start with https://"
 msgstr "网址必须以 https:// 开头。"
@@ -1419,6 +1456,9 @@ msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
 msgstr "ZFS 挂载项目已同步。"
+
+msgid "Zvol %s [%s, %s]"
+msgstr "Zvol %s[%s,%s]"
 
 msgid "days"
 msgstr "日"

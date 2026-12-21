@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: Дмитрий <bardimnik@rambler.ru>, 2019\n"
 "Language-Team: Russian (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/ru/)\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid ""
 "'Snapshots' keeps the N most recent; time units delete snapshots older than "
 "N days/weeks/months/years."
-msgstr "'Снимки' хранит N самых последних снимков; с единицами времени удаляются снимки старше N дней/недель/месяцев/лет."
+msgstr "«Снимки» хранит N самых последних снимков; с единицами времени удаляются снимки старше N дней/недель/месяцев/лет."
 
 msgid "A different name must be specified."
 msgstr "Необходимо указать другое имя."
@@ -61,22 +61,22 @@ msgid "Add volume"
 msgstr "Добавить том"
 
 msgid "Adding filesystem ..."
-msgstr "Добавление файловой системы ..."
+msgstr "Добавление файловой системы…"
 
 msgid "Adding missing ZFS mntent entries ..."
-msgstr "Добавление отсутствующих записей ZFS mntent ..."
+msgstr "Добавление отсутствующих записей ZFS mntent…"
 
 msgid "Adding snapshot ..."
-msgstr "Добавление снимка ..."
+msgstr "Добавление снимка…"
 
 msgid "Adding volume ..."
-msgstr "Добавление тома ..."
+msgstr "Добавление тома…"
 
 msgid ""
 "Additional 'options zfs ...' lines appended to /etc/modprobe.d/zfs.conf, one"
 " per line, e.g. 'options zfs l2arc_mfuonly=1'. Applied on the next "
 "Apply/reboot."
-msgstr "Дополнительные строки options zfs ... добавляются в /etc/modprobe.d/zfs.conf, по одной на строку, например options zfs l2arc_mfuonly=1. Применяются после следующего нажатия кнопки «Применить» или перезагрузки."
+msgstr "Дополнительные строки options zfs… добавляются в /etc/modprobe.d/zfs.conf, по одной на строку, например options zfs l2arc_mfuonly=1. Применяются после следующего нажатия кнопки «Применить» или перезагрузки."
 
 msgid ""
 "After each successful send, create a ZFS bookmark as the incremental base. "
@@ -144,10 +144,10 @@ msgid "Are you sure you want to detach this device from the pool?"
 msgstr "Вы уверены, что хотите отсоединить это устройство от пула?"
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
-msgstr "Вы уверены, что хотите отключить авторазблокировку? Сохраненный ключ или конфигурация удаленного URL будут удалены, и после каждой перезагрузки придётся вводить парольную фразу вручную."
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
+msgstr ""
 
 msgid "Are you sure you want to export?"
 msgstr "Вы уверены, что хотите выполнить экспорт?"
@@ -205,10 +205,10 @@ msgid "At least five devices are required."
 msgstr "Требуется не менее пяти устройств."
 
 msgid "At least four devices are required."
-msgstr "Требуется не менее четырех устройств."
+msgstr "Требуется не менее четырёх устройств."
 
 msgid "At least three devices are required."
-msgstr "Требуется не менее трех устройств."
+msgstr "Требуется не менее трёх устройств."
 
 msgid "At least two devices are required."
 msgstr "Требуется не менее двух устройств."
@@ -257,7 +257,7 @@ msgid "Cancel vdev removal"
 msgstr "Отменить удаление vdev"
 
 msgid "Cancelling vdev removal ..."
-msgstr "Отмена удаления vdev ..."
+msgstr "Отмена удаления vdev…"
 
 msgid "Cap"
 msgstr "Предел"
@@ -275,13 +275,13 @@ msgid "Change key"
 msgstr "Изменить ключ"
 
 msgid "Changing encryption key ..."
-msgstr "Изменение ключа шифрования ..."
+msgstr "Изменение ключа шифрования…"
 
 msgid "Clear errors"
 msgstr "Сбросить ошибки"
 
 msgid "Clearing pool errors ..."
-msgstr "Сброс ошибок пула ..."
+msgstr "Сброс ошибок пула…"
 
 msgid "Clone"
 msgstr "Клон"
@@ -299,10 +299,10 @@ msgid "Clone snapshot"
 msgstr "Клонировать снимок"
 
 msgid "Cloning dataset ..."
-msgstr "Клонирование набора данных ..."
+msgstr "Клонирование набора данных…"
 
 msgid "Cloning snapshot ..."
-msgstr "Клонирование снимка ..."
+msgstr "Клонирование снимка…"
 
 msgid "Comment"
 msgstr "Комментарий"
@@ -341,13 +341,13 @@ msgid "Created snapshot job."
 msgstr "Задание снимков создано."
 
 msgid "Creating encrypted filesystem ..."
-msgstr "Создание зашифрованной файловой системы ..."
+msgstr "Создание зашифрованной файловой системы…"
 
 msgid "Creating recursive snapshot ..."
-msgstr "Создание рекурсивных снимков ..."
+msgstr "Создание рекурсивного снимка…"
 
 msgid "Creating snapshot ..."
-msgstr "Создание снимка ..."
+msgstr "Создание снимка…"
 
 msgid "Current passphrase / key"
 msgstr "Текущая парольная фраза / ключ"
@@ -418,22 +418,22 @@ msgid "Delete this and all later snapshots"
 msgstr "Удалить этот и все более поздние снимки"
 
 msgid "Deleting all snapshots ..."
-msgstr "Удаление всех снимков ..."
+msgstr "Удаление всех снимков…"
 
 msgid "Deleting object ..."
-msgstr "Удаление объекта ..."
+msgstr "Удаление объекта…"
 
 msgid "Deleting pool ..."
-msgstr "Удаление пула ..."
+msgstr "Удаление пула…"
 
 msgid "Deleting snapshot ..."
-msgstr "Удаление снимка ..."
+msgstr "Удаление снимка…"
 
 msgid "Deleting snapshot recursively ..."
-msgstr "Рекурсивное удаление снимка ..."
+msgstr "Рекурсивное удаление снимка…"
 
 msgid "Deleting snapshots ..."
-msgstr "Удаление снимков ..."
+msgstr "Удаление снимков…"
 
 msgid "Destination"
 msgstr "Назначение"
@@ -445,7 +445,7 @@ msgid "Detach device"
 msgstr "Отсоединить устройство"
 
 msgid "Details"
-msgstr "Свойства"
+msgstr "Подробности"
 
 msgid "Device"
 msgstr "Устройство"
@@ -466,7 +466,7 @@ msgid "Device Replace"
 msgstr "Замена устройства"
 
 msgid "Device alias"
-msgstr "Псевдонимы устройства"
+msgstr "Псевдоним устройства"
 
 msgid "Device to detach"
 msgstr "Устройство для отсоединения"
@@ -487,7 +487,7 @@ msgid "Disable auto-unlock at boot"
 msgstr "Отключить авторазблокировку при загрузке"
 
 msgid "Disabling auto-unlock ..."
-msgstr "Отключение авторазблокировки ..."
+msgstr "Отключение авторазблокировки…"
 
 msgid "Discover"
 msgstr "Найти"
@@ -496,7 +496,7 @@ msgid ""
 "Displays the health of all ZFS pools with traffic-light status. Green = "
 "healthy, orange = >80% full, red = degraded/faulted/errors/>90% full. Click "
 "a pool to view details."
-msgstr "Показывает состояние всех пулов ZFS со светофорной индикацией. Зелёный — исправен, оранжевый — занято более 80%, красный — деградирован/отказ/ошибки/занято более 90%. Щелкните пул для просмотра подробностей."
+msgstr "Показывает состояние всех пулов ZFS со светофорной индикацией. Зелёный — исправен, оранжевый — занято более 80%, красный — деградирован/отказ/ошибки/занято более 90%. Щёлкните пул для просмотра подробностей."
 
 msgid ""
 "Do not create a new snapshot. Instead, replicate the most recent existing "
@@ -521,11 +521,17 @@ msgstr "Изменить свойство"
 msgid "Enable auto-unlock"
 msgstr "Включить авторазблокировку"
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr "Включить авторазблокировку при загрузке (локальный файл)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
 msgstr "Включить авторазблокировку при загрузке (удалённый HTTPS)"
+
+msgid "Enable auto-unlock — Tang server"
+msgstr ""
 
 msgid "Enable auto-unlock — local file"
 msgstr "Включить авторазблокировку — локальный файл"
@@ -537,7 +543,7 @@ msgid "Enabled"
 msgstr "Включено"
 
 msgid "Enabling auto-unlock ..."
-msgstr "Включение авторазблокировки ..."
+msgstr "Включение авторазблокировки…"
 
 msgid "Encrypted filesystem created."
 msgstr "Зашифрованная файловая система создана."
@@ -579,13 +585,13 @@ msgid "Expanded pool."
 msgstr "Пул расширен."
 
 msgid "Exporting pool ..."
-msgstr "Экспорт пула ..."
+msgstr "Экспорт пула…"
 
 msgid "Extra module options"
 msgstr "Дополнительные параметры модуля"
 
 msgid "FAULTED"
-msgstr "ПОВРЕЖДЁН"
+msgstr "ОТКАЗ"
 
 msgid "February"
 msgstr "Февраль"
@@ -605,7 +611,7 @@ msgid "Fix packages"
 msgstr "Исправить пакеты"
 
 msgid "Fixing packages ..."
-msgstr "Исправление пакетов ..."
+msgstr "Исправление пакетов…"
 
 msgid "Force creation"
 msgstr "Создать принудительно"
@@ -626,7 +632,7 @@ msgstr "Создать vdev принудительно, даже если соо
 msgid ""
 "Forces the creation of the pool even if errors are reported. Use with "
 "extreme caution!"
-msgstr "Создать принудительно, даже если пул выдаёт ошибку. Использовать с особой осторожностью."
+msgstr "Создать пул принудительно, даже если сообщается об ошибках. Использовать с особой осторожностью."
 
 msgid "Frag"
 msgstr "Фрагментация"
@@ -670,6 +676,11 @@ msgid ""
 msgstr "Время ожидания доступности сети перед отменой попытки. Увеличьте, если сеть при загрузке поднимается медленно."
 
 msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
+msgstr ""
+
+msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
 "encrypted value by running -- echo -n 'YOUR_KEY' | openssl enc -aes-256-cbc "
 "-pbkdf2 -base64 -pass pass:DECRYPTION_PASSPHRASE"
@@ -688,7 +699,7 @@ msgid "Import pool(s)"
 msgstr "Импортировать пул(ы)"
 
 msgid "Importing pool ..."
-msgstr "Импорт пула ..."
+msgstr "Импорт пула…"
 
 msgid "Inherit from parent"
 msgstr "Наследовать от родителя"
@@ -739,7 +750,7 @@ msgid "Load key (unlock)"
 msgstr "Загрузить ключ (разблокировать)"
 
 msgid "Loading encryption key ..."
-msgstr "Загрузка ключа шифрования ..."
+msgstr "Загрузка ключа шифрования…"
 
 msgid "Local"
 msgstr "Локальный"
@@ -757,7 +768,7 @@ msgid ""
 "Maximum size of the ZFS ARC cache in MiB. Set to 0 for no limit (ZFS "
 "default). Enter the value in MiB, e.g. 16384 for a 16 GiB limit. A typical "
 "value is 50% of installed RAM."
-msgstr ""
+msgstr "Максимальный размер кэша ZFS ARC в МиБ. Укажите 0, чтобы снять ограничение (по умолчанию в ZFS). Введите значение в МиБ, например, 16384 для ограничения в 16 ГиБ. Типичное значение — 50 % от установленной оперативной памяти."
 
 msgid "May"
 msgstr "Май"
@@ -792,7 +803,7 @@ msgid "Mixed"
 msgstr "Смешанный"
 
 msgid "Modified"
-msgstr "Изменненный"
+msgstr "Изменённый"
 
 msgid "Monday"
 msgstr "Понедельник"
@@ -878,7 +889,7 @@ msgid "Online device"
 msgstr "Включить устройство"
 
 msgid "Only alphanumeric characters, hyphens, and underscores are allowed."
-msgstr "Разрешены только буквы, цифры, дефисы и подчеркивания."
+msgstr "Разрешены только буквы, цифры, дефисы и подчёркивания."
 
 msgid "Only send an email if the job exits with an error."
 msgstr "Отправлять письмо, только если задание завершилось с ошибкой."
@@ -914,7 +925,7 @@ msgid "Pause scrub"
 msgstr "Приостановить очистку"
 
 msgid "Pausing scrub ..."
-msgstr "Приостановка очистки ..."
+msgstr "Приостановка очистки…"
 
 msgid "Pool"
 msgstr "Пул"
@@ -953,7 +964,7 @@ msgid "Promote"
 msgstr "Повысить (promote)"
 
 msgid "Promoting dataset ..."
-msgstr "Повышение набора данных ..."
+msgstr "Повышение набора данных…"
 
 msgid "Properties"
 msgstr "Свойства"
@@ -962,7 +973,7 @@ msgid "Properties saved."
 msgstr "Свойства сохранены."
 
 msgid "Property"
-msgstr "Свойства"
+msgstr "Свойство"
 
 msgid "Quick recursive snapshot"
 msgstr "Быстрый рекурсивный снимок"
@@ -1007,7 +1018,7 @@ msgid "Remote auto-unlock enabled. The key will be fetched at boot."
 msgstr "Удалённая авторазблокировка включена. Ключ будет запрашиваться при загрузке."
 
 msgid "Remote host"
-msgstr "Удаленный хост"
+msgstr "Удалённый хост"
 
 msgid "Removal state"
 msgstr "Состояние удаления"
@@ -1022,7 +1033,7 @@ msgid "Remove vdev"
 msgstr "Удалить vdev"
 
 msgid "Removing stale ZFS mntent entries ..."
-msgstr "Удаление устаревших записей ZFS mntent ..."
+msgstr "Удаление устаревших записей ZFS mntent…"
 
 msgid "Rename"
 msgstr "Переименовать"
@@ -1031,7 +1042,7 @@ msgid "Rename dataset"
 msgstr "Переименовать набор данных"
 
 msgid "Renaming dataset ..."
-msgstr "Переименование набора данных ..."
+msgstr "Переименование набора данных…"
 
 msgid "Replace device"
 msgstr "Заменить устройство"
@@ -1047,19 +1058,19 @@ msgid ""
 "existing snapshots' is enabled, this must exactly match the prefix used by "
 "the snapshot job that manages this dataset (e.g. 'auto') — a mismatch will "
 "cause replication to fail with 'No snapshots found'."
-msgstr "Снимки репликации будут называться <prefix>-YYYYMMDD-HHMMSS. Если включено «Использовать существующие снимки», префикс должен точно совпадать с префиксом задания снимков, управляющего этим набором данных (например, 'auto') — иначе репликация завершится ошибкой «Снимки не найдены»."
+msgstr "Снимки репликации будут называться <prefix>-YYYYMMDD-HHMMSS. Если включено «Использовать существующие снимки», префикс должен точно совпадать с префиксом задания снимков, управляющего этим набором данных (например, «auto») — иначе репликация завершится ошибкой «Снимки не найдены»."
 
 msgid "Resume scrub"
 msgstr "Возобновить очистку"
 
 msgid "Resuming scrub ..."
-msgstr "Возобновление очистки ..."
+msgstr "Возобновление очистки…"
 
 msgid "Rollback"
 msgstr "Откатить"
 
 msgid "Rolling back snapshot ..."
-msgstr "Откат снимка ..."
+msgstr "Откат снимка…"
 
 msgid "Run"
 msgstr "Запустить"
@@ -1079,7 +1090,7 @@ msgstr "Сертификат SSH"
 msgid ""
 "SSH key pair to authenticate with the remote host. Create one under System >"
 " Certificates > SSH, then use Copy to Remote to authorize it."
-msgstr "Пара ключей SSH для аутентификации на удаленном хосте. Создайте её в Система › Сертификаты › SSH, затем используйте «Копировать на удаленный хост» для авторизации."
+msgstr "Пара ключей SSH для аутентификации на удалённом хосте. Создайте её в Система › Сертификаты › SSH, затем используйте «Копировать на удалённый хост» для авторизации."
 
 msgid "SSH port"
 msgstr "Порт SSH"
@@ -1186,10 +1197,10 @@ msgid "Snapshot created."
 msgstr "Снимок создан."
 
 msgid "Snapshot deleted recursively."
-msgstr "Снимки удалены рекурсивно."
+msgstr "Снимок удалён рекурсивно."
 
 msgid "Snapshot deleted."
-msgstr "Снимок удален."
+msgstr "Снимок удалён."
 
 msgid "Snapshot prefix"
 msgstr "Префикс снимков"
@@ -1238,7 +1249,7 @@ msgstr "Определяет, какой псевдоним устройства
 
 msgid ""
 "Specifies which device alias should be used. Don't change unless needed."
-msgstr "Использовать для каждого устройства псевдонимы. Не изменяйте без необходимости."
+msgstr "Определяет, какой псевдоним устройства использовать. Не изменяйте без необходимости."
 
 msgid "Specify ashift value. Only use if you are sure you need it."
 msgstr "Укажите значение Ashift. Используйте только если уверены."
@@ -1250,10 +1261,10 @@ msgid "Start scrub"
 msgstr "Запустить очистку"
 
 msgid "Starting TRIM ..."
-msgstr "Запуск TRIM ..."
+msgstr "Запуск TRIM…"
 
 msgid "Starting scrub ..."
-msgstr "Запуск очистки ..."
+msgstr "Запуск очистки…"
 
 msgid "Status"
 msgstr "Статус"
@@ -1262,19 +1273,39 @@ msgid "Stop scrub"
 msgstr "Остановить очистку"
 
 msgid "Stopping scrub ..."
-msgstr "Остановка очистки ..."
+msgstr "Остановка очистки…"
 
 msgid "Sunday"
 msgstr "Воскресенье"
 
 msgid "Synchronising ZFS mntent entries ..."
-msgstr "Синхронизация записей ZFS mntent ..."
+msgstr "Синхронизация записей ZFS mntent…"
 
 msgid "TRIM started."
 msgstr "TRIM запущен."
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
 msgstr "Поле должно содержать только * или список значений, разделённых запятыми."
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
+msgstr ""
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
@@ -1289,6 +1320,9 @@ msgstr "Парольная фраза будет сохранена в неза�
 
 msgid "Thin provisioning"
 msgstr "Тонкая настройка"
+
+msgid "Thumbprint (optional)"
+msgstr ""
 
 msgid "Thursday"
 msgstr "Четверг"
@@ -1311,6 +1345,9 @@ msgstr "НЕДОСТУПЕН"
 msgid "UNKNOWN"
 msgstr "НЕИЗВЕСТНО"
 
+msgid "URL must start with http:// or https://"
+msgstr ""
+
 msgid "URL must start with https://"
 msgstr "URL должен начинаться с https://"
 
@@ -1321,7 +1358,7 @@ msgid "Unload key (lock)"
 msgstr "Выгрузить ключ (заблокировать)"
 
 msgid "Unloading encryption key ..."
-msgstr "Выгрузка ключа шифрования ..."
+msgstr "Выгрузка ключа шифрования…"
 
 msgid "Updated replication job."
 msgstr "Задание репликации обновлено."
@@ -1336,7 +1373,7 @@ msgid "Upgrade"
 msgstr "Обновить"
 
 msgid "Upgrading pool ..."
-msgstr "Обновление пула ..."
+msgstr "Обновление пула…"
 
 msgid "Use ZFS bookmarks"
 msgstr "Использовать закладки ZFS"
@@ -1363,7 +1400,7 @@ msgstr "Использовано (%)"
 msgid ""
 "User on the remote host with permission to run zfs receive. Use 'zfs allow' "
 "on the remote to grant non-root access."
-msgstr "Пользователь на удалённом хосте с правом выполнять zfs receive. Предоставьте доступ без root командой zfs allow на удалённом хосте."
+msgstr "Пользователь на удалённом хосте с правом выполнять zfs receive. Предоставьте доступ непривилегированному пользователю командой zfs allow на удалённом хосте."
 
 msgid "Value"
 msgstr "Значение"
@@ -1418,6 +1455,9 @@ msgstr "ZFS ZED - отслеживание событий"
 
 msgid "ZFS mntent entries synchronised."
 msgstr "Записи ZFS mntent синхронизированы."
+
+msgid "Zvol %s [%s, %s]"
+msgstr "Zvol %s [%s, %s]"
 
 msgid "days"
 msgstr "дней"

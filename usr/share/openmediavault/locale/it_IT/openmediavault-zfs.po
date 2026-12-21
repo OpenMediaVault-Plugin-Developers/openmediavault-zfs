@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: Giovanni Scafora <scafora.giovanni@gmail.com>, 2026\n"
 "Language-Team: Italian (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/it/)\n"
@@ -146,10 +146,10 @@ msgid "Are you sure you want to detach this device from the pool?"
 msgstr "Sei sicuro di voler scollegare questo dispositivo dal pool?"
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
-msgstr "Sei sicuro di voler disabilitare lo sblocco automatico? La chiave salvata o la configurazione dell'URL remoto verranno rimosse e sarà necessario inserire la passphrase manualmente dopo ogni riavvio."
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
+msgstr ""
 
 msgid "Are you sure you want to export?"
 msgstr "Sei sicuro di voler esportare?"
@@ -523,11 +523,17 @@ msgstr "Modifica proprietà"
 msgid "Enable auto-unlock"
 msgstr "Abilita sblocco automatico"
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr "Abilita sblocco automatico all'avvio (file locale)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
 msgstr "Abilita sblocco automatico all'avvio (HTTPS remoto)"
+
+msgid "Enable auto-unlock — Tang server"
+msgstr ""
 
 msgid "Enable auto-unlock — local file"
 msgstr "Abilita sblocco automatico — file locale"
@@ -670,6 +676,11 @@ msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
 msgstr "Tempo di attesa per l'accesso alla rete prima di rinunciare. Aumentare se la rete è lenta ad avviarsi all'avvio del sistema."
+
+msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
+msgstr ""
 
 msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
@@ -1275,8 +1286,28 @@ msgstr "Sincronizzazione delle voci mntent ZFS in corso..."
 msgid "TRIM started."
 msgstr "TRIM avviato."
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
 msgstr "Il campo deve contenere solo * o un elenco di valori separati da virgole."
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
+msgstr ""
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
@@ -1291,6 +1322,9 @@ msgstr "La passphrase verrà salvata non crittografata in /etc/zfs/keys/ su ques
 
 msgid "Thin provisioning"
 msgstr "Thin provisioning"
+
+msgid "Thumbprint (optional)"
+msgstr ""
 
 msgid "Thursday"
 msgstr "Giovedì"
@@ -1312,6 +1346,9 @@ msgstr "NON DISPONIBILE"
 
 msgid "UNKNOWN"
 msgstr "SCONOSCIUTO"
+
+msgid "URL must start with http:// or https://"
+msgstr ""
 
 msgid "URL must start with https://"
 msgstr "L'URL deve iniziare con https://"
@@ -1420,6 +1457,9 @@ msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
 msgstr "Voci mntent ZFS sincronizzate."
+
+msgid "Zvol %s [%s, %s]"
+msgstr "Zvol %s [%s, %s]"
 
 msgid "days"
 msgstr "giorni"

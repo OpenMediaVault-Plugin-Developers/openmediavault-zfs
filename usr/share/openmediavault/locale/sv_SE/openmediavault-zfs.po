@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: Jonatan Nyberg, 2018,2021,2026\n"
 "Language-Team: Swedish (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/sv/)\n"
@@ -147,10 +147,10 @@ msgid "Are you sure you want to detach this device from the pool?"
 msgstr "Vill du verkligen koppla loss den här enheten från poolen?"
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
-msgstr "Vill du verkligen inaktivera automatisk upplåsning? Den sparade nyckeln eller konfigurationen för fjärrwebbadressen tas bort och du måste ange lösenfrasen manuellt efter varje omstart."
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
+msgstr ""
 
 msgid "Are you sure you want to export?"
 msgstr "Vill du verkligen exportera?"
@@ -524,11 +524,17 @@ msgstr "Redigera egenskap"
 msgid "Enable auto-unlock"
 msgstr "Aktivera automatisk upplåsning"
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr "Aktivera automatisk upplåsning vid start (lokal fil)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
 msgstr "Aktivera automatisk upplåsning vid start (HTTPS-fjärrserver)"
+
+msgid "Enable auto-unlock — Tang server"
+msgstr ""
 
 msgid "Enable auto-unlock — local file"
 msgstr "Aktivera automatisk upplåsning – lokal fil"
@@ -671,6 +677,11 @@ msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
 msgstr "Hur länge systemet ska vänta på nätverksåtkomst innan försöket avbryts. Öka värdet om nätverket tar lång tid att bli tillgängligt vid start."
+
+msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
+msgstr ""
 
 msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
@@ -1276,8 +1287,28 @@ msgstr "Synkroniserar ZFS-mntent-poster…"
 msgid "TRIM started."
 msgstr "TRIM har startats."
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
 msgstr "Fältet ska bara innehålla * eller en kommaseparerad lista över värden."
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
+msgstr ""
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
@@ -1292,6 +1323,9 @@ msgstr "Lösenfrasen sparas okrypterad i /etc/zfs/keys/ på den här datorn. Det
 
 msgid "Thin provisioning"
 msgstr "Tunn allokering"
+
+msgid "Thumbprint (optional)"
+msgstr ""
 
 msgid "Thursday"
 msgstr "Torsdag"
@@ -1313,6 +1347,9 @@ msgstr "OTILLGÄNGLIG"
 
 msgid "UNKNOWN"
 msgstr "OKÄND"
+
+msgid "URL must start with http:// or https://"
+msgstr ""
 
 msgid "URL must start with https://"
 msgstr "Webbadressen måste börja med https://"
@@ -1421,6 +1458,9 @@ msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
 msgstr "ZFS-mntent-posterna har synkroniserats."
+
+msgid "Zvol %s [%s, %s]"
+msgstr ""
 
 msgid "days"
 msgstr "dagar"

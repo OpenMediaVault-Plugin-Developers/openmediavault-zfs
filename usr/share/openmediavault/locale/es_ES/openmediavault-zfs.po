@@ -3,20 +3,19 @@
 # This file is distributed under the same license as the openmediavault-zfs package.
 # 
 # Translators:
-# Chente OMV, 2026
 # Raul Fernandez Garcia <raulfg3@gmail.com>, 2014,2018,2022,2024
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
-"Last-Translator: Chente OMV, 2026\n"
-"Language-Team: Spanish (Spain) (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/es_ES/)\n"
+"Last-Translator: Raul Fernandez Garcia <raulfg3@gmail.com>, 2014,2018,2022,2024\n"
+"Language-Team: Spanish (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: es_ES\n"
+"Language: es\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
 
 msgid ""
@@ -138,15 +137,15 @@ msgid ""
 msgstr ""
 
 msgid "Are you sure you want to delete?"
-msgstr "¿Está seguro de que desea eliminar?"
+msgstr "¿Está seguro de que desea borrar?"
 
 msgid "Are you sure you want to detach this device from the pool?"
 msgstr ""
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
 msgstr ""
 
 msgid "Are you sure you want to export?"
@@ -400,7 +399,7 @@ msgid "Default (128K)"
 msgstr ""
 
 msgid "Delete"
-msgstr "Eliminar"
+msgstr "Borrar"
 
 msgid "Delete all snapshots on parent dataset"
 msgstr ""
@@ -421,13 +420,13 @@ msgid "Deleting all snapshots ..."
 msgstr ""
 
 msgid "Deleting object ..."
-msgstr "Eliminando objeto ..."
+msgstr "Borrando objeto ..."
 
 msgid "Deleting pool ..."
 msgstr ""
 
 msgid "Deleting snapshot ..."
-msgstr "Eliminando instantánea ..."
+msgstr "Borrando instantánea ..."
 
 msgid "Deleting snapshot recursively ..."
 msgstr ""
@@ -521,10 +520,16 @@ msgstr "Editar propiedades"
 msgid "Enable auto-unlock"
 msgstr ""
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr ""
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
+msgstr ""
+
+msgid "Enable auto-unlock — Tang server"
 msgstr ""
 
 msgid "Enable auto-unlock — local file"
@@ -667,6 +672,11 @@ msgstr ""
 msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
+msgstr ""
+
+msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
 msgstr ""
 
 msgid ""
@@ -959,7 +969,7 @@ msgid "Properties"
 msgstr "Propiedades"
 
 msgid "Properties saved."
-msgstr "Propiedades guardadas."
+msgstr "Propiedades salvadas."
 
 msgid "Property"
 msgstr "Propiedad"
@@ -1222,7 +1232,7 @@ msgid "Source dataset"
 msgstr ""
 
 msgid "Source name"
-msgstr "Nombre origen"
+msgstr "nombre origen"
 
 msgid "Source path"
 msgstr "Ruta origen"
@@ -1241,7 +1251,7 @@ msgid ""
 msgstr "Especifica que alias de dispositivo debe ser usado. No cambiar a menos que sea necesario."
 
 msgid "Specify ashift value. Only use if you are sure you need it."
-msgstr "Especifica el valor de ashift. Solo usar si está seguro de que se necesita."
+msgstr "Especifica el valor de ashift. Solo usar si esta seguro de que se necesita."
 
 msgid "Stale ZFS mntent entries removed."
 msgstr ""
@@ -1273,7 +1283,27 @@ msgstr ""
 msgid "TRIM started."
 msgstr ""
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
+msgstr ""
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
 msgstr ""
 
 msgid ""
@@ -1290,6 +1320,9 @@ msgstr ""
 msgid "Thin provisioning"
 msgstr "Aprovisionamiento"
 
+msgid "Thumbprint (optional)"
+msgstr ""
+
 msgid "Thursday"
 msgstr ""
 
@@ -1303,12 +1336,15 @@ msgid "Tuesday"
 msgstr ""
 
 msgid "Type"
-msgstr "Tipo"
+msgstr "tipo"
 
 msgid "UNAVAIL"
 msgstr ""
 
 msgid "UNKNOWN"
+msgstr ""
+
+msgid "URL must start with http:// or https://"
 msgstr ""
 
 msgid "URL must start with https://"
@@ -1417,6 +1453,9 @@ msgid "ZFS ZED"
 msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
+msgstr ""
+
+msgid "Zvol %s [%s, %s]"
 msgstr ""
 
 msgid "days"

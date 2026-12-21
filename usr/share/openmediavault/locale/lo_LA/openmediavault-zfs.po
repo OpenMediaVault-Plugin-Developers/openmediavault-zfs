@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 21:31+0000\n"
+"POT-Creation-Date: 2026-12-21 13:18+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Lao (Laos) (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/lo_LA/)\n"
@@ -142,10 +142,10 @@ msgid "Are you sure you want to detach this device from the pool?"
 msgstr "ທ່ານແນ່ໃຈຫຼືບໍ່ວ່າຕ້ອງການຖອດອຸປະກອນນີ້ອອກຈາກພູລ?"
 
 msgid ""
-"Are you sure you want to disable auto-unlock? The saved key or remote URL "
-"configuration will be removed and you will need to enter the passphrase "
-"manually after each reboot."
-msgstr "ທ່ານແນ່ໃຈຫຼືບໍ່ວ່າຕ້ອງການປິດການປົດລັອກອັດຕະໂນມັດ? ຄີທີ່ບັນທຶກໄວ້ ຫຼື ການຕັ້ງຄ່າ URL ທາງໄກຈະຖືກລຶບອອກ ແລະ ທ່ານຈະຕ້ອງປ້ອນວະລີຜ່ານດ້ວຍຕົນເອງຫຼັງຈາກການເປີດເຄື່ອງໃໝ່ທຸກຄັ້ງ."
+"Are you sure you want to disable auto-unlock? The saved key, remote URL or "
+"Tang configuration will be removed and you will need to enter the passphrase"
+" manually after each reboot."
+msgstr ""
 
 msgid "Are you sure you want to export?"
 msgstr "ທ່ານແນ່ໃຈຫຼືບໍ່ວ່າຕ້ອງການສົ່ງອອກ (Export)?"
@@ -519,11 +519,17 @@ msgstr "ແກ້ໄຂຄຸນສົມບັດ"
 msgid "Enable auto-unlock"
 msgstr "ເປີດໃຊ້ການປົດລັອກອັດຕະໂນມັດ"
 
+msgid "Enable auto-unlock at boot (Tang server)"
+msgstr ""
+
 msgid "Enable auto-unlock at boot (local file)"
 msgstr "ເປີດໃຊ້ການປົດລັອກອັດຕະໂນມັດເມື່ອເປີດເຄື່ອງ (ໄຟລ໌ໃນເຄື່ອງ)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
 msgstr "ເປີດໃຊ້ການປົດລັອກອັດຕະໂນມັດເມື່ອເປີດເຄື່ອງ (HTTPS ທາງໄກ)"
+
+msgid "Enable auto-unlock — Tang server"
+msgstr ""
 
 msgid "Enable auto-unlock — local file"
 msgstr "ເປີດໃຊ້ການປົດລັອກອັດຕະໂນມັດ — ໄຟລ໌ໃນເຄື່ອງ"
@@ -666,6 +672,11 @@ msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
 msgstr "ຈະໃຫ້ລໍຖ້າການເຊື່ອມຕໍ່ເຄືອຂ່າຍດົນປານໃດກ່ອນຈະຍົກເລີກ. ໃຫ້ເພີ່ມຄ່ານີ້ຖ້າເຄືອຂ່າຍຂອງທ່ານຊ້າໃນເວລາກຳລັງບູດເຄື່ອງ."
+
+msgid ""
+"How long to wait for the Tang server at boot before giving up. Increase if "
+"your network is slow to come up at boot."
+msgstr ""
 
 msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
@@ -1271,8 +1282,28 @@ msgstr "ກຳລັງຊິງໂຄຣໄນຊ໌ລາຍການ ZFS mnte
 msgid "TRIM started."
 msgstr "ເລີ່ມ TRIM ແລ້ວ."
 
+msgid ""
+"Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
+"boot."
+msgstr ""
+
+msgid "Tang server URL"
+msgstr ""
+
+msgid ""
+"The Tang server's signing key thumbprint, shown by running tang-show-keys on"
+" the Tang server. If empty, the keys the server advertises are trusted."
+msgstr ""
+
 msgid "The field should only contain * or a comma separated list of values."
 msgstr "ຟິວນີ້ຄວນມີສະເພາະ * ຫຼື ລາຍການຄ່າທີ່ຂັ້ນດ້ວຍຈຸດ."
+
+msgid ""
+"The passphrase is encrypted with Clevis against a Tang server and only the "
+"encrypted form is stored on this machine. At boot the dataset is unlocked "
+"only if the Tang server is reachable, protecting against theft of the whole "
+"server. Clevis is installed if it is missing."
+msgstr ""
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
@@ -1287,6 +1318,9 @@ msgstr "ວະລີຜ່ານຈະຖືກບັນທຶກແບບບໍ
 
 msgid "Thin provisioning"
 msgstr "Thin provisioning"
+
+msgid "Thumbprint (optional)"
+msgstr ""
 
 msgid "Thursday"
 msgstr "ວັນພະຫັດ"
@@ -1308,6 +1342,9 @@ msgstr "UNAVAIL (ໃຊ້ບໍ່ໄດ້)"
 
 msgid "UNKNOWN"
 msgstr "ບໍ່ຮູ້ຈັກ (UNKNOWN)"
+
+msgid "URL must start with http:// or https://"
+msgstr ""
 
 msgid "URL must start with https://"
 msgstr "URL ຕ້ອງເລີ່ມຕົ້ນດ້ວຍ https://"
@@ -1416,6 +1453,9 @@ msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
 msgstr "ຊິງໂຄຣໄນຊ໌ລາຍການ ZFS mntent ແລ້ວ."
+
+msgid "Zvol %s [%s, %s]"
+msgstr ""
 
 msgid "days"
 msgstr "ມື້"

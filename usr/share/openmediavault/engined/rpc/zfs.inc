@@ -2995,16 +2995,28 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         }
         // One zfs list call returns all the data we need for sizing/type/origin.
         $cmd = 'zfs list -H -p -t filesystem,volume '
-             . '-o name,type,used,available,mountpoint,origin,volsize,logicalused,refreservation,quota,compression,compressratio,refer,mounted 2>&1';
+             . '-o name,type,used,available,mountpoint,origin,volsize,logicalused,refreservation,quota,compression,compressratio,refer,mounted,'
+             . 'usedbydataset,usedbysnapshots,usedbychildren,usedbyrefreservation 2>&1';
         self::zfsExec($cmd, $out, $res);
         foreach ($out as $line) {
             $parts = preg_split('/\t/', $line);
-            if (count($parts) < 14) {
+            if (count($parts) < 18) {
                 continue;
             }
             [$path, $type, $used, $available, $mountpoint,
              $origin, $volsize, $logicalused, $refreservation, $quota,
-             $compression, $compressratio, $refer, $mounted] = $parts;
+             $compression, $compressratio, $refer, $mounted,
+             $usedbydataset, $usedbysnapshots, $usedbychildren, $usedbyrefreservation] = $parts;
+            // What the space in "used" is made of: the dataset's own data,
+            // its snapshots, its child datasets and its refreservation.
+            // ZFS reports these four for every filesystem and volume, and
+            // they add up to "used".
+            $usedBy = [
+                'usedbydataset'        => ($usedbydataset !== '-') ? (int)$usedbydataset : 0,
+                'usedbysnapshots'      => ($usedbysnapshots !== '-') ? (int)$usedbysnapshots : 0,
+                'usedbychildren'       => ($usedbychildren !== '-') ? (int)$usedbychildren : 0,
+                'usedbyrefreservation' => ($usedbyrefreservation !== '-') ? (int)$usedbyrefreservation : 0,
+            ];
             $isPool       = ($type === 'filesystem' && strpos($path, '/') === false);
             $isFilesystem = ($type === 'filesystem' && !$isPool);
             $isVolume     = ($type === 'volume');
@@ -3088,7 +3100,7 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
                     'refer'            => ($refer !== '-') ? (int)$refer : 0,
                     'mounted'          => (trim($mounted) === 'yes') || isset($procMountedSet[$path]),
                     'poolroot'         => true,
-                ];
+                ] + $usedBy;
             } elseif ($isFilesystem) {
                 preg_match('/(.*)\/(.*)$/', $path, $result);
                 $usedBytes   = ($used !== '-') ? (int)$used : 0;
@@ -3133,7 +3145,7 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
                     'refer'            => ($refer !== '-') ? (int)$refer : 0,
                     'mounted'          => (trim($mounted) === 'yes') || isset($procMountedSet[$path]),
                     'poolroot'         => false,
-                ];
+                ] + $usedBy;
             } elseif ($isVolume) {
                 preg_match('/(.*)\/(.*)$/', $path, $result);
                 $volSizeBytes = ($volsize !== '-') ? (int)$volsize : 0;
@@ -3168,7 +3180,7 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
                     'compressratio'    => ($compressratio !== '-') ? trim($compressratio) : '1.00x',
                     'refer'            => ($refer !== '-') ? (int)$refer : 0,
                     'mounted'          => false,
-                ];
+                ] + $usedBy;
             }
         }
         // Mark objects that have at least one child dataset, volume, or snapshot.

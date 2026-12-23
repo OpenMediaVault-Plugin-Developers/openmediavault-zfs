@@ -57,6 +57,30 @@ data:
         flexGrow: 1
         sortable: true
         cellTemplateName: binaryUnit
+      - name: _("Used by dataset")
+        prop: usedbydataset
+        flexGrow: 1
+        sortable: true
+        cellTemplateName: binaryUnit
+        hidden: true
+      - name: _("Used by snapshots")
+        prop: usedbysnapshots
+        flexGrow: 1
+        sortable: true
+        cellTemplateName: binaryUnit
+        hidden: true
+      - name: _("Used by children")
+        prop: usedbychildren
+        flexGrow: 1
+        sortable: true
+        cellTemplateName: binaryUnit
+        hidden: true
+      - name: _("Used by refreservation")
+        prop: usedbyrefreservation
+        flexGrow: 1
+        sortable: true
+        cellTemplateName: binaryUnit
+        hidden: true
       - name: _("Mountpoint")
         prop: mountpoint
         flexGrow: 2

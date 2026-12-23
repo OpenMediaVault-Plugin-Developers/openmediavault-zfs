@@ -27,6 +27,8 @@ TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 POOL="omvzfstest$$"
 STRIPE_POOL=""   # set later if a temporary vdev-removal test pool is created
 CASE_POOL=""     # set later if a temporary casesensitivity=insensitive pool is created
+CASE_LOOP_DEV=""  # set later if a loop device is attached for CASE_POOL
+CASE_LOOP_FILE="" # set later if a loop-backed image file is created for CASE_POOL
 LVM_POOL=""      # set later if a temporary LVM-backed vdev leak test pool is created
 LVM_VG=""        # set later if a temporary LVM volume group is created
 LVM_LOOP_DEV=""  # set later if a temporary loop device is attached
@@ -356,6 +358,11 @@ cleanup() {
     [ -n "${STRIPE_POOL:-}" ] && zpool destroy -f "$STRIPE_POOL" 2>/dev/null || true
     info "Destroying temporary case-sensitivity pool ${CASE_POOL:-} (if it exists)"
     [ -n "${CASE_POOL:-}" ] && zpool destroy -f "$CASE_POOL" 2>/dev/null || true
+    if [ -n "${CASE_LOOP_DEV:-}" ]; then
+        info "Detaching temporary loop device $CASE_LOOP_DEV"
+        losetup -d "$CASE_LOOP_DEV" 2>/dev/null || true
+    fi
+    [ -n "${CASE_LOOP_FILE:-}" ] && rm -f "$CASE_LOOP_FILE" 2>/dev/null || true
     info "Destroying temporary LVM-backed vdev leak test pool ${LVM_POOL:-} (if it exists)"
     [ -n "${LVM_POOL:-}" ] && zpool destroy -f "$LVM_POOL" 2>/dev/null || true
     if [ -n "${LVM_VG:-}" ]; then
@@ -1417,8 +1424,12 @@ else
 fi
 
 # addPool with casesensitivity=insensitive — create a temporary pool to verify
-# the non-default pool value is applied correctly.
-if [ "${#DEVICES[@]}" -ge 1 ]; then
+# the non-default pool value is applied correctly.  All caller-supplied devices
+# are in use by $POOL at this point, so use a self-contained loop device.
+CASE_LOOP_FILE=$(mktemp /tmp/omvzfstest-case-XXXXXX.img)
+truncate -s 512M "$CASE_LOOP_FILE"
+CASE_LOOP_DEV=$(losetup -f --show "$CASE_LOOP_FILE" 2>/dev/null || echo "")
+if [ -n "$CASE_LOOP_DEV" ]; then
     CASE_POOL="omvzfscasetest$$"
     CASE_POOL_PARAMS=$(python3 -c "
 import json
@@ -1427,7 +1438,7 @@ print(json.dumps({
     'force':           True,
     'mountpoint':      '',
     'name':            '$CASE_POOL',
-    'devices':         ['${DEVICES[-1]}'],
+    'devices':         ['$CASE_LOOP_DEV'],
     'devalias':        'dev',
     'ashift':          False,
     'ashiftval':       0,
@@ -1436,37 +1447,30 @@ print(json.dumps({
     'casesensitivity': 'insensitive',
 }))
 ")
-    # Only run if the last device is not already part of any active pool.
-    # Compare resolved realpaths against 'zpool status -P' (full device paths
-    # for every imported pool) rather than grepping for the raw device string —
-    # LVM/dm-mapper devices are often displayed by zpool under a different
-    # alias (e.g. a persistent by-id/dm name) than the path the caller passed,
-    # so a plain name/basename grep can miss an in-use device entirely.
-    LAST_DEV="${DEVICES[-1]}"
-    LAST_DEV_REAL=$(realpath "$LAST_DEV" 2>/dev/null || echo "$LAST_DEV")
-    LAST_DEV_IN_USE=false
-    while read -r _zp_dev; do
-        [ -z "$_zp_dev" ] && continue
-        _zp_dev_real=$(realpath "$_zp_dev" 2>/dev/null || echo "$_zp_dev")
-        if [ "$_zp_dev_real" = "$LAST_DEV_REAL" ]; then
-            LAST_DEV_IN_USE=true
-            break
-        fi
-    done < <(zpool status -P 2>/dev/null | awk '/^[[:space:]]+\//{print $1}')
-    if $LAST_DEV_IN_USE; then
-        info "Skipping insensitive-pool test — last device ($LAST_DEV) is part of an active pool"
+    assert_rpc "addPool — casesensitivity=insensitive pool" "Zfs" "addPool" "$CASE_POOL_PARAMS"
+    CASE_POOL_VAL=$(zfs get -H -o value casesensitivity "$CASE_POOL" 2>/dev/null || echo "")
+    if [ "$CASE_POOL_VAL" = "insensitive" ]; then
+        _pass "addPool — casesensitivity=insensitive confirmed on $CASE_POOL root dataset"
     else
-        assert_rpc "addPool — casesensitivity=insensitive pool" "Zfs" "addPool" "$CASE_POOL_PARAMS"
-        CASE_POOL_VAL=$(zfs get -H -o value casesensitivity "$CASE_POOL" 2>/dev/null || echo "")
-        if [ "$CASE_POOL_VAL" = "insensitive" ]; then
-            _pass "addPool — casesensitivity=insensitive confirmed on $CASE_POOL root dataset"
-        else
-            _fail "addPool — expected casesensitivity=insensitive on $CASE_POOL, got '$CASE_POOL_VAL'"
-        fi
+        _fail "addPool — expected casesensitivity=insensitive on $CASE_POOL, got '$CASE_POOL_VAL'"
+    fi
+    # Delete via the plugin so the pool's mntent entry and zfs-list.cache file
+    # do not linger for the rest of the run.
+    if zpool list "$CASE_POOL" &>/dev/null; then
+        assert_rpc "deleteObject — casesensitivity=insensitive pool" "Zfs" "deleteObject" \
+            "{\"name\":\"$CASE_POOL\",\"mp\":\"/$CASE_POOL\",\"type\":\"Pool\"}"
         zpool destroy -f "$CASE_POOL" 2>/dev/null || true
     fi
-    unset LAST_DEV LAST_DEV_REAL LAST_DEV_IN_USE _zp_dev _zp_dev_real
+    CASE_POOL=""
+    losetup -d "$CASE_LOOP_DEV" 2>/dev/null || true
+    CASE_LOOP_DEV=""
+else
+    _fail "addPool — casesensitivity=insensitive pool: could not set up a loop device" \
+          "losetup on $CASE_LOOP_FILE failed"
 fi
+rm -f "$CASE_LOOP_FILE" 2>/dev/null || true
+CASE_LOOP_FILE=""
+unset CASE_POOL_PARAMS CASE_POOL_VAL
 
 # Clean up case-sensitivity test datasets.
 for _cs_ds in "$POOL/fs_case_insensitive" "$POOL/fs_case_mixed" "$POOL/fs_case_inherit"; do

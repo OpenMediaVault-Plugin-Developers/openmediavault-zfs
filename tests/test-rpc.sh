@@ -744,6 +744,52 @@ LIST_PARAMS='{"start":0,"limit":null,"sortfield":null,"sortdir":null}'
 assert_rpc    "listPools"             "Zfs" "listPools"    "$LIST_PARAMS" "$POOL"
 assert_rpc_bg "listPoolsBg"          "Zfs" "listPoolsBg"  "$LIST_PARAMS"
 
+# --- Space breakdown: usedbydataset/snapshots/children/refreservation ---
+# Write data, snapshot it, delete it: the data then lives only in the
+# snapshot, so usedbysnapshots must hold it and the four fields must add
+# up to "used".
+SPACE_DS="$POOL/spacetest"
+zfs create "$SPACE_DS" 2>/dev/null || true
+SPACE_MP=$(zfs get -H -o value mountpoint "$SPACE_DS" 2>/dev/null || echo "")
+if [ -n "$SPACE_MP" ] && [ -d "$SPACE_MP" ]; then
+    dd if=/dev/urandom of="$SPACE_MP/data.bin" bs=1M count=4 status=none 2>/dev/null
+    zfs snapshot "$SPACE_DS@spacetest" 2>/dev/null
+    rm -f "$SPACE_MP/data.bin"
+    zpool sync "$POOL" 2>/dev/null || sync
+    SPACE_OUT=$(omv-rpc -u admin "Zfs" "listPools" "$LIST_PARAMS" 2>/dev/null || echo "[]")
+    SPACE_CHECK=$(echo "$SPACE_OUT" | python3 -c "
+import sys, json
+raw = json.load(sys.stdin)
+items = raw['data'] if isinstance(raw, dict) and 'data' in raw else raw
+keys = ('usedbydataset', 'usedbysnapshots', 'usedbychildren', 'usedbyrefreservation')
+rows = [o for o in items if o.get('type') in ('Filesystem', 'Volume')]
+missing = [o['path'] for o in rows if not all(isinstance(o.get(k), int) for k in keys)]
+if missing:
+    print('missing:' + ','.join(missing)); sys.exit()
+bad = [o['path'] for o in rows if o['type'] == 'Filesystem' and sum(o[k] for k in keys) != o['used']]
+if bad:
+    print('sum:' + ','.join(bad)); sys.exit()
+obj = next((o for o in rows if o['path'] == '$SPACE_DS'), None)
+print('snap:' + str(obj['usedbysnapshots']) if obj else 'not_found')
+" 2>/dev/null || echo "error")
+    case "$SPACE_CHECK" in
+        snap:*)
+            _pass "listPools — every dataset row has the four usedby* fields, filesystem rows add up to used"
+            if [ "${SPACE_CHECK#snap:}" -ge 3145728 ]; then
+                _pass "listPools — usedbysnapshots holds the data kept only by a snapshot"
+            else
+                _fail "listPools — usedbysnapshots too small for 4 MiB held by a snapshot" "$SPACE_CHECK"
+            fi
+            ;;
+        *)
+            _fail "listPools — usedby* fields missing or wrong" "$SPACE_CHECK"
+            ;;
+    esac
+else
+    _fail "space breakdown — could not create $SPACE_DS" ""
+fi
+zfs destroy -r "$SPACE_DS" 2>/dev/null || true
+
 assert_rpc "getObjectDetails (Pool)" "Zfs" "getObjectDetails" \
     "{\"name\":\"$POOL\",\"type\":\"Pool\"}" "Pool status"
 

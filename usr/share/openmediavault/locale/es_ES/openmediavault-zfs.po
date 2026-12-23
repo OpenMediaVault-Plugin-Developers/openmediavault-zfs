@@ -3,14 +3,15 @@
 # This file is distributed under the same license as the openmediavault-zfs package.
 # 
 # Translators:
+# Heather Freelig, 2026
 # Raul Fernandez Garcia <raulfg3@gmail.com>, 2014,2018,2022,2024
 msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 19:04+0000\n"
+"POT-Creation-Date: 2026-12-23 14:12+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
-"Last-Translator: Raul Fernandez Garcia <raulfg3@gmail.com>, 2014,2018,2022,2024\n"
+"Last-Translator: Heather Freelig, 2026\n"
 "Language-Team: Spanish (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/es/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -21,61 +22,61 @@ msgstr ""
 msgid ""
 "'Snapshots' keeps the N most recent; time units delete snapshots older than "
 "N days/weeks/months/years."
-msgstr ""
+msgstr "'Instantáneas' conserva las N más recientes; las unidades de tiempo eliminan las instantáneas con más de N días/semanas/meses/años de antigüedad."
 
 msgid "A different name must be specified."
-msgstr ""
+msgstr "Debe especificarse un nombre diferente."
 
 msgid "ARC Stats"
-msgstr ""
+msgstr "Estadísticas de ARC"
 
 msgid "Add"
 msgstr "Añadir"
 
 msgid "Add Special Device"
-msgstr ""
+msgstr "Añadir dispositivo especial"
 
 msgid "Add cache / log / spare / special"
-msgstr ""
+msgstr "Añadir caché / registro / repuesto / especial"
 
 msgid "Add encrypted filesystem"
-msgstr ""
+msgstr "Añadir sistema de archivos cifrado"
 
 msgid "Add filesystem"
-msgstr ""
+msgstr "Añadir sistema de archivos"
 
 msgid "Add new"
-msgstr ""
+msgstr "Añadir nuevo"
 
 msgid "Add new + delete missing"
-msgstr ""
+msgstr "Añadir nuevo + eliminar ausentes"
 
 msgid "Add pool"
-msgstr "Añadir pool"
+msgstr "Añadir agrupación"
 
 msgid "Add snapshot"
-msgstr ""
+msgstr "Añadir instantánea"
 
 msgid "Add volume"
-msgstr ""
+msgstr "Añadir volumen"
 
 msgid "Adding filesystem ..."
-msgstr ""
+msgstr "Añadiendo sistema de archivos ..."
 
 msgid "Adding missing ZFS mntent entries ..."
-msgstr ""
+msgstr "Añadiendo entradas mntent de ZFS ausentes ..."
 
 msgid "Adding snapshot ..."
-msgstr ""
+msgstr "Añadiendo instantánea ..."
 
 msgid "Adding volume ..."
-msgstr ""
+msgstr "Añadiendo volumen ..."
 
 msgid ""
 "Additional 'options zfs ...' lines appended to /etc/modprobe.d/zfs.conf, one"
 " per line, e.g. 'options zfs l2arc_mfuonly=1'. Applied on the next "
 "Apply/reboot."
-msgstr ""
+msgstr "Líneas adicionales 'options zfs ...' añadidas a /etc/modprobe.d/zfs.conf, una por línea, p. ej. 'options zfs l2arc_mfuonly=1'. Se aplican en el siguiente Aplicar/reinicio."
 
 msgid ""
 "After each successful send, create a ZFS bookmark as the incremental base. "
@@ -83,111 +84,111 @@ msgid ""
 "replication. Not compatible with 'Recursive' (ZFS does not support recursive"
 " sends from a bookmark) and not needed when 'Use existing snapshots' is "
 "enabled."
-msgstr ""
+msgstr "Tras cada envío correcto, crea un marcador de ZFS como base incremental. Permite podar las instantáneas de origen a 1 manteniendo la replicación incremental. No es compatible con 'Recursivo' (ZFS no admite envíos recursivos desde un marcador) y no es necesario cuando 'Usar instantáneas existentes' está habilitado."
 
 msgid "Algorithm"
-msgstr ""
+msgstr "Algoritmo"
 
 msgid "All snapshots deleted."
-msgstr ""
+msgstr "Todas las instantáneas eliminadas."
 
 msgid "Alloc"
-msgstr ""
+msgstr "Asignado"
 
 msgid ""
 "Allow self-signed or untrusted certificates. Use only on trusted local "
 "networks."
-msgstr ""
+msgstr "Permitir certificados autofirmados o no confiables. Úselo solo en redes locales de confianza."
 
 msgid "Anchor (existing device or RAIDZ vdev)"
-msgstr ""
+msgstr "Anclaje (dispositivo existente o vdev RAIDZ)"
 
 msgid "April"
-msgstr ""
+msgstr "Abril"
 
 msgid "Are you sure you want to add this device to the pool?"
-msgstr ""
+msgstr "¿Está seguro de que desea añadir este dispositivo a la agrupación?"
 
 msgid ""
 "Are you sure you want to cancel the vdev removal? Data evacuation will stop "
 "and the vdev will remain in the pool."
-msgstr ""
+msgstr "¿Está seguro de que desea cancelar la retirada del vdev? Se detendrá la evacuación de datos y el vdev permanecerá en la agrupación."
 
 msgid ""
 "Are you sure you want to delete '{{ _selected[0].path }}' from this dataset "
 "and all child datasets?"
-msgstr ""
+msgstr "¿Está seguro de que desea eliminar '{{ _selected[0].path }}' de este conjunto de datos y de todos los conjuntos de datos secundarios?"
 
 msgid ""
 "Are you sure you want to delete ALL snapshots on the parent dataset '{{ "
 "_selected[0].parent }}'?"
-msgstr ""
+msgstr "¿Está seguro de que desea eliminar TODAS las instantáneas del conjunto de datos principal '{{ _selected[0].parent }}'?"
 
 msgid "Are you sure you want to delete the selected snapshot(s)?"
-msgstr ""
+msgstr "¿Está seguro de que desea eliminar las instantáneas(s) seleccionadas?"
 
 msgid ""
 "Are you sure you want to delete this snapshot and all earlier snapshots on "
 "the same dataset?"
-msgstr ""
+msgstr "¿Está seguro de que desea eliminar esta instantánea y todas las instantáneas anteriores del mismo conjunto de datos?"
 
 msgid ""
 "Are you sure you want to delete this snapshot and all later snapshots on the"
 " same dataset?"
-msgstr ""
+msgstr "¿Está seguro de que desea eliminar esta instantánea y todas las instantáneas posteriores del mismo conjunto de datos?"
 
 msgid "Are you sure you want to delete?"
-msgstr "¿Está seguro de que desea borrar?"
+msgstr "¿Está seguro de que desea eliminar?"
 
 msgid "Are you sure you want to detach this device from the pool?"
-msgstr ""
+msgstr "¿Está seguro de que desea desconectar este dispositivo de la agrupación?"
 
 msgid ""
 "Are you sure you want to disable auto-unlock? The saved key, remote URL or "
 "Tang configuration will be removed and you will need to enter the passphrase"
 " manually after each reboot."
-msgstr ""
+msgstr "¿Está seguro de que desea deshabilitar el desbloqueo automático? Se eliminarán la clave guardada, la URL remota o la configuración de Tang y deberá introducir la frase de contraseña manualmente tras cada reinicio."
 
 msgid "Are you sure you want to export?"
-msgstr "¿Está seguro de que desea exportar el pool?"
+msgstr "¿Está seguro de que desea exportar?"
 
 msgid ""
 "Are you sure you want to promote this dataset? This detaches the clone from "
 "its origin snapshot dependency."
-msgstr ""
+msgstr "¿Está seguro de que desea promover este conjunto de datos? Esto desvincula el clon de su dependencia de la instantánea de origen."
 
 msgid ""
 "Are you sure you want to replace this device? Resilvering will begin "
 "immediately."
-msgstr ""
+msgstr "¿Está seguro de que desea reemplazar este dispositivo? La reconstrucción comenzará inmediatamente."
 
 msgid "Are you sure you want to rollback to this snapshot?"
-msgstr "¿Está seguro de que desea deshacer este snapshot?"
+msgstr "¿Está seguro de que desea realizar una vuelta atras a esta instantánea?"
 
 msgid ""
 "Are you sure you want to start a TRIM operation on this pool? This is only "
 "meaningful for SSD-backed pools."
-msgstr ""
+msgstr "¿Está seguro de que desea iniciar una operación TRIM en esta agrupación? Esto solo tiene sentido en agrupaciones respaldadas por SSD."
 
 msgid "Are you sure you want to start a scrub?"
-msgstr ""
+msgstr "¿Está seguro de que desea iniciar una limpieza?"
 
 msgid "Are you sure you want to stop the scrub?"
-msgstr ""
+msgstr "¿Está seguro de que desea detener la limpieza?"
 
 msgid "Are you sure you want to take this device offline?"
-msgstr ""
+msgstr "¿Está seguro de que desea desconectar este dispositivo?"
 
 msgid ""
 "Are you sure you want to unload the encryption key? The dataset will become "
 "inaccessible until it is unlocked again."
-msgstr ""
+msgstr "¿Está seguro de que desea descargar la clave de cifrado? El conjunto de datos quedará inaccesible hasta que se vuelva a desbloquear."
 
 msgid ""
 "Are you sure you want to upgrade this pool? This enables new feature flags "
 "and cannot be undone. The pool will no longer be accessible by older ZFS "
 "versions."
-msgstr ""
+msgstr "¿Está seguro de que desea actualizar esta agrupación? Esto habilita nuevas marcas de características y no se puede deshacer. La agrupación dejará de ser accesible para versiones anteriores de ZFS."
 
 msgid ""
 "Are you sure? For a mirror or stripe pool this attaches the new device to "
@@ -195,60 +196,60 @@ msgid ""
 "device into a 2-way mirror (irreversible without full pool recreation). For "
 "a RAIDZ pool this expands the selected RAIDZ vdev by adding one device, "
 "permanently increasing its width."
-msgstr ""
+msgstr "¿Está seguro? En una agrupación en espejo o seccionada, esto conecta el nuevo dispositivo al dispositivo existente seleccionado, ampliando el espejo o convirtiendo un dispositivo seccionado en un espejo de 2 vías (irreversible sin recrear toda la agrupación). En una agrupación RAIDZ, esto amplía el vdev RAIDZ seleccionado añadiendo un dispositivo, aumentando permanentemente su ancho."
 
 msgid ""
 "Are you sure? For data vdevs (mirror, stripe), ZFS will evacuate all data to"
 " the remaining pool vdevs — this can take a long time and requires "
 "sufficient free space. For log, cache, spare, or special vdevs, the device "
 "is simply detached without data migration."
-msgstr ""
+msgstr "¿Está seguro? Para los vdev de datos (espejo, seccionado), ZFS evacuará todos los datos a los vdev restantes de la agrupación — esto puede tardar mucho tiempo y requiere suficiente espacio libre. Para los vdev de registro, caché, repuesto o especiales, el dispositivo simplemente se desconecta sin migración de datos."
 
 msgid "Ashift value"
 msgstr "Valor de Ashift"
 
 msgid "At least five devices are required."
-msgstr ""
+msgstr "Se requieren al menos cinco dispositivos."
 
 msgid "At least four devices are required."
-msgstr ""
+msgstr "Se requieren al menos cuatro dispositivos."
 
 msgid "At least three devices are required."
-msgstr ""
+msgstr "Se requieren al menos tres dispositivos."
 
 msgid "At least two devices are required."
-msgstr ""
+msgstr "Se requieren al menos dos dispositivos."
 
 msgid "At reboot"
-msgstr ""
+msgstr "Al reiniciar"
 
 msgid "Attach device"
-msgstr ""
+msgstr "Conectar dispositivo"
 
 msgid "August"
-msgstr ""
+msgstr "Agosto"
 
 msgid "Auto-unlock"
-msgstr ""
+msgstr "Desbloqueo automático"
 
 msgid "Auto-unlock at boot"
-msgstr ""
+msgstr "Desbloqueo automático al arrancar"
 
 msgid "Auto-unlock disabled."
-msgstr ""
+msgstr "Desbloqueo automático deshabilitado."
 
 msgid ""
 "Auto-unlock enabled. The key will be loaded from the local keyfile at boot."
-msgstr ""
+msgstr "Desbloqueo automático habilitado. La clave se cargará desde el archivo de claves local al arrancar."
 
 msgid "Available"
 msgstr "Disponible"
 
 msgid "Basic"
-msgstr "Basico"
+msgstr "Básico"
 
 msgid "Bulk Delete"
-msgstr ""
+msgstr "Eliminación masiva"
 
 msgid "By ID"
 msgstr "Por ID"
@@ -257,64 +258,64 @@ msgid "By Path"
 msgstr "Por ruta"
 
 msgid "Cache (L2ARC)"
-msgstr ""
+msgstr "Caché (L2ARC)"
 
 msgid "Cancel vdev removal"
-msgstr ""
+msgstr "Cancelar retirada de vdev"
 
 msgid "Cancelling vdev removal ..."
-msgstr ""
+msgstr "Cancelando retirada de vdev ..."
 
 msgid "Cap"
-msgstr ""
+msgstr "Capacidad"
 
 msgid "Case sensitivity"
-msgstr ""
+msgstr "Distinción entre mayúsculas y minúsculas"
 
 msgid "Certain date"
-msgstr ""
+msgstr "Fecha determinada"
 
 msgid "Change encryption key"
-msgstr ""
+msgstr "Cambiar clave de cifrado"
 
 msgid "Change key"
-msgstr ""
+msgstr "Cambiar clave"
 
 msgid "Changing encryption key ..."
-msgstr ""
+msgstr "Cambiando clave de cifrado ..."
 
 msgid "Clear errors"
-msgstr ""
+msgstr "Borrar errores"
 
 msgid "Clearing pool errors ..."
-msgstr ""
+msgstr "Borrando errores de la agrupación ..."
 
 msgid "Clone"
 msgstr "Clonar"
 
 msgid "Clone dataset"
-msgstr ""
+msgstr "Clonar conjunto de datos"
 
 msgid "Clone name"
-msgstr ""
+msgstr "Nombre del clon"
 
 msgid "Clone path (within pool)"
-msgstr ""
+msgstr "Ruta del clon (dentro de la agrupación)"
 
 msgid "Clone snapshot"
-msgstr ""
+msgstr "Clonar instantánea"
 
 msgid "Cloning dataset ..."
-msgstr ""
+msgstr "Clonando conjunto de datos ..."
 
 msgid "Cloning snapshot ..."
-msgstr ""
+msgstr "Clonando instantánea ..."
 
 msgid "Comment"
-msgstr ""
+msgstr "Comentario"
 
 msgid "Compress ratio"
-msgstr ""
+msgstr "Relación de compresión"
 
 msgid "Compression"
 msgstr "Compresión"
@@ -323,177 +324,177 @@ msgid "Compression type"
 msgstr "Tipo de compresión"
 
 msgid "Confirm new passphrase / key"
-msgstr ""
+msgstr "Confirmar nueva frase de contraseña / clave"
 
 msgid "Confirm passphrase"
-msgstr ""
+msgstr "Confirmar frase de contraseña"
 
 msgid "Confirm passphrase / key"
-msgstr ""
+msgstr "Confirmar frase de contraseña / clave"
 
 msgid "Create"
 msgstr "Crear"
 
 msgid "Created pool."
-msgstr "pool creado."
+msgstr "Agrupación creada."
 
 msgid "Created replication job."
-msgstr ""
+msgstr "Tarea de replicación creada."
 
 msgid "Created scrub job."
-msgstr ""
+msgstr "Tarea de limpieza creada."
 
 msgid "Created snapshot job."
-msgstr ""
+msgstr "Tarea de instantánea creada."
 
 msgid "Creating encrypted filesystem ..."
-msgstr ""
+msgstr "Creando sistema de archivos cifrado ..."
 
 msgid "Creating recursive snapshot ..."
-msgstr ""
+msgstr "Creando instantánea recursiva ..."
 
 msgid "Creating snapshot ..."
-msgstr ""
+msgstr "Creando instantánea ..."
 
 msgid "Current passphrase / key"
-msgstr ""
+msgstr "Frase de contraseña / clave actual"
 
 msgid "DEGRADED"
-msgstr ""
+msgstr "DEGRADADA"
 
 msgid "Daily"
-msgstr ""
+msgstr "Diariamente"
 
 msgid "Dataset"
-msgstr ""
+msgstr "Conjunto de datos"
 
 msgid "Dataset cloned."
-msgstr ""
+msgstr "Conjunto de datos clonado."
 
 msgid ""
 "Dataset path on the destination (e.g. backup/replica). For remote, this is "
 "the dataset path on the remote host."
-msgstr ""
+msgstr "Ruta del conjunto de datos en el destino (p. ej. backup/replica). Para remoto, esta es la ruta del conjunto de datos en el anfitrión remoto."
 
 msgid "Dataset promoted."
-msgstr ""
+msgstr "Conjunto de datos promovido."
 
 msgid "Dataset renamed."
-msgstr ""
+msgstr "Conjunto de datos renombrado."
 
 msgid "Datasets"
-msgstr ""
+msgstr "Conjuntos de datos"
 
 msgid "Date/Time"
-msgstr ""
+msgstr "Fecha/Hora"
 
 msgid "Day of month"
-msgstr ""
+msgstr "Día del mes"
 
 msgid "Day of week"
-msgstr ""
+msgstr "Día de la semana"
 
 msgid "December"
-msgstr ""
+msgstr "Diciembre"
 
 msgid "Decryption passphrase (optional)"
-msgstr ""
+msgstr "Frase de contraseña de descifrado (opcional)"
 
 msgid "Dedup"
-msgstr ""
+msgstr "Deduplicación"
 
 msgid "Default (128K)"
-msgstr ""
+msgstr "Predeterminado (128K)"
 
 msgid "Delete"
-msgstr "Borrar"
+msgstr "Eliminar"
 
 msgid "Delete all snapshots on parent dataset"
-msgstr ""
+msgstr "Eliminar todas las instantáneas del conjunto de datos principal"
 
 msgid "Delete missing"
-msgstr ""
+msgstr "Eliminar ausentes"
 
 msgid "Delete recursively"
-msgstr ""
+msgstr "Eliminar recursivamente"
 
 msgid "Delete this and all earlier snapshots"
-msgstr ""
+msgstr "Eliminar esta y todas las instantáneas anteriores"
 
 msgid "Delete this and all later snapshots"
-msgstr ""
+msgstr "Eliminar esta y todas las instantáneas posteriores"
 
 msgid "Deleting all snapshots ..."
-msgstr ""
+msgstr "Eliminando todas las instantáneas ..."
 
 msgid "Deleting object ..."
-msgstr "Borrando objeto ..."
+msgstr "Eliminando objeto ..."
 
 msgid "Deleting pool ..."
-msgstr ""
+msgstr "Eliminando agrupación ..."
 
 msgid "Deleting snapshot ..."
-msgstr "Borrando instantánea ..."
+msgstr "Eliminando instantánea ..."
 
 msgid "Deleting snapshot recursively ..."
-msgstr ""
+msgstr "Eliminando instantánea recursivamente ..."
 
 msgid "Deleting snapshots ..."
-msgstr ""
+msgstr "Eliminando instantáneas ..."
 
 msgid "Destination"
-msgstr ""
+msgstr "Destino"
 
 msgid "Destination dataset"
-msgstr ""
+msgstr "Conjunto de datos de destino"
 
 msgid "Detach device"
-msgstr ""
+msgstr "Desconectar dispositivo"
 
 msgid "Details"
 msgstr "Detalles"
 
 msgid "Device"
-msgstr ""
+msgstr "Dispositivo"
 
 msgid "Device Attach"
-msgstr ""
+msgstr "Conectar dispositivo"
 
 msgid "Device Detach"
-msgstr ""
+msgstr "Desconectar dispositivo"
 
 msgid "Device Offline"
-msgstr ""
+msgstr "Dispositivo sin conexión"
 
 msgid "Device Online"
-msgstr ""
+msgstr "Dispositivo en línea"
 
 msgid "Device Replace"
-msgstr ""
+msgstr "Reemplazar dispositivo"
 
 msgid "Device alias"
-msgstr "Alias de Dispositivo"
+msgstr "Alias de dispositivo"
 
 msgid "Device to detach"
-msgstr ""
+msgstr "Dispositivo que se desconectará"
 
 msgid "Device to replace"
-msgstr ""
+msgstr "Dispositivo que se reemplazará"
 
 msgid "Device type"
-msgstr ""
+msgstr "Tipo de dispositivo"
 
 msgid "Devices"
 msgstr "Dispositivos"
 
 msgid "Diff"
-msgstr ""
+msgstr "Diferencias"
 
 msgid "Disable auto-unlock at boot"
-msgstr ""
+msgstr "Deshabilitar desbloqueo automático al arrancar"
 
 msgid "Disabling auto-unlock ..."
-msgstr ""
+msgstr "Deshabilitando desbloqueo automático ..."
 
 msgid "Discover"
 msgstr "Descubrir"
@@ -502,7 +503,7 @@ msgid ""
 "Displays the health of all ZFS pools with traffic-light status. Green = "
 "healthy, orange = >80% full, red = degraded/faulted/errors/>90% full. Click "
 "a pool to view details."
-msgstr ""
+msgstr "Muestra el estado de salud de todas las agrupaciones ZFS con un indicador tipo semáforo. Verde = saludable, naranja = >80% lleno, rojo = degradada/con fallos/errores/>90% lleno. Haga clic en una agrupación para ver los detalles."
 
 msgid ""
 "Do not create a new snapshot. Instead, replicate the most recent existing "
@@ -510,305 +511,305 @@ msgid ""
 "manages snapshots for this dataset — this is the recommended approach when "
 "replicating to multiple destinations or at different frequencies, as it "
 "avoids conflicts between replication chains."
-msgstr ""
+msgstr "No crea una instantánea nueva. En su lugar, replica la instantánea existente más reciente que coincida con el prefijo. Úselo cuando una tarea de instantáneas independiente ya gestione las instantáneas de este conjunto de datos — este es el enfoque recomendado al replicar a múltiples destinos o con diferentes frecuencias, ya que evita conflictos entre cadenas de replicación."
 
 msgid "Do you really want to expand the ZFS pool?"
-msgstr ""
+msgstr "¿Realmente desea ampliar la agrupación ZFS?"
 
 msgid "Docs"
-msgstr ""
+msgstr "Documentación"
 
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 msgid "Edit property"
-msgstr "Editar propiedades"
+msgstr "Editar propiedad"
 
 msgid "Enable auto-unlock"
-msgstr ""
+msgstr "Habilitar desbloqueo automático"
 
 msgid "Enable auto-unlock at boot (Tang server)"
-msgstr ""
+msgstr "Habilitar desbloqueo automático al arrancar (servidor Tang)"
 
 msgid "Enable auto-unlock at boot (local file)"
-msgstr ""
+msgstr "Habilitar desbloqueo automático al arrancar (archivo local)"
 
 msgid "Enable auto-unlock at boot (remote HTTPS)"
-msgstr ""
+msgstr "Habilitar desbloqueo automático al arrancar (HTTPS remoto)"
 
 msgid "Enable auto-unlock — Tang server"
-msgstr ""
+msgstr "Habilitar desbloqueo automático — servidor Tang"
 
 msgid "Enable auto-unlock — local file"
-msgstr ""
+msgstr "Habilitar desbloqueo automático — archivo local"
 
 msgid "Enable auto-unlock — remote HTTPS"
-msgstr ""
+msgstr "Habilitar desbloqueo automático — HTTPS remoto"
 
 msgid "Enabled"
-msgstr ""
+msgstr "Habilitado"
 
 msgid "Enabling auto-unlock ..."
-msgstr ""
+msgstr "Habilitando desbloqueo automático ..."
 
 msgid "Encrypted filesystem created."
-msgstr ""
+msgstr "Sistema de archivos cifrado creado."
 
 msgid "Encryption"
-msgstr ""
+msgstr "Cifrado"
 
 msgid "Encryption key changed."
-msgstr ""
+msgstr "Clave de cifrado cambiada."
 
 msgid "Encryption key loaded."
-msgstr ""
+msgstr "Clave de cifrado cargada."
 
 msgid "Encryption key unloaded."
-msgstr ""
+msgstr "Clave de cifrado descargada."
 
 msgid "Error"
-msgstr ""
+msgstr "Error"
 
 msgid "Event"
-msgstr ""
+msgstr "Evento"
 
 msgid "Every N day of month"
-msgstr ""
+msgstr "Cada N días del mes"
 
 msgid "Every N hour"
-msgstr ""
+msgstr "Cada N horas"
 
 msgid "Every N minute"
-msgstr ""
+msgstr "Cada N minutos"
 
 msgid "Expand"
-msgstr "Expandir"
+msgstr "Ampliar"
 
 msgid "Expand pool"
-msgstr "Expandir el Pool"
+msgstr "Ampliar agrupación"
 
 msgid "Expanded pool."
-msgstr "Pool expandido."
+msgstr "Agrupación ampliada."
 
 msgid "Exporting pool ..."
-msgstr ""
+msgstr "Exportando agrupación ..."
 
 msgid "Extra module options"
-msgstr ""
+msgstr "Opciones adicionales del módulo"
 
 msgid "FAULTED"
-msgstr ""
+msgstr "CON FALLOS"
 
 msgid "February"
-msgstr ""
+msgstr "Febrero"
 
 msgid ""
 "Filename case sensitivity for the pool's root dataset. Cannot be changed "
 "after creation."
-msgstr ""
+msgstr "Distinción entre mayúsculas y minúsculas en los nombres de archivo para el conjunto de datos raíz de la agrupación. No se puede cambiar después de la creación."
 
 msgid "Filename case sensitivity. Cannot be changed after creation."
-msgstr ""
+msgstr "Distinción entre mayúsculas y minúsculas en los nombres de archivo. No se puede cambiar después de la creación."
 
 msgid "Filesystem added."
-msgstr ""
+msgstr "Sistema de archivos añadido."
 
 msgid "Fix packages"
-msgstr ""
+msgstr "Reparar paquetes"
 
 msgid "Fixing packages ..."
-msgstr ""
+msgstr "Reparando paquetes ..."
 
 msgid ""
 "For data vdevs (mirror, stripe), removal evacuates all data to the remaining"
 " pool vdevs — ensure the pool has sufficient free space. For log, cache, "
 "spare, or special vdevs, the device is simply detached and no data migration"
 " occurs. Raidz vdevs cannot be removed."
-msgstr ""
+msgstr "Para los vdev de datos (espejo, seccionado), la retirada evacúa todos los datos a los vdev restantes de la agrupación — asegúrese de que la agrupación tenga suficiente espacio libre. Para los vdev de registro, caché, repuesto o especiales, el dispositivo simplemente se desconecta y no se produce ninguna migración de datos. Los vdev Raidz no se pueden retirar."
 
 msgid "Force creation"
-msgstr "Forzar"
+msgstr "Forzar creación"
 
 msgid "Force import"
-msgstr ""
+msgstr "Forzar importación"
 
 msgid ""
 "Force import even if the pool appears to be in use or was not cleanly "
 "exported."
-msgstr ""
+msgstr "Forzar la importación incluso si la agrupación parece estar en uso o no se exportó correctamente."
 
 msgid ""
 "Forces the creation of the Vded even if errors are reported. Use with "
 "extreme caution!"
-msgstr "Fuerza la creación del Vdev incluso si hay errores. Usar con extrema precaución."
+msgstr "Fuerza la creación del vdev incluso si se notifican errores. ¡Úselo con extrema precaución!"
 
 msgid ""
 "Forces the creation of the pool even if errors are reported. Use with "
 "extreme caution!"
-msgstr "Fuerza la creacción de un Pool incluso si hay errores. !Usar con precaución!"
+msgstr "Fuerza la creación de la agrupación incluso si se notifican errores. ¡Úselo con extrema precaución!"
 
 msgid "Frag"
-msgstr ""
+msgstr "Fragmentación"
 
 msgid "Free"
-msgstr ""
+msgstr "Libre"
 
 msgid "Friday"
-msgstr ""
+msgstr "Viernes"
 
 msgid "Has children"
-msgstr ""
+msgstr "Tiene secundarios"
 
 msgid "Has shares"
-msgstr ""
+msgstr "Tiene recursos compartidos"
 
 msgid "Health"
-msgstr ""
+msgstr "Estado de salud"
 
 msgid "History"
-msgstr ""
+msgstr "Historial"
 
 msgid "Hits"
 msgstr "Aciertos"
 
 msgid "Hostname or IP address of the remote ZFS host."
-msgstr ""
+msgstr "Nombre de host o dirección IP del anfitrión ZFS remoto."
 
 msgid "Hot spare"
-msgstr ""
+msgstr "Repuesto en caliente"
 
 msgid "Hour"
-msgstr ""
+msgstr "Hora"
 
 msgid "Hourly"
-msgstr ""
+msgstr "Cada hora"
 
 msgid ""
 "How long to wait for network access before giving up. Increase if your "
 "network is slow to come up at boot."
-msgstr ""
+msgstr "Cuánto tiempo esperar para el acceso a la red antes de desistir. Auméntelo si su red tarda en iniciarse al arrancar."
 
 msgid ""
 "How long to wait for the Tang server at boot before giving up. Increase if "
 "your network is slow to come up at boot."
-msgstr ""
+msgstr "Cuánto tiempo esperar al servidor Tang al arrancar antes de desistir. Auméntelo si su red tarda en iniciarse al arrancar."
 
 msgid ""
 "If set, the remote server must serve an OpenSSL-encrypted key. Generate the "
 "encrypted value by running -- echo -n 'YOUR_KEY' | openssl enc -aes-256-cbc "
 "-pbkdf2 -base64 -pass pass:DECRYPTION_PASSPHRASE"
-msgstr ""
+msgstr "Si se establece, el servidor remoto debe servir una clave cifrada con OpenSSL. Genere el valor cifrado ejecutando -- echo -n 'YOUR_KEY' | openssl enc -aes-256-cbc -pbkdf2 -base64 -pass pass:DECRYPTION_PASSPHRASE"
 
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 msgid "Import / Export"
-msgstr ""
+msgstr "Importar / Exportar"
 
 msgid "Import all available pools"
-msgstr ""
+msgstr "Importar todas las agrupaciones disponibles"
 
 msgid "Import pool(s)"
-msgstr ""
+msgstr "Importar agrupación(es)"
 
 msgid "Importing pool ..."
-msgstr ""
+msgstr "Importando agrupación ..."
 
 msgid "Inherit from parent"
-msgstr ""
+msgstr "Heredar del elemento principal"
 
 msgid "Insensitive"
-msgstr ""
+msgstr "No distingue mayúsculas de minúsculas"
 
 msgid "Is encryption root"
-msgstr ""
+msgstr "Es raíz de cifrado"
 
 msgid "January"
-msgstr ""
+msgstr "Enero"
 
 msgid "Job"
-msgstr ""
+msgstr "Tarea"
 
 msgid "July"
-msgstr ""
+msgstr "Julio"
 
 msgid "June"
-msgstr ""
+msgstr "Junio"
 
 msgid "Keep"
-msgstr ""
+msgstr "Conservar"
 
 msgid "Keep snapshots on source"
-msgstr ""
+msgstr "Conservar instantáneas en el origen"
 
 msgid "Key URL"
-msgstr ""
+msgstr "URL de la clave"
 
 msgid "Key status"
-msgstr ""
+msgstr "Estado de la clave"
 
 msgid "Last scrub"
-msgstr ""
+msgstr "Última limpieza"
 
 msgid "Level"
-msgstr ""
+msgstr "Nivel"
 
 msgid "Load encryption key"
-msgstr ""
+msgstr "Cargar clave de cifrado"
 
 msgid "Load key"
-msgstr ""
+msgstr "Cargar clave"
 
 msgid "Load key (unlock)"
-msgstr ""
+msgstr "Cargar clave (desbloquear)"
 
 msgid "Loading encryption key ..."
-msgstr ""
+msgstr "Cargando clave de cifrado ..."
 
 msgid "Local"
-msgstr ""
+msgstr "Local"
 
 msgid "Log (ZIL/SLOG)"
-msgstr ""
+msgstr "Registro (ZIL/SLOG)"
 
 msgid ""
 "Log (ZIL/SLOG): if no log device exists yet, a single device is added. If "
 "one already exists, the new device is automatically mirrored with it using "
 "zpool attach (creating or extending a mirror). To create a log mirror from "
 "scratch add the first device, then add the second."
-msgstr ""
+msgstr "Registro (ZIL/SLOG): si aún no existe ningún dispositivo de registro, se añade un único dispositivo. Si ya existe uno, el nuevo dispositivo se refleja automáticamente con él mediante zpool attach (creando o ampliando un espejo). Para crear un espejo de registro desde cero, añada el primer dispositivo y luego añada el segundo."
 
 msgid "March"
-msgstr ""
+msgstr "Marzo"
 
 msgid "Maximum ARC size (MiB)"
-msgstr ""
+msgstr "Tamaño máximo de ARC (MiB)"
 
 msgid ""
 "Maximum size of the ZFS ARC cache in MiB. Set to 0 for no limit (ZFS "
 "default). Enter the value in MiB, e.g. 16384 for a 16 GiB limit. A typical "
 "value is 50% of installed RAM."
-msgstr ""
+msgstr "Tamaño máximo de la caché ARC de ZFS en MiB. Establézcalo en 0 para no establecer límite (valor predeterminado de ZFS). Introduzca el valor en MiB, p. ej. 16384 para un límite de 16 GiB. Un valor típico es el 50 % de la RAM instalada."
 
 msgid "May"
-msgstr ""
+msgstr "Mayo"
 
 msgid "May include sub-datasets, e.g. secure/clone1"
-msgstr ""
+msgstr "Puede incluir subconjuntos de datos, p. ej. secure/clone1"
 
 msgid "Message"
-msgstr ""
+msgstr "Mensaje"
 
 msgid "Minimum ARC size (MiB)"
-msgstr ""
+msgstr "Tamaño mínimo de ARC (MiB)"
 
 msgid ""
 "Minimum size the ARC will shrink to under memory pressure, in MiB. Set to 0 "
 "to use the ZFS default."
-msgstr ""
+msgstr "Tamaño mínimo al que se reducirá la ARC bajo presión de memoria, en MiB. Establézcalo en 0 para usar el valor predeterminado de ZFS"
 
 msgid "Minute"
-msgstr ""
+msgstr "Minuto"
 
 msgid "Mirror"
 msgstr "Espejo"
@@ -816,73 +817,73 @@ msgstr "Espejo"
 msgid ""
 "Mirror/stripe: choose the existing device to attach to. RAIDZ: choose the "
 "vdev name shown as [RAIDZ expansion]."
-msgstr ""
+msgstr "Espejo/seccionado: elija el dispositivo existente al que conectarlo. RAIDZ: elija el nombre de vdev que se muestra como [RAIDZ expansion]."
 
 msgid "Misses"
-msgstr "Errores"
+msgstr "Fallos"
 
 msgid "Missing ZFS mntent entries added."
-msgstr ""
+msgstr "Entradas mntent de ZFS ausentes añadidas."
 
 msgid "Mixed"
-msgstr ""
+msgstr "Mixto"
 
 msgid "Modified"
 msgstr "Modificado"
 
 msgid "Monday"
-msgstr ""
+msgstr "Lunes"
 
 msgid "Month"
-msgstr ""
+msgstr "Mes"
 
 msgid "Monthly"
-msgstr ""
+msgstr "Mensualmente"
 
 msgid "Mounted"
-msgstr ""
+msgstr "Montado"
 
 msgid "Mountpoint"
-msgstr "Punto de Montaje"
+msgstr "Punto de montaje"
 
 msgid "Name"
 msgstr "Nombre"
 
 msgid "Name of the new clone, created in the same parent as the source."
-msgstr ""
+msgstr "Nombre del nuevo clon, creado en el mismo elemento principal que el origen."
 
 msgid "Name of the specific pool to import."
-msgstr ""
+msgstr "Nombre de la agrupación específica que se va a importar."
 
 msgid "Network timeout (seconds)"
-msgstr ""
+msgstr "Tiempo de espera de red (segundos)"
 
 msgid "New Property"
 msgstr "Nueva propiedad"
 
 msgid "New device to attach"
-msgstr ""
+msgstr "Nuevo dispositivo que se conectará"
 
 msgid "New name"
-msgstr ""
+msgstr "Nuevo nombre"
 
 msgid "New passphrase / key"
-msgstr ""
+msgstr "Nueva frase de contraseña / clave"
 
 msgid "New passphrases do not match."
-msgstr ""
+msgstr "Las nuevas frases de contraseña no coinciden."
 
 msgid "New property"
 msgstr "Nueva propiedad"
 
 msgid "No ZFS pools found."
-msgstr ""
+msgstr "No se encontraron agrupaciones ZFS."
 
 msgid "None"
 msgstr "Ninguno"
 
 msgid "November"
-msgstr ""
+msgstr "Noviembre"
 
 msgid ""
 "Number of replication snapshots to keep on the source after each successful "
@@ -890,121 +891,121 @@ msgid ""
 "replication jobs share the same dataset and prefix — prefer 0 and manage "
 "retention with a dedicated snapshot job instead. Ignored when 'Use existing "
 "snapshots' is enabled."
-msgstr ""
+msgstr "Número de instantáneas de replicación que se conservarán en el origen tras cada envío correcto. 0 = conservar todas. La poda en el origen puede romper las cadenas incrementales si varias tareas de replicación comparten el mismo conjunto de datos y prefijo — prefiera 0 y gestione la retención con una tarea de instantáneas dedicada en su lugar. Se ignora cuando 'Usar instantáneas existentes' está habilitado."
 
 msgid "OFFLINE"
-msgstr ""
+msgstr "SIN CONEXIÓN"
 
 msgid "OK"
-msgstr ""
+msgstr "Aceptar"
 
 msgid "ONLINE"
-msgstr ""
+msgstr "EN LÍNEA"
 
 msgid "Object deleted."
-msgstr "Objeto borrado."
+msgstr "Objeto eliminado."
 
 msgid "October"
-msgstr ""
+msgstr "Octubre"
 
 msgid "Offline device"
-msgstr ""
+msgstr "Desconectar dispositivo"
 
 msgid "Online device"
-msgstr ""
+msgstr "Conectar dispositivo"
 
 msgid "Only alphanumeric characters, hyphens, and underscores are allowed."
-msgstr ""
+msgstr "Solo se permiten caracteres alfanuméricos, guiones y guiones bajos."
 
 msgid "Only send an email if the job exits with an error."
-msgstr ""
+msgstr "Enviar un correo electrónico solo si la tarea finaliza con un error."
 
 msgid "Optional mountpoint for the pool. Default is to use the pool name."
-msgstr "Punto de montaje opcional para el pool. Por defecto es el nombre del pool."
+msgstr "Punto de montaje opcional para la agrupación. El valor predeterminado es usar el nombre de la agrupación."
 
 msgid "Optional mountpoint. Default is to use the dataset path."
-msgstr ""
+msgstr "Punto de montaje opcional. El valor predeterminado es usar la ruta del conjunto de datos."
 
 msgid "Origin"
-msgstr ""
+msgstr "Origen"
 
 msgid "Packages fixed."
-msgstr ""
+msgstr "Paquetes reparados."
 
 msgid "Parent"
-msgstr "Parent"
+msgstr "Principal"
 
 msgid "Passphrase"
-msgstr ""
+msgstr "Frase de contraseña"
 
 msgid "Passphrase / key"
-msgstr ""
+msgstr "Frase de contraseña / clave"
 
 msgid "Passphrases do not match."
-msgstr ""
+msgstr "Las frases de contraseña no coinciden."
 
 msgid "Path"
 msgstr "Ruta"
 
 msgid "Pause scrub"
-msgstr ""
+msgstr "Pausar limpieza"
 
 msgid "Pausing scrub ..."
-msgstr ""
+msgstr "Pausando limpieza ..."
 
 msgid "Pool"
-msgstr "Pool"
+msgstr "Agrupación"
 
 msgid "Pool deleted."
-msgstr ""
+msgstr "Agrupación eliminada."
 
 msgid "Pool errors cleared."
-msgstr ""
+msgstr "Errores de la agrupación borrados."
 
 msgid "Pool exported."
-msgstr ""
+msgstr "Agrupación exportada."
 
 msgid "Pool imported."
-msgstr ""
+msgstr "Agrupación importada."
 
 msgid "Pool name"
-msgstr "Nombre del pool"
+msgstr "Nombre de la agrupación"
 
 msgid "Pool root"
-msgstr ""
+msgstr "Raíz de la agrupación"
 
 msgid "Pool type"
-msgstr "Tipo de Pool"
+msgstr "Tipo de agrupación"
 
 msgid "Pool upgraded."
-msgstr ""
+msgstr "Agrupación actualizada."
 
 msgid "Pools"
-msgstr "Pools"
+msgstr "Agrupaciones"
 
 msgid "Prefix"
 msgstr "Prefijo"
 
 msgid "Promote"
-msgstr ""
+msgstr "Promover"
 
 msgid "Promoting dataset ..."
-msgstr ""
+msgstr "Promoviendo conjunto de datos ..."
 
 msgid "Properties"
 msgstr "Propiedades"
 
 msgid "Properties saved."
-msgstr "Propiedades salvadas."
+msgstr "Propiedades guardadas."
 
 msgid "Property"
 msgstr "Propiedad"
 
 msgid "Quick recursive snapshot"
-msgstr ""
+msgstr "Instantánea recursiva rápida"
 
 msgid "Quick snapshot"
-msgstr ""
+msgstr "Instantánea rápida"
 
 msgid "RAID-Z1"
 msgstr "RAID-Z1"
@@ -1016,162 +1017,162 @@ msgid "RAID-Z3"
 msgstr "RAID-Z3"
 
 msgid "REMOVED"
-msgstr ""
+msgstr "RETIRADO"
 
 msgid "Raw send"
-msgstr ""
+msgstr "Envío sin procesar"
 
 msgid "Record size"
-msgstr ""
+msgstr "Tamaño de registro"
 
 msgid "Recursive"
-msgstr ""
+msgstr "Recursivo"
 
 msgid "Recursive snapshot created."
-msgstr ""
+msgstr "Instantánea recursiva creada."
 
 msgid "Refer"
-msgstr "Refer"
+msgstr "Referenciado"
 
 msgid "Referenced"
-msgstr ""
+msgstr "Referenciado"
 
 msgid "Remote"
-msgstr ""
+msgstr "Remoto"
 
 msgid "Remote auto-unlock enabled. The key will be fetched at boot."
-msgstr ""
+msgstr "Desbloqueo automático remoto habilitado. La clave se obtendrá al arrancar."
 
 msgid "Remote host"
-msgstr ""
+msgstr "Anfitrión remoto"
 
 msgid "Removal state"
-msgstr ""
+msgstr "Estado de retirada"
 
 msgid "Removal status"
-msgstr ""
+msgstr "Estado de la retirada"
 
 msgid "Remove Vdev"
-msgstr ""
+msgstr "Retirar vdev"
 
 msgid "Remove vdev"
-msgstr ""
+msgstr "Retirar vdev"
 
 msgid "Removing stale ZFS mntent entries ..."
-msgstr ""
+msgstr "Eliminando entradas mntent de ZFS obsoletas ..."
 
 msgid "Rename"
-msgstr ""
+msgstr "Renombrar"
 
 msgid "Rename dataset"
-msgstr ""
+msgstr "Renombrar conjunto de datos"
 
 msgid "Renaming dataset ..."
-msgstr ""
+msgstr "Renombrando conjunto de datos ..."
 
 msgid "Replace device"
-msgstr ""
+msgstr "Reemplazar dispositivo"
 
 msgid "Replacement device"
-msgstr ""
+msgstr "Dispositivo de reemplazo"
 
 msgid "Replication Jobs"
-msgstr ""
+msgstr "Tareas de replicación"
 
 msgid ""
 "Replication snapshots will be named <prefix>-YYYYMMDD-HHMMSS. When 'Use "
 "existing snapshots' is enabled, this must exactly match the prefix used by "
 "the snapshot job that manages this dataset (e.g. 'auto') — a mismatch will "
 "cause replication to fail with 'No snapshots found'."
-msgstr ""
+msgstr "Las instantáneas de replicación se nombrarán <prefix>-YYYYMMDD-HHMMSS. Cuando 'Usar instantáneas existentes' está habilitado, debe coincidir exactamente con el prefijo utilizado por la tarea de instantáneas que gestiona este conjunto de datos (p. ej. 'auto') — una discrepancia hará que la replicación falle con 'No snapshots found'."
 
 msgid "Resume scrub"
-msgstr ""
+msgstr "Reanudar limpieza"
 
 msgid "Resuming scrub ..."
-msgstr ""
+msgstr "Reanudando limpieza ..."
 
 msgid "Rollback"
-msgstr "Vuelta Atras"
+msgstr "Vuelta atras"
 
 msgid "Rolling back snapshot ..."
-msgstr ""
+msgstr "Realizando vuelta atras de la instantánea ..."
 
 msgid "Run"
-msgstr ""
+msgstr "Ejecutar"
 
 msgid "Run now"
-msgstr ""
+msgstr "Ejecutar ahora"
 
 msgid "Run replication job"
-msgstr ""
+msgstr "Ejecutar tarea de replicación"
 
 msgid "Run snapshot job"
-msgstr ""
+msgstr "Ejecutar tarea de instantáneas"
 
 msgid "SSH Certificate"
-msgstr ""
+msgstr "Certificado SSH"
 
 msgid ""
 "SSH key pair to authenticate with the remote host. Create one under System >"
 " Certificates > SSH, then use Copy to Remote to authorize it."
-msgstr ""
+msgstr "Par de claves SSH para autenticarse con el anfitrión remoto. Cree uno en Sistema > Certificados > SSH y luego use Copiar a remoto para autorizarlo."
 
 msgid "SSH port"
-msgstr ""
+msgstr "Puerto SSH"
 
 msgid "SSH user"
-msgstr ""
+msgstr "Usuario SSH"
 
 msgid "Saturday"
-msgstr ""
+msgstr "Sábado"
 
 msgid ""
 "Saves the passphrase to /etc/zfs/keys/ so the dataset unlocks automatically "
 "on startup."
-msgstr ""
+msgstr "Guarda la frase de contraseña en /etc/zfs/keys/ para que el conjunto de datos se desbloquee automáticamente al iniciar."
 
 msgid ""
 "Saves the passphrase unencrypted to /etc/zfs/keys/ so the dataset unlocks "
 "automatically on startup. Protects against drive theft but not theft of the "
 "whole server."
-msgstr ""
+msgstr "Guarda la frase de contraseña sin cifrar en /etc/zfs/keys/ para que el conjunto de datos se desbloquee automáticamente al iniciar. Protege contra el robo de unidades, pero no contra el robo de todo el servidor."
 
 msgid "Scan for and import all pools not currently imported."
-msgstr ""
+msgstr "Busca e importa todas las agrupaciones que no estén importadas actualmente."
 
 msgid "Schedule"
-msgstr ""
+msgstr "Programación"
 
 msgid "Scheduling"
-msgstr ""
+msgstr "Programación"
 
 msgid "Scrub"
-msgstr "Scrub"
+msgstr "Limpieza"
 
 msgid "Scrub Jobs"
-msgstr ""
+msgstr "Tareas de limpieza"
 
 msgid "Scrub paused."
-msgstr ""
+msgstr "Limpieza pausada."
 
 msgid "Scrub resumed."
-msgstr ""
+msgstr "Limpieza reanudada."
 
 msgid "Scrub started."
-msgstr ""
+msgstr "Limpieza iniciada."
 
 msgid "Scrub started. Monitor progress in the Pools tab."
-msgstr ""
+msgstr "Limpieza iniciada. Supervise el progreso en la pestaña Agrupaciones."
 
 msgid "Scrub state"
-msgstr ""
+msgstr "Estado de limpieza"
 
 msgid "Scrub status"
-msgstr ""
+msgstr "Estado de la limpieza"
 
 msgid "Scrub stopped."
-msgstr ""
+msgstr "Limpieza detenida."
 
 msgid ""
 "Select the anchor and the new device to attach. Mirror/stripe pools: select "
@@ -1180,103 +1181,103 @@ msgid ""
 "RAIDZ vdev name (e.g. raidz1-0) to expand it — requires OpenZFS 2.3+ with "
 "feature@raidz_expansion active. To add a completely new vdev to any pool use"
 " Add vdev instead."
-msgstr ""
+msgstr "Seleccione el anclaje y el nuevo dispositivo que se conectará. Agrupaciones en espejo/seccionadas: seleccione un dispositivo miembro existente — el nuevo dispositivo se reflejará con él (p. ej. espejo de 2 vías → 3 vías, o seccionado → espejo de 2 vías). Agrupaciones RAIDZ: seleccione el nombre del vdev RAIDZ (p. ej. raidz1-0) para ampliarlo — requiere OpenZFS 2.3+ con feature@raidz_expansion activo. Para añadir un vdev completamente nuevo a cualquier agrupación, use Añadir vdev en su lugar."
 
 msgid "Send email on error only"
-msgstr ""
+msgstr "Enviar correo electrónico solo en caso de error"
 
 msgid "Send output via email"
-msgstr ""
+msgstr "Enviar salida por correo electrónico"
 
 msgid "Send the command output via email on completion."
-msgstr ""
+msgstr "Envía la salida del comando por correo electrónico al finalizar."
 
 msgid "Sensitive"
-msgstr ""
+msgstr "Distingue mayúsculas de minúsculas"
 
 msgid "Sensitive (default)"
-msgstr ""
+msgstr "Distingue mayúsculas de minúsculas (predeterminado)"
 
 msgid "September"
-msgstr ""
+msgstr "Septiembre"
 
 msgid "Set ashift"
-msgstr "Forzar ashift"
+msgstr "Establecer ashift"
 
 msgid "Settings"
-msgstr ""
+msgstr "Ajustes"
 
 msgid "Size"
 msgstr "Tamaño"
 
 msgid "Skip certificate verification"
-msgstr ""
+msgstr "Omitir verificación de certificado"
 
 msgid "Snapshot Diff"
-msgstr ""
+msgstr "Diferencias de instantánea"
 
 msgid "Snapshot Jobs"
-msgstr ""
+msgstr "Tareas de instantáneas"
 
 msgid "Snapshot added."
-msgstr ""
+msgstr "Instantánea añadida."
 
 msgid "Snapshot and replicate the dataset and all its children."
-msgstr ""
+msgstr "Crear instantánea y replicar el conjunto de datos y todos sus secundarios."
 
 msgid "Snapshot cloned."
-msgstr ""
+msgstr "Instantánea clonada."
 
 msgid "Snapshot created."
-msgstr ""
+msgstr "Instantánea creada."
 
 msgid "Snapshot deleted recursively."
-msgstr ""
+msgstr "Instantánea eliminada recursivamente."
 
 msgid "Snapshot deleted."
-msgstr "Instantánea borrada."
+msgstr "Instantánea eliminada."
 
 msgid "Snapshot prefix"
-msgstr ""
+msgstr "Prefijo de instantánea"
 
 msgid "Snapshot rolled back."
-msgstr ""
+msgstr "Vuelta atras de la instantánea realizada."
 
 msgid ""
 "Snapshot the dataset and all its children. Retention pruning counts "
 "generations at the parent level and destroys each expired generation across "
 "all children."
-msgstr ""
+msgstr "Crea una instantánea del conjunto de datos y todos sus secundarios. La poda por retención cuenta las generaciones en el nivel principal y destruye cada generación caducada en todos los secundarios."
 
 msgid "Snapshot this dataset and all its children."
-msgstr ""
+msgstr "Crear una instantánea de este conjunto de datos y todos sus secundarios."
 
 msgid "Snapshots"
-msgstr "Snapshots"
+msgstr "Instantáneas"
 
 msgid "Snapshots deleted."
-msgstr ""
+msgstr "Instantáneas eliminadas."
 
 msgid "Snapshots will be named <prefix>-YYYYMMDD-HHMMSS."
-msgstr ""
+msgstr "Las instantáneas se nombrarán <prefix>-YYYYMMDD-HHMMSS."
 
 msgid "Source"
 msgstr "Origen"
 
 msgid "Source dataset"
-msgstr ""
+msgstr "Conjunto de datos de origen"
 
 msgid "Source name"
-msgstr "nombre origen"
+msgstr "Nombre de origen"
 
 msgid "Source path"
-msgstr "Ruta origen"
+msgstr "Ruta de origen"
 
 msgid "Source pool"
-msgstr "pool origen"
+msgstr "Agrupación de origen"
 
 msgid "Special (metadata)"
-msgstr ""
+msgstr "Especial (metadatos)"
 
 msgid ""
 "Special (metadata): stores pool metadata and optionally small blocks on "
@@ -1285,240 +1286,252 @@ msgid ""
 " special device exists yet, a single device is added. If one already exists,"
 " the new device is automatically mirrored with it — add the first device "
 "then the second to build a redundant special vdev."
-msgstr ""
+msgstr "Especial (metadatos): almacena metadatos de la agrupación y, opcionalmente, bloques pequeños en dispositivos más rápidos, mejorando las IOPS de toda la agrupación. ADVERTENCIA: perder un vdev especial no redundante provoca la corrupción inmediata de la agrupación y la pérdida de datos. Si aún no existe ningún dispositivo especial, se añade un único dispositivo. Si ya existe uno, el nuevo dispositivo se refleja automáticamente con él — añada el primer dispositivo y luego el segundo para crear un vdev especial redundante."
 
 msgid "Specifies which device alias should be used."
-msgstr ""
+msgstr "Especifica qué alias de dispositivo debe utilizarse."
 
 msgid ""
 "Specifies which device alias should be used. Don't change unless needed."
-msgstr "Especifica que alias de dispositivo debe ser usado. No cambiar a menos que sea necesario."
+msgstr "Especifica qué alias de dispositivo debe utilizarse. No lo cambie a menos que sea necesario."
 
 msgid "Specify ashift value. Only use if you are sure you need it."
-msgstr "Especifica el valor de ashift. Solo usar si esta seguro de que se necesita."
+msgstr "Especifique el valor de ashift. Úselo solo si está seguro de que lo necesita."
 
 msgid "Stale ZFS mntent entries removed."
-msgstr ""
+msgstr "Entradas mntent de ZFS obsoletas eliminadas."
 
 msgid "Start scrub"
-msgstr ""
+msgstr "Iniciar limpieza"
 
 msgid "Starting TRIM ..."
-msgstr ""
+msgstr "Iniciando TRIM ..."
 
 msgid "Starting scrub ..."
-msgstr ""
+msgstr "Iniciando limpieza ..."
 
 msgid "Status"
 msgstr "Estado"
 
 msgid "Stop scrub"
-msgstr ""
+msgstr "Detener limpieza"
 
 msgid "Stopping scrub ..."
-msgstr ""
+msgstr "Deteniendo limpieza ..."
 
 msgid "Sunday"
-msgstr ""
+msgstr "Domingo"
 
 msgid "Synchronising ZFS mntent entries ..."
-msgstr ""
+msgstr "Sincronizando entradas mntent de ZFS ..."
 
 msgid "TRIM started."
-msgstr ""
+msgstr "TRIM iniciado."
 
 msgid ""
 "Tang auto-unlock enabled. The key will be decrypted with the Tang server at "
 "boot."
-msgstr ""
+msgstr "Desbloqueo automático de Tang habilitado. La clave se descifrará con el servidor Tang al arrancar."
 
 msgid "Tang server URL"
-msgstr ""
+msgstr "URL del servidor Tang"
 
 msgid ""
 "The Tang server's signing key thumbprint, shown by running tang-show-keys on"
 " the Tang server. If empty, the keys the server advertises are trusted."
-msgstr ""
+msgstr "Huella digital de la clave de firma del servidor Tang, que se muestra al ejecutar tang-show-keys en el servidor Tang. Si está vacío, se confía en las claves que anuncia el servidor."
 
 msgid "The field should only contain * or a comma separated list of values."
-msgstr ""
+msgstr "El campo solo debe contener * o una lista de valores separados por comas."
 
 msgid ""
 "The passphrase is encrypted with Clevis against a Tang server and only the "
 "encrypted form is stored on this machine. At boot the dataset is unlocked "
 "only if the Tang server is reachable, protecting against theft of the whole "
 "server. Clevis is installed if it is missing."
-msgstr ""
+msgstr "La frase de contraseña se cifra con Clevis frente a un servidor Tang y solo se almacena la forma cifrada en este equipo. Al arrancar, el conjunto de datos se desbloquea únicamente si el servidor Tang es accesible, lo que protege contra el robo de todo el servidor. Clevis se instala si falta."
 
 msgid ""
 "The passphrase will be fetched from a remote HTTPS server at boot. The key "
 "is never stored on this machine, protecting against theft of the whole "
 "server. Requires network access during boot."
-msgstr ""
+msgstr "La frase de contraseña se obtendrá de un servidor HTTPS remoto al arrancar. La clave nunca se almacena en este equipo, lo que protege contra el robo de todo el servidor. Requiere acceso a la red durante el arranque."
 
 msgid ""
 "The passphrase will be saved unencrypted to /etc/zfs/keys/ on this machine. "
 "Protects against drive theft but not theft of the whole server."
-msgstr ""
+msgstr "La frase de contraseña se guardará sin cifrar en /etc/zfs/keys/ en este equipo. Protege contra el robo de unidades, pero no contra el robo de todo el servidor."
 
 msgid "Thin provisioning"
-msgstr "Aprovisionamiento"
+msgstr "Aprovisionamiento fino"
 
 msgid "Thumbprint (optional)"
-msgstr ""
+msgstr "Huella digital (opcional)"
 
 msgid "Thursday"
-msgstr ""
+msgstr "Jueves"
 
 msgid "Time of execution"
-msgstr ""
+msgstr "Hora de ejecución"
 
 msgid "Trim"
-msgstr ""
+msgstr "TRIM"
 
 msgid "Tuesday"
-msgstr ""
+msgstr "Martes"
 
 msgid "Type"
-msgstr "tipo"
+msgstr "Tipo"
 
 msgid "UNAVAIL"
-msgstr ""
+msgstr "NO DISPONIBLE"
 
 msgid "UNKNOWN"
-msgstr ""
+msgstr "DESCONOCIDO"
 
 msgid "URL must start with http:// or https://"
-msgstr ""
+msgstr "La URL debe empezar por http:// o https://"
 
 msgid "URL must start with https://"
-msgstr ""
+msgstr "La URL debe empezar por https://"
 
 msgid "Unit"
-msgstr ""
+msgstr "Unidad"
 
 msgid "Unload key (lock)"
-msgstr ""
+msgstr "Descargar clave (bloquear)"
 
 msgid "Unloading encryption key ..."
-msgstr ""
+msgstr "Descargando clave de cifrado ..."
 
 msgid "Updated replication job."
-msgstr ""
+msgstr "Tarea de replicación actualizada."
 
 msgid "Updated scrub job."
-msgstr ""
+msgstr "Tarea de limpieza actualizada."
 
 msgid "Updated snapshot job."
-msgstr ""
+msgstr "Tarea de instantánea actualizada."
 
 msgid "Upgrade"
-msgstr ""
+msgstr "Actualizar"
 
 msgid "Upgrading pool ..."
-msgstr ""
+msgstr "Actualizando agrupación ..."
 
 msgid "Use ZFS bookmarks"
-msgstr ""
+msgstr "Usar marcadores de ZFS"
 
 msgid ""
 "Use default (128K) for general use. Use 4K-16K for databases, 1M for large "
 "files/media."
-msgstr ""
+msgstr "Use el valor predeterminado (128K) para uso general. Use 4K-16K para bases de datos y 1M para archivos grandes/multimedia."
 
 msgid "Use existing snapshots"
-msgstr ""
+msgstr "Usar instantáneas existentes"
 
 msgid ""
 "Use zfs send -w to send encrypted data without decrypting. Requires "
 "encryption on the source dataset."
-msgstr ""
+msgstr "Usa zfs send -w para enviar datos cifrados sin descifrar. Requiere cifrado en el conjunto de datos de origen."
 
 msgid "Used"
 msgstr "Usado"
 
 msgid "Used (%)"
+msgstr "Usado (%)"
+
+msgid "Used by children"
+msgstr ""
+
+msgid "Used by dataset"
+msgstr ""
+
+msgid "Used by refreservation"
+msgstr ""
+
+msgid "Used by snapshots"
 msgstr ""
 
 msgid ""
 "User on the remote host with permission to run zfs receive. Use 'zfs allow' "
 "on the remote to grant non-root access."
-msgstr ""
+msgstr "Usuario del anfitrión remoto con permiso para ejecutar zfs receive. Use 'zfs allow' en el equipo remoto para conceder acceso sin privilegios de root."
 
 msgid "Value"
 msgstr "Valor"
 
 msgid "Vdev removal cancelled."
-msgstr ""
+msgstr "Retirada de vdev cancelada."
 
 msgid "Vdev to remove"
-msgstr ""
+msgstr "Vdev que se retirará"
 
 msgid "Vdev type"
-msgstr "Tipo de Vdev"
+msgstr "Tipo de vdev"
 
 msgid "Volume added."
-msgstr ""
+msgstr "Volumen añadido."
 
 msgid "Wednesday"
-msgstr ""
+msgstr "Miércoles"
 
 msgid "Weekly"
-msgstr ""
+msgstr "Semanalmente"
 
 msgid "Yearly"
-msgstr ""
+msgstr "Anualmente"
 
 msgid "ZFS ARC Hits/Misses"
-msgstr ""
+msgstr "Aciertos/Fallos de ARC de ZFS"
 
 msgid "ZFS ARC Size"
-msgstr ""
+msgstr "Tamaño de ARC de ZFS"
 
 msgid "ZFS Pool Events"
-msgstr ""
+msgstr "Eventos de agrupación ZFS"
 
 msgid "ZFS Pool Health"
-msgstr ""
+msgstr "Estado de salud de agrupación ZFS"
 
 msgid "ZFS Pool Status"
-msgstr ""
+msgstr "Estado de agrupación ZFS"
 
 msgid "ZFS Remote Unlock"
-msgstr ""
+msgstr "Desbloqueo remoto de ZFS"
 
 msgid "ZFS Replication"
-msgstr ""
+msgstr "Replicación ZFS"
 
 msgid "ZFS Scrub"
-msgstr ""
+msgstr "Limpieza de ZFS"
 
 msgid "ZFS ZED"
 msgstr "ZFS ZED"
 
 msgid "ZFS mntent entries synchronised."
-msgstr ""
+msgstr "Entradas mntent de ZFS sincronizadas."
 
 msgid "Zvol %s [%s, %s]"
-msgstr ""
+msgstr "Zvol %s [%s, %s]"
 
 msgid "days"
-msgstr ""
+msgstr "días"
 
 msgid "months"
-msgstr ""
+msgstr "meses"
 
 msgid "omv-extras.org wiki"
-msgstr ""
+msgstr "Wiki de omv-extras.org"
 
 msgid "snapshots"
-msgstr ""
+msgstr "instantáneas"
 
 msgid "weeks"
-msgstr ""
+msgstr "semanas"
 
 msgid "years"
-msgstr ""
+msgstr "años"
 
 msgid "zfs"
 msgstr "zfs"

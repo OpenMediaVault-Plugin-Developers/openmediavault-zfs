@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 19:04+0000\n"
+"POT-Creation-Date: 2026-12-23 14:12+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: Дмитрий <bardimnik@rambler.ru>, 2019\n"
 "Language-Team: Russian (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/ru/)\n"
@@ -1440,6 +1440,18 @@ msgstr "Использовано"
 
 msgid "Used (%)"
 msgstr "Использовано (%)"
+
+msgid "Used by children"
+msgstr ""
+
+msgid "Used by dataset"
+msgstr ""
+
+msgid "Used by refreservation"
+msgstr ""
+
+msgid "Used by snapshots"
+msgstr ""
 
 msgid ""
 "User on the remote host with permission to run zfs receive. Use 'zfs allow' "

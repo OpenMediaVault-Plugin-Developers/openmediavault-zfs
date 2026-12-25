@@ -1,3 +1,12 @@
+openmediavault-zfs (8.1.8) stable; urgency=low
+
+  * Add pull from remote option to replication jobs
+    - Never rolls back or deletes data on the destination because of changes
+      on the source
+    - Optional retention for snapshots on the destination
+
+ -- OpenMediaVault Plugin Developers <plugins@omv-extras.org>  Thu, 24 Dec 2026 18:23:45 +0000
+
 openmediavault-zfs (8.1.7) stable; urgency=low
 
   * Add Tang/Clevis auto-unlock for encrypted datasets

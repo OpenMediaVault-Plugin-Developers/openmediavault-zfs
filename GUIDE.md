@@ -583,17 +583,27 @@ Navigate to **Storage → ZFS → Replication Jobs**.
 
 Replication jobs copy a ZFS dataset (and its snapshots) to another location using `zfs send` and
 `zfs receive`. Subsequent runs send only the incremental difference since the last replication,
-making them efficient even for large datasets. Replication can target a local pool or a remote
-host over SSH.
+making them efficient even for large datasets. Replication can target a local pool, push to a
+remote host over SSH, or pull from a remote host over SSH.
 
 ### Creating a replication job
+
+#### Settings
+
+| Field | Description |
+|-------|-------------|
+| **Enabled** | Toggle the job on or off. |
+| **Type** | `Local` (same machine), `Remote (push)` (send a local dataset to a remote host) or `Remote (pull)` (fetch a dataset from a remote host to this system). |
+| **Remote host** | Hostname or IP address of the remote server. Push and pull only. |
+| **SSH Certificate** | The SSH key pair to authenticate with. Create one under **System → Certificates → SSH** and copy it to the remote host before creating the replication job. |
+| **SSH user** | Remote user account. Default: `root`. Non-root users need `zfs allow` delegation on the remote host. |
+| **SSH port** | SSH port on the remote host. Default: 22. |
 
 #### Source
 
 | Field | Description |
 |-------|-------------|
-| **Enabled** | Toggle the job on or off. |
-| **Source dataset** | The dataset to replicate. |
+| **Source dataset** | The dataset to replicate. For pull, the dataset path on the remote host. |
 | **Snapshot prefix** | Prefix for replication snapshots. Default: `replicate`. If using **Use existing snapshots**, this must exactly match the prefix used by the snapshot job. |
 | **Recursive** | Replicate the dataset and all its children. |
 | **Raw send** | Use `zfs send -w` to send encrypted data without decrypting it first. The destination receives the data in its encrypted form. Requires the source dataset to be encrypted. The destination does not need to have the key. |
@@ -605,12 +615,8 @@ host over SSH.
 
 | Field | Description |
 |-------|-------------|
-| **Type** | `Local` (same machine, different pool) or `Remote` (SSH). |
-| **Destination dataset** | Path on the destination where data is received (e.g. `backup/replica`). The dataset is created on the first run. |
-| **Remote host** | Hostname or IP address of the destination server. Remote only. |
-| **SSH Certificate** | The SSH key pair to authenticate with. Create one under **System → Certificates → SSH** and copy it to the remote host before creating the replication job. |
-| **SSH user** | Remote user account. Default: `root`. Non-root users need `zfs allow` delegation on the destination. |
-| **SSH port** | SSH port on the destination. Default: 22. |
+| **Destination dataset** | Path on the destination where data is received (e.g. `backup/replica`). The dataset is created on the first run. For push, this is the path on the remote host. |
+| **Keep snapshots on destination** | Pull only. Number of snapshots matching the prefix to keep on the destination after each successful run. `0` keeps all snapshots. |
 
 #### Schedule and Notifications
 
@@ -653,6 +659,35 @@ Suitable when disk space on the source is limited:
 The replication job uses the bookmark from the previous run as its incremental base, so the
 single retained snapshot is sufficient — there is no need to keep an older snapshot just for
 the next send.
+
+**Scenario: backup server pulls from production**
+
+With push, the production server holds an SSH key that can modify the backups. With pull, only
+the backup server holds a key, so a compromised production server cannot log in to it.
+
+1. On the production server, create a snapshot job for `tank/documents` with prefix `daily`.
+2. On the backup server, create a replication job with type `Remote (pull)`, source dataset
+   `tank/documents`, prefix `daily`, **Use existing snapshots** enabled, and destination
+   `backup/documents`.
+
+With **Use existing snapshots** and without **Recursive**, a non-root SSH user only needs the
+`send` permission: `zfs allow backupuser send tank/documents`. If the job creates its own
+snapshots, the user also needs `snapshot`, plus `destroy` and `mount` to prune them and `bookmark`
+to use bookmarks.
+
+Pull jobs protect the destination, and so behave differently from local and push jobs:
+
+- Nothing on the destination is rolled back or deleted because of changes on the source, even if
+  snapshots or child datasets are deleted there.
+- Old snapshots accumulate on the destination unless **Keep snapshots on destination** is set. It
+  is independent of the retention on the source, so the backup server can keep a longer history.
+  Only snapshots matching the prefix are pruned, and with **Recursive** they are also pruned from
+  all child datasets. If you remove snapshots by hand, keep the most recent one, as it is the base
+  for the next run.
+- The destination dataset must not exist before the first run.
+- The destination is set to `readonly=on`. Do not make it writable or take other snapshots of it;
+  any local change makes the next run fail.
+- With **Recursive**, mountpoints set on the source are ignored.
 
 ### Remote replication: SSH setup
 

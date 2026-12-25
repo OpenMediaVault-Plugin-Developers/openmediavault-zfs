@@ -21,9 +21,90 @@ data:
         label: _("Enabled")
         value: true
       - type: select
+        name: type
+        label: _("Type")
+        value: "local"
+        store:
+          data:
+            - ["local", _("Local")]
+            - ["remote", _("Remote (push)")]
+            - ["pull", _("Remote (pull)")]
+        hint: _("Local replicates to another dataset on this system, push sends a local dataset to a remote host, and pull fetches a dataset from a remote host to this system. Pull jobs never roll back or delete anything on the destination, and the destination is set read-only.")
+      - type: textInput
+        name: remotehost
+        label: _("Remote host")
+        value: ""
+        hint: _("Hostname or IP address of the remote ZFS host.")
+        modifiers:
+          - type: hidden
+            constraint:
+              operator: eq
+              arg0:
+                prop: type
+              arg1: "local"
+        validators:
+          requiredIf:
+            operator: ne
+            arg0:
+              prop: type
+            arg1: "local"
+      - type: select
+        name: sshcertificateref
+        label: _("SSH Certificate")
+        value: ""
+        hint: _("SSH key pair to authenticate with the remote host. Create one under System > Certificates > SSH, then use Copy to Remote to authorize it.")
+        store:
+          proxy:
+            service: Zfs
+            get:
+              method: getSshCertificates
+        modifiers:
+          - type: hidden
+            constraint:
+              operator: eq
+              arg0:
+                prop: type
+              arg1: "local"
+        validators:
+          requiredIf:
+            operator: ne
+            arg0:
+              prop: type
+            arg1: "local"
+      - type: textInput
+        name: sshuser
+        label: _("SSH user")
+        value: "root"
+        hint: _("User on the remote host with permission to run the required zfs commands (receive for push; send, and snapshot unless 'Use existing snapshots' is enabled, for pull). Use 'zfs allow' on the remote to grant non-root access.")
+        modifiers:
+          - type: hidden
+            constraint:
+              operator: eq
+              arg0:
+                prop: type
+              arg1: "local"
+      - type: numberInput
+        name: sshport
+        label: _("SSH port")
+        value: 22
+        modifiers:
+          - type: hidden
+            constraint:
+              operator: eq
+              arg0:
+                prop: type
+              arg1: "local"
+        validators:
+          min: 1
+          max: 65535
+      - type: divider
+        title: _("Source")
+      - type: textInput
         name: dataset
         label: _("Source dataset")
         value: ""
+        suggestions: true
+        hint: _("Dataset to replicate (e.g. tank/data). For pull, this is the dataset path on the remote host; the suggestions only list local datasets.")
         store:
           proxy:
             service: Zfs
@@ -88,88 +169,27 @@ data:
                   prop: recursive
       - type: divider
         title: _("Destination")
-      - type: select
-        name: type
-        label: _("Type")
-        value: "local"
-        store:
-          data:
-            - ["local", _("Local")]
-            - ["remote", _("Remote")]
       - type: textInput
         name: dest
         label: _("Destination dataset")
         value: ""
-        hint: _("Dataset path on the destination (e.g. backup/replica). For remote, this is the dataset path on the remote host.")
+        hint: _("Dataset path on the destination (e.g. backup/replica). For push, this is the dataset path on the remote host. For pull, it must not exist before the first run.")
         validators:
           required: true
-      - type: textInput
-        name: remotehost
-        label: _("Remote host")
-        value: ""
-        hint: _("Hostname or IP address of the remote ZFS host.")
-        modifiers:
-          - type: hidden
-            constraint:
-              operator: eq
-              arg0:
-                prop: type
-              arg1: "local"
-        validators:
-          requiredIf:
-            operator: eq
-            arg0:
-              prop: type
-            arg1: "remote"
-      - type: select
-        name: sshcertificateref
-        label: _("SSH Certificate")
-        value: ""
-        hint: _("SSH key pair to authenticate with the remote host. Create one under System > Certificates > SSH, then use Copy to Remote to authorize it.")
-        store:
-          proxy:
-            service: Zfs
-            get:
-              method: getSshCertificates
-        modifiers:
-          - type: hidden
-            constraint:
-              operator: eq
-              arg0:
-                prop: type
-              arg1: "local"
-        validators:
-          requiredIf:
-            operator: eq
-            arg0:
-              prop: type
-            arg1: "remote"
-      - type: textInput
-        name: sshuser
-        label: _("SSH user")
-        value: "root"
-        hint: _("User on the remote host with permission to run zfs receive. Use 'zfs allow' on the remote to grant non-root access.")
-        modifiers:
-          - type: hidden
-            constraint:
-              operator: eq
-              arg0:
-                prop: type
-              arg1: "local"
       - type: numberInput
-        name: sshport
-        label: _("SSH port")
-        value: 22
+        name: destretention
+        label: _("Keep snapshots on destination")
+        value: 0
+        hint: _("Number of snapshots matching the prefix to keep on the destination after each successful run. 0 = keep all. The most recent snapshot is always kept because the next run needs it.")
         modifiers:
-          - type: hidden
+          - type: visible
             constraint:
               operator: eq
               arg0:
                 prop: type
-              arg1: "local"
+              arg1: "pull"
         validators:
-          min: 1
-          max: 65535
+          min: 0
       - type: divider
         title: _("Schedule")
       - type: select

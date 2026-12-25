@@ -22,6 +22,9 @@ data:
         prop: dataset
         flexGrow: 2
         sortable: true
+        cellTemplateName: template
+        cellTemplateConfig: |
+          {% if type == "pull" %}{{ remotehost }}:{{ dataset }}{% else %}{{ dataset }}{% endif %}
       - name: _("Destination")
         prop: ""
         flexGrow: 3
@@ -33,7 +36,8 @@ data:
         flexGrow: 1
         sortable: true
         cellTemplateName: template
-        cellTemplateConfig: "{{ type | capitalize | translate }}"
+        cellTemplateConfig: |
+          {% if type == "pull" %}{{ "Remote (pull)" | translate }}{% elif type == "remote" %}{{ "Remote (push)" | translate }}{% else %}{{ "Local" | translate }}{% endif %}
       - name: _("Scheduling")
         prop: ""
         flexGrow: 2

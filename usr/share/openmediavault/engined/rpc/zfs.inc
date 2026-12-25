@@ -3940,6 +3940,10 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
             $params['sshuser']          = 'root';
             $params['sshport']          = 22;
         }
+        // Destination retention is only supported for pull jobs.
+        if ($params['type'] !== 'pull') {
+            $params['destretention'] = 0;
+        }
         $db = \OMV\Config\Database::getInstance();
         $obj = new \OMV\Config\ConfigObject('conf.service.zfs.replicationjob');
         $obj->setAssoc($params);
@@ -3968,7 +3972,7 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
         $nosnapshotFlag = $nosnapshot ? ' --no-snapshot' : '';
         $bookmarksFlag  = (!$nosnapshot && !empty($j['usebookmarks']) && empty($j['recursive'])) ? ' --bookmarks' : '';
         $cmd = sprintf(
-            '/usr/sbin/omv-zfs-replicate %s %s %s %s %s %s %s %d %d %d -r %d%s%s 2>&1',
+            '/usr/sbin/omv-zfs-replicate %s %s %s %s %s %s %s %d %d %d -r %d --dest-retention %d%s%s 2>&1',
             escapeshellarg($j['dataset']),
             escapeshellarg($j['prefix']),
             escapeshellarg($j['dest']),
@@ -3980,6 +3984,7 @@ class OMVRpcServiceZFS extends \OMV\Rpc\ServiceAbstract
             !empty($j['recursive']) ? 1 : 0,
             !empty($j['raw']) ? 1 : 0,
             $retention,
+            (int)($j['destretention'] ?? 0),
             $nosnapshotFlag,
             $bookmarksFlag
         );

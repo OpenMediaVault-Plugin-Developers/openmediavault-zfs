@@ -842,6 +842,10 @@
           "type": "integer",
           "minimum": 0
         },
+        "destretention": {
+          "type": "integer",
+          "minimum": 0
+        },
         "nosnapshot": {
           "type": "boolean"
         },
@@ -856,7 +860,8 @@
           "type": "string",
           "enum": [
             "local",
-            "remote"
+            "remote",
+            "pull"
           ],
           "required": true
         },

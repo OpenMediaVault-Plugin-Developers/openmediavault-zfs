@@ -28,6 +28,11 @@
       "minimum": 0,
       "default": 0
     },
+    "destretention": {
+      "type": "integer",
+      "minimum": 0,
+      "default": 0
+    },
     "nosnapshot": {
       "type": "boolean",
       "default": false
@@ -44,7 +49,8 @@
       "type": "string",
       "enum": [
         "local",
-        "remote"
+        "remote",
+        "pull"
       ],
       "default": "local"
     },

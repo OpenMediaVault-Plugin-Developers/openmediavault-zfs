@@ -1,14 +1,15 @@
 #!/bin/bash
-# ZFS replication: snapshot source and send to destination (local or remote via SSH).
+# ZFS replication: snapshot source and send to destination.  Either side can be
+# remote via SSH: "remote" pushes to a remote host, "pull" fetches from one.
 # Usage: omv-zfs-replicate <dataset> <prefix> <dest> <type> <remotehost>
 #                          <certref> <sshuser> <sshport> <recursive> <raw>
-#                          [-r retention] [--bookmarks] [--no-snapshot]
+#                          [-r retention] [--dest-retention N] [--bookmarks] [--no-snapshot]
 #                          [-e always|onerror] [-c comment]
 #
-#   dataset       - source ZFS dataset (e.g. tank/data)
+#   dataset       - source ZFS dataset (e.g. tank/data); on the remote host when type=pull
 #   prefix        - snapshot name prefix (e.g. replicate)
-#   dest          - destination dataset path (e.g. backup/data)
-#   type          - "local" or "remote"
+#   dest          - destination dataset path (e.g. backup/data); on the remote host when type=remote
+#   type          - "local", "remote" (push) or "pull"
 #   remotehost    - remote hostname/IP (ignored when type=local)
 #   certref       - OMV SSH certificate UUID (ignored when type=local, empty = default key)
 #   sshuser       - SSH user on remote (ignored when type=local)
@@ -16,11 +17,16 @@
 #   recursive     - 1 to snapshot/send recursively, 0 otherwise
 #   raw           - 1 to use zfs send -w (raw/encrypted), 0 otherwise
 #   -r N          - keep N replication snapshots on source (0 = keep all); ignored with --no-snapshot
+#   --dest-retention N - keep N replication snapshots on the destination (0 = keep all); pull only
 #   --bookmarks   - use ZFS bookmarks as incremental base; allows aggressive source pruning
 #   --no-snapshot - do not create a new snapshot; replicate the most recent existing snapshot
 #                   matching the prefix. Use when a separate snapshot job manages the snapshots.
 #   -e            - email mode: "always" or "onerror"
 #   -c            - email subject comment
+#
+# Pull jobs never use "zfs receive -F", so the remote source cannot cause
+# snapshots or datasets to be destroyed on this host.  Destination snapshots are
+# only removed by this host's own --dest-retention setting.
 
 set -euo pipefail
 
@@ -43,11 +49,13 @@ shift 10 || true
 email_mode=""
 email_comment=""
 RETENTION=0
+DEST_RETENTION=0
 USEBOOKMARKS=0
 NOSNAPSHOT=0
 while [[ $# -gt 0 ]]; do
     case "$1" in
         -r)            RETENTION="$2";  shift 2 ;;
+        --dest-retention) DEST_RETENTION="$2"; shift 2 ;;
         --bookmarks)   USEBOOKMARKS=1;  shift   ;;
         --no-snapshot) NOSNAPSHOT=1;    shift   ;;
         -e)            email_mode="$2"; shift 2 ;;
@@ -90,26 +98,37 @@ trap '_send_email $?' EXIT
 SSH_KEY_DIR="${OMV_SSH_KEYS_DIR:-/etc/ssh}"
 SSH_KEY_PREFIX="${OMV_SSH_KEY_PREFIX:-openmediavault-}"
 
-SSH_CMD=""
-if [ "${TYPE}" = "remote" ]; then
-    SSH_OPTS="-o BatchMode=yes -o StrictHostKeyChecking=accept-new -p ${SSHPORT}"
+SSH_OPTS=()
+if [ "${TYPE}" = "remote" ] || [ "${TYPE}" = "pull" ]; then
+    SSH_OPTS=(-o BatchMode=yes -o StrictHostKeyChecking=accept-new -p "${SSHPORT}")
     if [ -n "${CERTREF}" ]; then
-        SSH_OPTS="${SSH_OPTS} -i ${SSH_KEY_DIR}/${SSH_KEY_PREFIX}${CERTREF}"
+        SSH_OPTS+=(-i "${SSH_KEY_DIR}/${SSH_KEY_PREFIX}${CERTREF}")
     fi
-    SSH_CMD="ssh ${SSH_OPTS} ${SSHUSER}@${REMOTEHOST}"
 fi
 
-dest_exec() {
-    if [ -n "${SSH_CMD}" ]; then
-        ${SSH_CMD} "$@"
+# Run a command on the source host. ssh gets -n because no source command reads
+# stdin, and without it ssh would swallow the input of the while-read loops below.
+# Arguments are quoted because the remote shell parses the command line again.
+src_exec() {
+    if [ "${TYPE}" = "pull" ]; then
+        ssh -n "${SSH_OPTS[@]}" "${SSHUSER}@${REMOTEHOST}" "$(printf '%q ' "$@")"
     else
         "$@"
     fi
 }
 
-run() {
+# Run a command on the destination host.
+dest_exec() {
+    if [ "${TYPE}" = "remote" ]; then
+        ssh "${SSH_OPTS[@]}" "${SSHUSER}@${REMOTEHOST}" "$(printf '%q ' "$@")"
+    else
+        "$@"
+    fi
+}
+
+run_src() {
     log "+ $*"
-    "$@"
+    src_exec "$@"
 }
 
 # ---------------------------------------------------------------------------
@@ -117,6 +136,8 @@ run() {
 # ---------------------------------------------------------------------------
 if [ "${TYPE}" = "remote" ]; then
     JOB_TAG="[${DATASET} -> ${SSHUSER}@${REMOTEHOST}:${DEST}]"
+elif [ "${TYPE}" = "pull" ]; then
+    JOB_TAG="[${SSHUSER}@${REMOTEHOST}:${DATASET} -> ${DEST}]"
 else
     JOB_TAG="[${DATASET} -> ${DEST}]"
 fi
@@ -128,11 +149,44 @@ log() { echo "$(date -Iseconds): ${JOB_TAG} $*"; }
 # ---------------------------------------------------------------------------
 log "Command: ${FULL_COMMAND}"
 
+# Fail early with a clear message if the remote source is unreachable, rather
+# than reporting it later as missing snapshots.
+if [ "${TYPE}" = "pull" ] && ! src_exec zfs list -H -o name "${DATASET}" >/dev/null; then
+    log "ERROR: Cannot access source dataset ${DATASET} on ${REMOTEHOST}. Check the SSH connection and that the dataset exists."
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# Destination snapshot pruning (pull only).  Ordered by createtxg, the local
+# receive order: the creation time comes from the source and cannot be trusted.
+# The newest snapshot is always kept, as it is the base for the next run.
+# ---------------------------------------------------------------------------
+prune_dest() {
+    if [ "${TYPE}" != "pull" ] || [ "${DEST_RETENTION}" -le 0 ]; then
+        return 0
+    fi
+    local snaps snap rc=0
+    local destroy=(zfs destroy)
+    [ "${RECURSIVE}" = "1" ] && destroy+=(-r)
+    snaps=$(zfs list -H -t snapshot -o name -s createtxg -d 1 "${DEST}" \
+        | grep "^${DEST}@${PREFIX}-" | head -n "-${DEST_RETENTION}" || true)
+    while IFS= read -r snap; do
+        [ -n "${snap}" ] || continue
+        log "Pruning old destination snapshot ${snap}"
+        log "+ ${destroy[*]} ${snap}"
+        "${destroy[@]}" "${snap}" || rc=1
+    done <<< "${snaps}"
+    if [ "${rc}" -ne 0 ]; then
+        log "ERROR: Replication is up to date, but some old destination snapshots could not be removed."
+    fi
+    return "${rc}"
+}
+
 # ---------------------------------------------------------------------------
 # Create new snapshot on source, or use the most recent existing one
 # ---------------------------------------------------------------------------
 if [ "${NOSNAPSHOT}" = "1" ]; then
-    NEW_SNAP=$(zfs list -H -t snapshot -o name -s creation -r "${DATASET}" \
+    NEW_SNAP=$(src_exec zfs list -H -t snapshot -o name -s creation -r "${DATASET}" \
         | grep "^${DATASET}@${PREFIX}-" | tail -1 || true)
     if [ -z "${NEW_SNAP}" ]; then
         log "ERROR: No snapshots found matching ${DATASET}@${PREFIX}-*. Cannot replicate. Check that the snapshot prefix in this replication job matches the prefix used by the snapshot job managing this dataset."
@@ -142,6 +196,7 @@ if [ "${NOSNAPSHOT}" = "1" ]; then
     log "Using existing snapshot ${NEW_SNAP} (--no-snapshot mode)"
     if dest_exec zfs list -H -t snapshot "${DEST}@${SNAPNAME}" >/dev/null 2>&1; then
         log "Destination already has ${SNAPNAME}, replication is up to date."
+        prune_dest
         exit 0
     fi
 else
@@ -150,13 +205,12 @@ else
     snap_err=$(mktemp)
     if [ "${RECURSIVE}" = "1" ]; then
         log "Creating recursive snapshot ${NEW_SNAP}"
-        snap_cmd="zfs snapshot -r ${NEW_SNAP}"
+        snap_cmd=(zfs snapshot -r "${NEW_SNAP}")
     else
         log "Creating snapshot ${NEW_SNAP}"
-        snap_cmd="zfs snapshot ${NEW_SNAP}"
+        snap_cmd=(zfs snapshot "${NEW_SNAP}")
     fi
-    log "+ ${snap_cmd}"
-    if ! ${snap_cmd} 2>"${snap_err}"; then
+    if ! run_src "${snap_cmd[@]}" 2>"${snap_err}"; then
         if grep -q "dataset already exists" "${snap_err}"; then
             log "Snapshot ${NEW_SNAP} already exists (created by another job), using it for replication."
         else
@@ -171,16 +225,33 @@ fi
 # ---------------------------------------------------------------------------
 # Determine send strategy: bookmark-based incremental, snapshot-based, or full
 # ---------------------------------------------------------------------------
-SEND_FLAGS=""
-[ "${RAW}"       = "1" ] && SEND_FLAGS="${SEND_FLAGS} -w"
-[ "${RECURSIVE}" = "1" ] && SEND_FLAGS="${SEND_FLAGS} -R"
+SEND_FLAGS=()
+[ "${RAW}"       = "1" ] && SEND_FLAGS+=(-w)
+[ "${RECURSIVE}" = "1" ] && SEND_FLAGS+=(-R)
+
+# Pull jobs omit -F: with -R it would destroy destination snapshots and datasets
+# that were deleted on the source, defeating the purpose of a pulled backup.
+# Without -F any local change blocks the next receive, so keep the destination
+# read-only. Recursive streams carry properties; ignore the source's mountpoint
+# so that it cannot decide where datasets are mounted on this host.
+if [ "${TYPE}" = "pull" ]; then
+    RECV_FLAGS=(-o readonly=on)
+    [ "${RECURSIVE}" = "1" ] && RECV_FLAGS+=(-x mountpoint)
+else
+    RECV_FLAGS=(-F)
+fi
+
+# Usage: _send [-i base]
+_send() {
+    log "+ zfs send ${SEND_FLAGS[*]} $* ${NEW_SNAP} | zfs receive ${RECV_FLAGS[*]} ${DEST}"
+    src_exec zfs send "${SEND_FLAGS[@]}" "$@" "${NEW_SNAP}" \
+        | dest_exec zfs receive "${RECV_FLAGS[@]}" "${DEST}"
+}
 
 _incremental_send() {
     local base="$1"
     log "Incremental send ${base} -> ${NEW_SNAP} to ${DEST}"
-    log "+ zfs send${SEND_FLAGS:+ ${SEND_FLAGS}} -i ${base} ${NEW_SNAP} | zfs receive -F ${DEST}"
-    zfs send ${SEND_FLAGS} -i "${base}" "${NEW_SNAP}" \
-        | dest_exec zfs receive -F "${DEST}"
+    _send -i "${base}"
 }
 
 sent=0
@@ -190,7 +261,7 @@ sent=0
 # bookmark snapshot fails with "multiple snapshots cannot be sent from a
 # bookmark"), so skip this path when RECURSIVE=1.
 if [ "${USEBOOKMARKS}" = "1" ] && [ "${RECURSIVE}" = "0" ]; then
-    PREV_BK=$(zfs list -H -t bookmark -o name -r "${DATASET}" \
+    PREV_BK=$(src_exec zfs list -H -t bookmark -o name -r "${DATASET}" \
         | grep "^${DATASET}#${PREFIX}-" | tail -1 || true)
     if [ -n "${PREV_BK}" ]; then
         PREV_SNAPNAME="${PREV_BK##*#}"
@@ -221,7 +292,7 @@ if [ "${sent}" = "0" ]; then
             COMMON_BASE="${snap}"
             break
         fi
-    done < <(zfs list -H -t snapshot -o name -s creation -r "${DATASET}" \
+    done < <(src_exec zfs list -H -t snapshot -o name -s creation -r "${DATASET}" \
         | grep "^${DATASET}@${PREFIX}-" \
         | grep -v "^${NEW_SNAP}$" \
         | tac \
@@ -236,16 +307,19 @@ fi
 
 # Full send if no incremental base was found.
 if [ "${sent}" = "0" ]; then
+    if [ "${TYPE}" = "pull" ] && zfs list -H -o name "${DEST}" >/dev/null 2>&1; then
+        log "ERROR: Destination ${DEST} already exists but has no snapshot in common with the source. Pull jobs never overwrite existing data; choose a new destination dataset, or rename or destroy ${DEST}."
+        exit 1
+    fi
     log "Full send ${NEW_SNAP} -> ${DEST}"
-    log "+ zfs send${SEND_FLAGS:+ ${SEND_FLAGS}} ${NEW_SNAP} | zfs receive -F ${DEST}"
-    zfs send ${SEND_FLAGS} "${NEW_SNAP}" | dest_exec zfs receive -F "${DEST}"
+    _send
 fi
 
 # ---------------------------------------------------------------------------
 # Post-send: source snapshot pruning (skipped in --no-snapshot mode)
 # ---------------------------------------------------------------------------
 if [ "${RETENTION}" -gt 0 ] && [ "${NOSNAPSHOT}" = "0" ]; then
-    ALL_SNAPS=$(zfs list -H -t snapshot -o name -s creation -r "${DATASET}" \
+    ALL_SNAPS=$(src_exec zfs list -H -t snapshot -o name -s creation -r "${DATASET}" \
         | grep "^${DATASET}@${PREFIX}-" || true)
     SNAP_COUNT=$(printf '%s\n' "${ALL_SNAPS}" | grep -c . || true)
     if [ "${SNAP_COUNT}" -gt "${RETENTION}" ]; then
@@ -253,7 +327,7 @@ if [ "${RETENTION}" -gt 0 ] && [ "${NOSNAPSHOT}" = "0" ]; then
         while IFS= read -r snap; do
             [ -n "${snap}" ] || continue
             log "Pruning old source snapshot ${snap}"
-            [ "${RECURSIVE}" = "1" ] && run zfs destroy -r "${snap}" || run zfs destroy "${snap}"
+            [ "${RECURSIVE}" = "1" ] && run_src zfs destroy -r "${snap}" || run_src zfs destroy "${snap}"
         done <<< "${TO_PRUNE}"
     fi
 fi
@@ -263,15 +337,17 @@ fi
 # ---------------------------------------------------------------------------
 if [ "${USEBOOKMARKS}" = "1" ] && [ "${RECURSIVE}" = "0" ]; then
     log "Creating bookmark ${DATASET}#${SNAPNAME}"
-    run zfs bookmark "${NEW_SNAP}" "${DATASET}#${SNAPNAME}"
-    OLD_BKS=$(zfs list -H -t bookmark -o name -r "${DATASET}" \
+    run_src zfs bookmark "${NEW_SNAP}" "${DATASET}#${SNAPNAME}"
+    OLD_BKS=$(src_exec zfs list -H -t bookmark -o name -r "${DATASET}" \
         | grep "^${DATASET}#${PREFIX}-" \
         | grep -v "^${DATASET}#${SNAPNAME}$" || true)
     while IFS= read -r bk; do
         [ -n "${bk}" ] || continue
         log "Removing old bookmark ${bk}"
-        run zfs destroy "${bk}"
+        run_src zfs destroy "${bk}"
     done <<< "${OLD_BKS}"
 fi
+
+prune_dest
 
 log "Replication completed successfully."

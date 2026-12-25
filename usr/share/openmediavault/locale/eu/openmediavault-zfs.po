@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:12+0000\n"
+"POT-Creation-Date: 2026-12-25 16:33+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Basque (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/eu/)\n"
@@ -370,14 +370,20 @@ msgid "Dataset cloned."
 msgstr ""
 
 msgid ""
-"Dataset path on the destination (e.g. backup/replica). For remote, this is "
-"the dataset path on the remote host."
+"Dataset path on the destination (e.g. backup/replica). For push, this is the"
+" dataset path on the remote host. For pull, it must not exist before the "
+"first run."
 msgstr ""
 
 msgid "Dataset promoted."
 msgstr ""
 
 msgid "Dataset renamed."
+msgstr ""
+
+msgid ""
+"Dataset to replicate (e.g. tank/data). For pull, this is the dataset path on"
+" the remote host; the suggestions only list local datasets."
 msgstr ""
 
 msgid "Datasets"
@@ -737,6 +743,9 @@ msgstr ""
 msgid "Keep"
 msgstr ""
 
+msgid "Keep snapshots on destination"
+msgstr ""
+
 msgid "Keep snapshots on source"
 msgstr ""
 
@@ -765,6 +774,13 @@ msgid "Loading encryption key ..."
 msgstr ""
 
 msgid "Local"
+msgstr ""
+
+msgid ""
+"Local replicates to another dataset on this system, push sends a local "
+"dataset to a remote host, and pull fetches a dataset from a remote host to "
+"this system. Pull jobs never roll back or delete anything on the "
+"destination, and the destination is set read-only."
 msgstr ""
 
 msgid "Log (ZIL/SLOG)"
@@ -889,6 +905,12 @@ msgid ""
 "replication jobs share the same dataset and prefix — prefer 0 and manage "
 "retention with a dedicated snapshot job instead. Ignored when 'Use existing "
 "snapshots' is enabled."
+msgstr ""
+
+msgid ""
+"Number of snapshots matching the prefix to keep on the destination after "
+"each successful run. 0 = keep all. The most recent snapshot is always kept "
+"because the next run needs it."
 msgstr ""
 
 msgid "OFFLINE"
@@ -1035,7 +1057,10 @@ msgstr ""
 msgid "Referenced"
 msgstr ""
 
-msgid "Remote"
+msgid "Remote (pull)"
+msgstr ""
+
+msgid "Remote (push)"
 msgstr ""
 
 msgid "Remote auto-unlock enabled. The key will be fetched at boot."
@@ -1452,8 +1477,9 @@ msgid "Used by snapshots"
 msgstr ""
 
 msgid ""
-"User on the remote host with permission to run zfs receive. Use 'zfs allow' "
-"on the remote to grant non-root access."
+"User on the remote host with permission to run the required zfs commands "
+"(receive for push; send, and snapshot unless 'Use existing snapshots' is "
+"enabled, for pull). Use 'zfs allow' on the remote to grant non-root access."
 msgstr ""
 
 msgid "Value"

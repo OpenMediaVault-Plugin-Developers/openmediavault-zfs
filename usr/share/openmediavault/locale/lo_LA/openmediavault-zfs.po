@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: openmediavault-zfs\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 14:12+0000\n"
+"POT-Creation-Date: 2026-12-25 16:33+0000\n"
 "PO-Revision-Date: 2014-10-16 11:20+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Lao (Laos) (http://app.transifex.com/openmediavault-plugin-developers/openmediavault-zfs/language/lo_LA/)\n"
@@ -370,15 +370,21 @@ msgid "Dataset cloned."
 msgstr "Clone ຊຸດຂໍ້ມູນແລ້ວ."
 
 msgid ""
-"Dataset path on the destination (e.g. backup/replica). For remote, this is "
-"the dataset path on the remote host."
-msgstr "Path ຂອງຊຸດຂໍ້ມູນຢູ່ປາຍທາງ (ຕົວຢ່າງ: backup/replica). ສຳລັບການເຊື່ອມຕໍ່ທາງໄກ, ນີ້ຄື Path ຂອງຊຸດຂໍ້ມູນຢູ່ເຄື່ອງປາຍທາງ."
+"Dataset path on the destination (e.g. backup/replica). For push, this is the"
+" dataset path on the remote host. For pull, it must not exist before the "
+"first run."
+msgstr ""
 
 msgid "Dataset promoted."
 msgstr "ຍົກລະດັບຊຸດຂໍ້ມູນແລ້ວ."
 
 msgid "Dataset renamed."
 msgstr "ປ່ຽນຊື່ຊຸດຂໍ້ມູນແລ້ວ."
+
+msgid ""
+"Dataset to replicate (e.g. tank/data). For pull, this is the dataset path on"
+" the remote host; the suggestions only list local datasets."
+msgstr ""
 
 msgid "Datasets"
 msgstr "ຊຸດຂໍ້ມູນ"
@@ -737,6 +743,9 @@ msgstr "ມິຖຸນາ"
 msgid "Keep"
 msgstr "ເກັບຮັກສາ"
 
+msgid "Keep snapshots on destination"
+msgstr ""
+
 msgid "Keep snapshots on source"
 msgstr "ເກັບສະແນັບຊັອດໄວ້ທີ່ຕົ້ນທາງ"
 
@@ -766,6 +775,13 @@ msgstr "ກຳລັງໂຫຼດຄີການເຂົ້າລະຫັດ
 
 msgid "Local"
 msgstr "ໃນເຄື່ອງ"
+
+msgid ""
+"Local replicates to another dataset on this system, push sends a local "
+"dataset to a remote host, and pull fetches a dataset from a remote host to "
+"this system. Pull jobs never roll back or delete anything on the "
+"destination, and the destination is set read-only."
+msgstr ""
 
 msgid "Log (ZIL/SLOG)"
 msgstr "Log (ZIL/SLOG)"
@@ -890,6 +906,12 @@ msgid ""
 "retention with a dedicated snapshot job instead. Ignored when 'Use existing "
 "snapshots' is enabled."
 msgstr "ຈຳນວນສະແນັບຊັອດການຈຳລອງທີ່ຈະເກັບໄວ້ໃນຕົ້ນທາງຫຼັງຈາກການສົ່ງສຳເລັດແຕ່ລະຄັ້ງ. 0 = ເກັບທັງໝົດ. ການລຶບສະແນັບຊັອດຕົ້ນທາງອາດເຮັດໃຫ້ສາຍການຈຳລອງຂໍ້ມູນແບບສ່ວນເພີ່ມຂາດຕອນ ຖ້າຫາກມີຫຼາຍງານຈຳລອງຂໍ້ມູນໃຊ້ຊຸດຂໍ້ມູນ ແລະ ຄຳນຳໜ້າດຽວກັນ — ແນະນຳໃຫ້ໃຊ້ 0 ແລະ ຈັດການການເກັບຮັກສາດ້ວຍງານສະແນັບຊັອດສະເພາະແຍກຕ່າງຫາກ. ຈະຖືກລະເລີຍເມື່ອເປີດໃຊ້ 'Use existing snapshots'."
+
+msgid ""
+"Number of snapshots matching the prefix to keep on the destination after "
+"each successful run. 0 = keep all. The most recent snapshot is always kept "
+"because the next run needs it."
+msgstr ""
 
 msgid "OFFLINE"
 msgstr "ອອບລາຍ"
@@ -1035,8 +1057,11 @@ msgstr "ອ້າງອີງ"
 msgid "Referenced"
 msgstr "ອ້າງອີງແລ້ວ"
 
-msgid "Remote"
-msgstr "ທາງໄກ (Remote)"
+msgid "Remote (pull)"
+msgstr ""
+
+msgid "Remote (push)"
+msgstr ""
 
 msgid "Remote auto-unlock enabled. The key will be fetched at boot."
 msgstr "ເປີດການປົດລັອກອັດຕະໂນມັດທາງໄກແລ້ວ. ຄີຈະຖືກດຶງມາເມື່ອເປີດເຄື່ອງ."
@@ -1452,9 +1477,10 @@ msgid "Used by snapshots"
 msgstr ""
 
 msgid ""
-"User on the remote host with permission to run zfs receive. Use 'zfs allow' "
-"on the remote to grant non-root access."
-msgstr "ຜູ້ໃຊ້ໃນເຄື່ອງປາຍທາງທີ່ມີສິດຮັນ zfs receive. ໃຊ້ 'zfs allow' ໃນເຄື່ອງປາຍທາງເພື່ອໃຫ້ສິດເຂົ້າເຖິງແບບບໍ່ແມ່ນ root."
+"User on the remote host with permission to run the required zfs commands "
+"(receive for push; send, and snapshot unless 'Use existing snapshots' is "
+"enabled, for pull). Use 'zfs allow' on the remote to grant non-root access."
+msgstr ""
 
 msgid "Value"
 msgstr "ຄ່າ"

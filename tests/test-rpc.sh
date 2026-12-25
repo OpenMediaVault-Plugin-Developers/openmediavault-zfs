@@ -2739,6 +2739,149 @@ else
 fi
 
 # ===========================================================================
+section "omv-zfs-replicate — pull mode"
+# ===========================================================================
+# A stub ssh runs the remote command line locally through sh, as sshd would, so
+# source and destination are both on the test pool and no second host is needed.
+
+PULL_SSH_DIR=$(mktemp -d)
+cat > "${PULL_SSH_DIR}/ssh" <<'EOS'
+#!/bin/bash
+printf '%s\n' "$*" >> "$(dirname "$0")/calls"
+[ "$1" = "-n" ] && exec < /dev/null
+exec sh -c "${@: -1}"
+EOS
+chmod +x "${PULL_SSH_DIR}/ssh"
+
+# Usage: pull_repl <src> <dst> <recursive> [flags...]
+pull_repl() {
+    local src=$1 dst=$2 rec=$3
+    shift 3
+    PATH="${PULL_SSH_DIR}:${PATH}" /usr/sbin/omv-zfs-replicate \
+        "$src" "pull" "$dst" "pull" "stubhost" "" "root" 22 "$rec" 0 "$@" >/dev/null 2>&1
+}
+pull_check() {
+    local desc=$1
+    shift
+    if "$@"; then
+        _pass "omv-zfs-replicate — pull: $desc"
+    else
+        _fail "omv-zfs-replicate — pull: $desc" "$(tail -5 /var/log/omv-zfs-replicate.log 2>/dev/null)"
+    fi
+}
+pull_check_fails() {
+    local desc=$1
+    shift
+    if "$@"; then
+        _fail "omv-zfs-replicate — pull: $desc" "expected failure but command succeeded"
+    else
+        _pass "omv-zfs-replicate — pull: $desc"
+    fi
+}
+pull_exists() { zfs list "$1" >/dev/null 2>&1; }
+pull_snap_count() { zfs list -H -t snapshot -o name -d 1 "$1" 2>/dev/null | grep -c "@pull-" || true; }
+
+zfs create "$POOL/pullsrc" 2>/dev/null || true
+zfs create "$POOL/pullsrc/child" 2>/dev/null || true
+zfs create -V 16M "$POOL/pullsrc/vol" 2>/dev/null || true
+zfs set mountpoint=/omvzfstest-pull-child "$POOL/pullsrc/child" 2>/dev/null || true
+
+pull_check "recursive full receive succeeded" pull_repl "$POOL/pullsrc" "$POOL/pulldst" 1
+pull_check "child dataset received" pull_exists "$POOL/pulldst/child"
+pull_check "child volume received" pull_exists "$POOL/pulldst/vol"
+pull_check "zfs send ran through ssh" grep -q "zfs send" "${PULL_SSH_DIR}/calls"
+pull_check_fails "zfs receive did not run through ssh" grep -q "zfs receive" "${PULL_SSH_DIR}/calls"
+pull_check "destination is read-only" \
+    [ "$(zfs get -H -o value readonly "$POOL/pulldst/child" 2>/dev/null)" = "on" ]
+pull_check "source mountpoint not applied to destination" \
+    [ "$(zfs get -H -o value mountpoint "$POOL/pulldst/child" 2>/dev/null)" != "/omvzfstest-pull-child" ]
+
+# Deletions on the source must not propagate to the destination.
+sleep 1
+pull_check "recursive incremental receive succeeded" pull_repl "$POOL/pullsrc" "$POOL/pulldst" 1
+PULL_OLDEST=$(zfs list -H -t snapshot -o name -s creation -d 1 "$POOL/pullsrc" 2>/dev/null | head -1)
+zfs destroy -r "$PULL_OLDEST" 2>/dev/null || true
+zfs destroy -r "$POOL/pullsrc/child" 2>/dev/null || true
+sleep 1
+pull_check "incremental after source deletions succeeded" pull_repl "$POOL/pullsrc" "$POOL/pulldst" 1
+pull_check "snapshot deleted on source is kept on destination" \
+    pull_exists "$POOL/pulldst@${PULL_OLDEST##*@}"
+pull_check "dataset deleted on source is kept on destination" \
+    pull_exists "$POOL/pulldst/child"
+
+# Retention prunes the source only.  Several snapshots are pruned in one run to
+# catch ssh consuming the loop's stdin.
+zfs create "$POOL/pullsrc2" 2>/dev/null || true
+for _ in 1 2 3 4; do
+    pull_repl "$POOL/pullsrc2" "$POOL/pulldst2" 0
+    sleep 1
+done
+pull_check "-r 1 run succeeded" pull_repl "$POOL/pullsrc2" "$POOL/pulldst2" 0 -r 1
+pull_check "-r 1 pruned source to 1 snapshot" [ "$(pull_snap_count "$POOL/pullsrc2")" -eq 1 ]
+pull_check "-r 1 kept all 5 destination snapshots" [ "$(pull_snap_count "$POOL/pulldst2")" -eq 5 ]
+
+# --no-snapshot leaves the source untouched.
+pull_check "--no-snapshot is up to date" pull_repl "$POOL/pullsrc2" "$POOL/pulldst2" 0 --no-snapshot
+pull_check "--no-snapshot created no source snapshot" [ "$(pull_snap_count "$POOL/pullsrc2")" -eq 1 ]
+
+# Destination retention, applied even when there is nothing new to receive.
+zfs snapshot "$POOL/pulldst2@other-keep" 2>/dev/null || true
+pull_check "--dest-retention 3 run succeeded" \
+    pull_repl "$POOL/pullsrc2" "$POOL/pulldst2" 0 --no-snapshot --dest-retention 3
+pull_check "--dest-retention 3 kept 3 destination snapshots" [ "$(pull_snap_count "$POOL/pulldst2")" -eq 3 ]
+pull_check "--dest-retention kept snapshot with another prefix" pull_exists "$POOL/pulldst2@other-keep"
+zfs destroy "$POOL/pulldst2@other-keep" 2>/dev/null || true
+sleep 1
+pull_check "--dest-retention 1 run succeeded" pull_repl "$POOL/pullsrc2" "$POOL/pulldst2" 0 --dest-retention 1
+pull_check "--dest-retention 1 kept 1 destination snapshot" [ "$(pull_snap_count "$POOL/pulldst2")" -eq 1 ]
+sleep 1
+pull_check "incremental still works after destination pruning" \
+    pull_repl "$POOL/pullsrc2" "$POOL/pulldst2" 0 --dest-retention 1
+
+sleep 1
+pull_check "recursive --dest-retention 1 run succeeded" \
+    pull_repl "$POOL/pullsrc" "$POOL/pulldst" 1 --dest-retention 1
+pull_check "recursive --dest-retention 1 pruned child volume" [ "$(pull_snap_count "$POOL/pulldst/vol")" -eq 1 ]
+pull_check "recursive --dest-retention kept dataset deleted on source" pull_exists "$POOL/pulldst/child"
+
+# Existing destinations without a common snapshot must never be overwritten.
+zfs create "$POOL/pullexist" 2>/dev/null || true
+pull_check_fails "refuses existing unrelated destination" pull_repl "$POOL/pullsrc2" "$POOL/pullexist" 0
+pull_check_fails "fails on nonexistent source" pull_repl "$POOL/pullnosuch" "$POOL/pulldst3" 0
+
+# The RPC must accept the pull type and keep the remote connection fields.
+PULL_JOB_PARAMS=$(python3 -c "
+import json
+print(json.dumps({
+    'uuid':              '$OMV_NEW_UUID',
+    'enable': False, 'dataset': 'tank/remote', 'recursive': False, 'raw': False,
+    'retention': 0, 'destretention': 7, 'nosnapshot': True, 'usebookmarks': False, 'prefix': 'pull',
+    'type': 'pull', 'dest': '$POOL/pulldst', 'remotehost': 'stubhost',
+    'sshcertificateref': '', 'sshuser': 'backup', 'sshport': 2222,
+    'execution': 'daily', 'minute': ['0'], 'hour': ['0'], 'dayofmonth': ['*'],
+    'month': ['*'], 'dayofweek': ['*'], 'everynminute': False, 'everynhour': False,
+    'everyndayofmonth': False, 'sendemail': False, 'emailonerror': False,
+    'comment': 'pull test',
+}))
+")
+PULL_JOB_RAW=$(rpc "Zfs" "setReplicationJob" "$PULL_JOB_PARAMS" 2>&1) || true
+PULL_JOB_SAVED=$(echo "$PULL_JOB_RAW" | python3 -c \
+    "import sys,json; d=json.load(sys.stdin); print(d['type'],d['remotehost'],d['sshuser'],d['sshport'],d['destretention'],d['uuid'])" 2>/dev/null || echo "")
+if [[ "$PULL_JOB_SAVED" == "pull stubhost backup 2222 7 "* ]]; then
+    _pass "setReplicationJob — pull type and remote fields saved"
+    assert_rpc "deleteReplicationJob — pull" "Zfs" "deleteReplicationJob" \
+        "{\"uuid\":\"${PULL_JOB_SAVED##* }\"}" >/dev/null || true
+else
+    _fail "setReplicationJob — pull type and remote fields saved" "${PULL_JOB_RAW:0:200}"
+fi
+
+rm -rf "$PULL_SSH_DIR"
+for ds in pullsrc pulldst pullsrc2 pulldst2 pullexist; do
+    zfs destroy -r "$POOL/$ds" 2>/dev/null || true
+done
+rmdir /omvzfstest-pull-child 2>/dev/null || true
+
+# ===========================================================================
 section "omv-zfs-snapshot script — time-based retention"
 # ===========================================================================
 # Verify that -u days pruning works by manufacturing a snapshot whose name
